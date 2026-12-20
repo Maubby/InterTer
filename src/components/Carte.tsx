@@ -1,5 +1,5 @@
-// Page de manuscrit enluminé : vélin clair, bord d'encre épais, ombre franche,
-// filet d'or et fleurons d'angle (classe .page-enluminee, globals.css).
+// Page de manuscrit enluminé : vélin clair, trait d'encre fin, filet d'or et
+// fleurons d'angle (classe .page-enluminee, globals.css). Pas d'ombre décalée.
 export function Carte({
   className = "",
   children,
@@ -9,7 +9,7 @@ export function Carte({
 }) {
   return (
     <div
-      className={`page-enluminee pile-feuillets relative bg-parchemin border-4 border-sable rounded-xl p-5 ${className}`}
+      className={`page-enluminee relative bg-parchemin border-2 border-sable rounded-[4px] shadow-[0_2px_0_rgba(58,42,28,0.35)] p-5 ${className}`}
     >
       {children}
     </div>
@@ -17,7 +17,7 @@ export function Carte({
 }
 
 // Titre gravé Cinzel, jamais d'ombre sur le texte.
-// Niveau 1 : se déroule sur une banderole de gueules liserée d'or
+// Niveau 1 : bannière peinte (vermillon nuancé, filets d'or, .mq-banniere)
 // (texte blanc pur sur couleur). Niveau 2 : précédé d'un pied-de-mouche ¶.
 export function Titre({
   niveau = 1,
@@ -36,7 +36,7 @@ export function Titre({
   let contenu =
     typeof children === "string" ? children.replace(/ ([!?:;])/g, " $1") : children;
   if (niveau === 1) {
-    contenu = <span className="banderole">{contenu}</span>;
+    contenu = <span className="mq-banniere">{contenu}</span>;
   } else if (niveau === 2) {
     contenu = (
       <>

@@ -191,11 +191,11 @@ export default function PageChoisirMaVille() {
             setChoisie(null);
           }}
           placeholder="Nom de ta ville ou code postal…"
-          className="w-full min-h-[56px] px-4 rounded-lg border-4 border-sable bg-parchemin-2 text-lg"
+          className="w-full min-h-[56px] px-4 border-2 border-sable rounded-[4px] bg-parchemin-2 text-lg"
           aria-label="Rechercher une ville"
         />
         {recherche.length >= 2 && !choisie && (
-          <ul className="mt-2 border-4 border-sable rounded-lg bg-white shadow-enchere overflow-hidden">
+          <ul className="mt-2 border-2 border-sable rounded-[4px] bg-white shadow-enchere overflow-hidden">
             {villes.length === 0 && (
               <li className="p-3 text-sable/70">
                 Aucune ville trouvée. Essaie un autre nom.
@@ -250,7 +250,7 @@ export default function PageChoisirMaVille() {
               value={pseudo}
               onChange={(e) => setPseudo(e.target.value)}
               placeholder={pseudoActuel || pseudoDefaut || "TonPseudo"}
-              className="w-full min-h-[48px] px-4 rounded-lg border-4 border-sable bg-parchemin-2 text-lg"
+              className="w-full min-h-[48px] px-4 border-2 border-sable rounded-[4px] bg-parchemin-2 text-lg"
               maxLength={30}
             />
           </div>

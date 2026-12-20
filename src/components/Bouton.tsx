@@ -1,13 +1,15 @@
-// Boutons officiels Interter : gros (cible senior), bord épais, ombre franche.
-// Texte blanc pur sur couleur — jamais d'or sur rouge.
+// Boutons officiels Interter, à la manière de l'enluminure peinte : gros
+// (cible senior), fond de pigment, trait d'encre et filet d'or intérieur
+// (.mq-appel, globals.css). Texte clair sur pigment — jamais d'or sur rouge.
 
-type Variante = "primaire" | "succes" | "enigme" | "secondaire";
+type Variante = "primaire" | "succes" | "enigme" | "ocre" | "secondaire";
 
-const variantes: Record<Variante, string> = {
-  primaire: "bg-gueules text-white",
-  succes: "bg-sinople text-white",
-  enigme: "bg-azur text-white",
-  secondaire: "bg-parchemin-2 text-sable",
+const pigments: Record<Variante, string> = {
+  primaire: "mq-vermillon",
+  succes: "mq-vert-de-gris",
+  enigme: "mq-outremer",
+  ocre: "mq-ocre",
+  secondaire: "mq-velin",
 };
 
 export function Bouton({
@@ -23,14 +25,10 @@ export function Bouton({
   return (
     <button
       className={`
-        inline-flex items-center justify-center gap-2
-        min-h-[56px] px-6 py-3
-        rounded-lg text-lg font-bold font-cinzel
-        border-4 border-sable
-        bouton-enlumine
+        mq-appel gap-2 min-h-[56px] px-6 py-3
         touch-manipulation select-none
         disabled:opacity-50 disabled:pointer-events-none
-        ${variantes[variante]} ${pleineLargeur ? "w-full" : ""} ${className}
+        ${pigments[variante]} ${pleineLargeur ? "w-full" : ""} ${className}
       `}
       {...props}
     >

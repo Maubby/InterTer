@@ -246,7 +246,7 @@ function Devinette({
         value={texte}
         onChange={(e) => setTexte(e.target.value)}
         placeholder="Ta réponse…"
-        className="w-full min-h-[56px] px-4 rounded-lg border-4 border-sable bg-parchemin-2 text-lg"
+        className="w-full min-h-[56px] px-4 border-2 border-sable rounded-[4px] bg-parchemin-2 text-lg"
       />
       <Bouton
         variante="enigme"

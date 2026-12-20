@@ -193,7 +193,7 @@ function Qcm({ p, onValider, desactive, verdict = null, rate = null, eliminees =
       {p.image && (
         <figure className="flex flex-col items-center gap-1">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.image} alt="" className="max-h-56 w-auto rounded-lg border-4 border-sable bg-parchemin-2 p-2" />
+          <img src={p.image} alt="" className="max-h-56 w-auto border-2 border-sable rounded-[4px] bg-parchemin-2 p-2" />
           {/* Les images de Wikimedia Commons demandent de citer l'auteur et la licence */}
           {p.credit && <figcaption className="text-xs text-sable/70">{p.credit}</figcaption>}
         </figure>
@@ -327,7 +327,7 @@ function Devinette({ p, onValider, desactive }: Props) {
         value={texte}
         onChange={(e) => setTexte(e.target.value)}
         placeholder="Ta réponse…"
-        className="w-full min-h-[56px] px-4 rounded-lg border-4 border-sable bg-parchemin-2 text-lg"
+        className="w-full min-h-[56px] px-4 border-2 border-sable rounded-[4px] bg-parchemin-2 text-lg"
       />
       <Bouton
         variante="enigme"
@@ -365,7 +365,7 @@ function EmojiRiddle({ p, onValider, desactive }: Props) {
         value={texte}
         onChange={(e) => setTexte(e.target.value)}
         placeholder="Le nom de la ville…"
-        className="w-full min-h-[56px] px-4 rounded-lg border-4 border-sable bg-parchemin-2 text-lg"
+        className="w-full min-h-[56px] px-4 border-2 border-sable rounded-[4px] bg-parchemin-2 text-lg"
       />
       <Bouton
         variante="enigme"
@@ -516,7 +516,7 @@ function CarteFrance({ p, onValider, desactive, verdict = null }: Props) {
       <p className="text-xl font-bold font-cinzel">{p.question}</p>
       <div
         onClick={poser}
-        className="relative w-full border-4 border-sable rounded-lg bg-[#cfe3f2] cursor-crosshair select-none"
+        className="relative w-full border-2 border-sable rounded-[4px] bg-[#cfe3f2] cursor-crosshair select-none"
         role="application"
         aria-label="Carte de France : touche l'endroit de ta réponse"
       >
@@ -618,7 +618,7 @@ function MiniJeu({ p, onValider, desactive }: Props) {
           title={p.config?.GG_TITLE ?? "Mini-jeu"}
           srcDoc={page}
           sandbox="allow-scripts"
-          className="w-full rounded-lg border-4 border-sable bg-white"
+          className="w-full border-2 border-sable rounded-[4px] bg-white"
           style={{ height: "min(78vh, 720px)" }}
         />
       )}

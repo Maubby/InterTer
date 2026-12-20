@@ -107,19 +107,19 @@ export default function PageConnexion() {
         <Carte className="space-y-4">
           <button
             onClick={connexionGoogle}
-            className="w-full min-h-[64px] rounded-lg border-4 border-sable bg-white text-sable text-xl font-bold shadow-enchere active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-transform"
+            className="w-full min-h-[64px] border-2 border-sable rounded-[4px] bg-white text-sable text-xl font-bold shadow-enchere active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-transform"
           >
             Se connecter avec Google
           </button>
           <button
             onClick={connexionFacebook}
-            className="w-full min-h-[64px] rounded-lg border-4 border-sable bg-azur text-white text-xl font-bold shadow-enchere active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-transform"
+            className="w-full min-h-[64px] border-2 border-sable rounded-[4px] bg-azur text-white text-xl font-bold shadow-enchere active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-transform"
           >
             Se connecter avec Facebook
           </button>
           <button
             onClick={() => setMode("email")}
-            className="w-full min-h-[64px] rounded-lg border-4 border-sable bg-parchemin-2 text-sable text-xl font-bold shadow-enchere active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-transform"
+            className="w-full min-h-[64px] border-2 border-sable rounded-[4px] bg-parchemin-2 text-sable text-xl font-bold shadow-enchere active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-transform"
           >
             Avec mon email
           </button>
@@ -141,7 +141,7 @@ export default function PageConnexion() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="prenom@exemple.fr"
-              className="w-full min-h-[56px] px-4 rounded-lg border-4 border-sable bg-parchemin-2 text-lg"
+              className="w-full min-h-[56px] px-4 border-2 border-sable rounded-[4px] bg-parchemin-2 text-lg"
             />
           </div>
           <div>
@@ -154,7 +154,7 @@ export default function PageConnexion() {
               value={mdp}
               onChange={(e) => setMdp(e.target.value)}
               placeholder="6 caractères minimum"
-              className="w-full min-h-[56px] px-4 rounded-lg border-4 border-sable bg-parchemin-2 text-lg"
+              className="w-full min-h-[56px] px-4 border-2 border-sable rounded-[4px] bg-parchemin-2 text-lg"
             />
           </div>
           {message && (

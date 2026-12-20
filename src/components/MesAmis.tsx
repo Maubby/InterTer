@@ -167,7 +167,7 @@ export function MesAmis() {
           {amis.map((ami) => (
             <li
               key={ami.id}
-              className="flex items-center gap-3 rounded-lg border-4 border-sable bg-white px-3 py-2"
+              className="flex items-center gap-3 border-2 border-sable rounded-[4px] bg-white px-3 py-2"
               style={{ boxShadow: "4px 4px 0 var(--color-sable)" }}
             >
               <Initiale pseudo={ami.pseudo} />
@@ -205,7 +205,7 @@ export function MesAmis() {
           value={recherche}
           onChange={(e) => setRecherche(e.target.value)}
           placeholder="Son pseudo…"
-          className="w-full min-h-[56px] px-4 rounded-lg border-4 border-sable bg-parchemin-2 text-lg"
+          className="w-full min-h-[56px] px-4 border-2 border-sable rounded-[4px] bg-parchemin-2 text-lg"
           autoComplete="off"
         />
         {recherche.trim().length >= 2 && (

@@ -97,7 +97,7 @@ export function RejoindreInvite({
             placeholder="Par exemple : Mamie Jeanne"
             autoComplete="given-name"
             maxLength={20}
-            className="w-full min-h-[56px] px-4 rounded-lg border-4 border-sable bg-parchemin-2 text-lg"
+            className="w-full min-h-[56px] px-4 border-2 border-sable rounded-[4px] bg-parchemin-2 text-lg"
           />
         </div>
       )}
@@ -134,10 +134,10 @@ export function RejoindreInvite({
                 if (e.target.value.trim().length < 2) setVilles([]);
               }}
               placeholder="Nom de ta ville ou code postal"
-              className="w-full min-h-[56px] px-4 rounded-lg border-4 border-sable bg-parchemin-2 text-lg"
+              className="w-full min-h-[56px] px-4 border-2 border-sable rounded-[4px] bg-parchemin-2 text-lg"
             />
             {recherche.trim().length >= 2 && (
-              <ul className="mt-2 border-4 border-sable rounded-lg bg-white overflow-hidden">
+              <ul className="mt-2 border-2 border-sable rounded-[4px] bg-white overflow-hidden">
                 {villes.length === 0 && <li className="p-3 text-sable/70">Aucune ville trouvée pour l&apos;instant…</li>}
                 {villes.map((v) => (
                   <li key={v.id}>

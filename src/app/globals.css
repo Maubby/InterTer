@@ -21,13 +21,20 @@
   --font-sans: var(--nunito-font), ui-rounded, system-ui, sans-serif;
 
   /* Ombres « affiche/enluminure » : blocs francs uniquement */
-  --shadow-enchere: 3px 3px 0 #2b2118;
-  --shadow-enchere-lg: 6px 6px 0 #2b2118;
+  --shadow-enchere: 0 2px 0 rgba(58, 42, 28, 0.35);
+  --shadow-enchere-lg: 0 3px 0 rgba(58, 42, 28, 0.35);
 }
 
 :root {
   --background: #f3e7cd;
   --foreground: #2b2118;
+  /* Pigments de l'enluminure peinte (maquette), pour tous les écrans */
+  --vermillon: #d4361c;
+  --outremer: #2348c4;
+  --vert-de-gris: #138a68;
+  --ocre: #b97a0e;
+  --encre: #3a2a1c;
+  --or-feuille: #e0b23a;
 }
 
 /* Grain parchemin : texture SVG bruit, opacité ~50%, sur le fond principal */
@@ -49,11 +56,11 @@ body {
   color: #ffffff;
 }
 
-/* Contours « gravure » : bordures noires épaisses */
+/* Contours tracés à la plume : trait d'encre fin, pas d'ombre décalée */
 .cadre-enchere {
-  border: 4px solid var(--color-sable);
-  box-shadow: 3px 3px 0 var(--color-sable);
-  border-radius: 8px;
+  border: 2px solid var(--encre);
+  box-shadow: 0 2px 0 rgba(58, 42, 28, 0.35);
+  border-radius: 4px;
 }
 
 /* ============================================================
@@ -125,6 +132,7 @@ body {
   background-size: 96px 32px;
   background-repeat: repeat-x;
   background-position: center top;
+  filter: url(#plume);
 }
 
 /* Rubrique : ce que les copistes écrivaient à l'encre rouge */
@@ -328,23 +336,21 @@ body {
   font-size: 1.1rem;
   line-height: 1.25;
   color: var(--color-sable);
-  background-color: #ffffff;
-  border: 4px solid var(--color-sable);
-  border-radius: 10px;
-  box-shadow: 4px 4px 0 var(--color-sable);
+  background-color: #fffaf0;
+  border: 2px solid var(--encre);
+  border-radius: 4px;
+  /* Cartouche : filet d'or intérieur, comme les boutons */
+  box-shadow: inset 0 0 0 3px #fffaf0, inset 0 0 0 4px var(--or-feuille), 0 2px 0 rgba(58, 42, 28, 0.35);
   animation: entree 0.35s ease-out both;
   transition: transform 0.12s ease-out, box-shadow 0.12s ease-out,
     background-color 0.15s, opacity 0.25s;
 }
 .choix:disabled { cursor: default; }
 .choix:not(:disabled):hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--color-sable);
   background-color: var(--color-parchemin);
 }
 .choix:not(:disabled):active {
-  transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0 var(--color-sable);
+  transform: scale(0.98);
 }
 .choix-choisi { background-color: var(--color-or); }
 .choix-juste {
@@ -360,7 +366,7 @@ body {
 .choix-eteint {
   animation: none; /* sinon l'entrée, figée à opacité 1, l'emporte */
   opacity: 0.45;
-  box-shadow: 2px 2px 0 var(--color-sable);
+  box-shadow: none;
 }
 /* Lettrine du cartouche : A, B, C… or sur gueules ou azur, filigranée */
 .lettre-choix {
@@ -512,10 +518,10 @@ body {
   position: relative;
   flex: 1;
   padding: 0.6rem 0.9rem;
-  background-color: #ffffff;
-  border: 3px solid var(--color-sable);
-  border-radius: 12px;
-  box-shadow: 3px 3px 0 var(--color-sable);
+  background-color: #fffaf0;
+  border: 2px solid var(--encre);
+  border-radius: 6px;
+  box-shadow: 0 2px 0 rgba(58, 42, 28, 0.35);
 }
 .bulle::before {
   content: "";
@@ -532,10 +538,10 @@ body {
   position: relative;
   padding: 1.25rem 1rem;
   text-align: center;
-  background-color: #ffffff;
-  border: 4px solid var(--color-sable);
-  border-radius: 12px;
-  box-shadow: 4px 4px 0 var(--color-sable);
+  background-color: #fffaf0;
+  border: 2px solid var(--encre);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 3px #fffaf0, inset 0 0 0 4px var(--or-feuille), 0 2px 0 rgba(58, 42, 28, 0.35);
   touch-action: pan-y;
   user-select: none;
   cursor: grab;
@@ -593,12 +599,6 @@ body {
    ne touche les autres écrans.
    ============================================================ */
 .mq-page {
-  --vermillon: #b8321f;
-  --outremer: #27408b;
-  --vert-de-gris: #2f6e5c;
-  --ocre: #94651a;
-  --encre: #3a2a1c;
-  --or-feuille: #c9a03a;
   color: var(--encre);
   /* Vélin : quelques taches et un bord plus chaud, très discrets */
   background-image:
@@ -632,6 +632,51 @@ body {
   line-height: 0.8;
   color: var(--outremer);
   margin-right: 0.04em;
+}
+
+/* Banderole peinte : le ruban (pseudo-élément) tremble et porte des nuances
+   de pigment ; le texte reste net au-dessus. */
+.mq-banniere {
+  display: inline-block;
+  max-width: 100%;
+  position: relative;
+  isolation: isolate;
+  padding: 0.5em 1.9em 0.45em;
+  font-family: var(--font-cinzel);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  color: #fffaf0;
+}
+.mq-banniere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 40% 60% at 25% 40%, rgba(255, 220, 180, 0.18), transparent 70%),
+    radial-gradient(ellipse 50% 70% at 80% 70%, rgba(60, 10, 5, 0.25), transparent 70%),
+    linear-gradient(180deg, #e8502e, var(--vermillon) 45%, #a8261a);
+  box-shadow:
+    inset 0 3px 0 var(--or-feuille), inset 0 -3px 0 var(--or-feuille),
+    inset 0 5px 0 var(--encre), inset 0 -5px 0 var(--encre);
+  clip-path: polygon(0 2%, 100% 0, calc(100% - 1em) 52%, 100% 100%, 0 97%, 1em 48%);
+  filter: url(#mq-tremble);
+}
+
+/* Médaillon de personnage : encre, filet d'or, encre, comme les boutons */
+.mq-medaillon {
+  padding: 4px;
+  border-radius: 9999px;
+  background: var(--or-feuille);
+  box-shadow:
+    0 0 0 2px var(--encre),
+    inset 0 0 0 1px var(--encre),
+    0 2px 0 2px rgba(58, 42, 28, 0.35);
+}
+.mq-medaillon img {
+  display: block;
+  border: 2px solid var(--encre);
 }
 
 /* Miniature : double filet d'or puis d'encre, tous deux tremblés */
@@ -680,27 +725,31 @@ body {
    plume. Le fond tremble, le texte reste net. Pas d'ombre décalée. */
 .mq-appel {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 64px;
   padding: 0.75rem 1.25rem;
-  font-family: var(--texturina-font), serif;
+  font-family: var(--font-cinzel);
   font-weight: 700;
-  font-size: 1.4rem;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
   color: #fffaf0;
   isolation: isolate;
   transition: transform 0.12s ease-out;
 }
+/* Trait net (plus de tremblé, jugé trop enfantin) : encre, filet d'or intérieur */
 .mq-appel::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  border: 2.5px solid var(--encre);
-  border-radius: 6px;
-  box-shadow: inset 0 0 0 3px rgba(255, 240, 200, 0.28);
-  filter: url(#mq-tremble);
+  border: 2px solid var(--encre);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 3px var(--or-feuille),
+    inset 0 0 0 4px rgba(58, 42, 28, 0.6),
+    0 2px 0 rgba(58, 42, 28, 0.35);
 }
 .mq-appel:active { transform: scale(0.98); }
 .mq-appel:focus-visible { outline: 3px solid var(--outremer); outline-offset: 4px; }
@@ -708,6 +757,9 @@ body {
 .mq-outremer::before { background-color: var(--outremer); }
 .mq-vert-de-gris::before { background-color: var(--vert-de-gris); }
 .mq-ocre::before { background-color: var(--ocre); }
+/* Bouton discret : vélin, encre */
+.mq-velin { color: var(--encre); }
+.mq-velin::before { background-color: var(--color-parchemin-2); }
 
 /* Glose : note de marge, filet vermillon à gauche, pas de cadre */
 .mq-glose {

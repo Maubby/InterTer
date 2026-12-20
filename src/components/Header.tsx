@@ -46,6 +46,17 @@ export default function Header() {
 
   return (
     <header className="bg-parchemin relative z-40">
+      {/* Filtres « trait de plume » : la frise, les bannières et les drôleries semblent tracées à la main */}
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <filter id="mq-tremble">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" />
+          <feDisplacementMap in="SourceGraphic" scale="3.5" />
+        </filter>
+        <filter id="plume">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" />
+          <feDisplacementMap in="SourceGraphic" scale="3" />
+        </filter>
+      </svg>
       {/* Frise enluminée sous l'en-tête, comme la bordure du logo */}
       <div aria-hidden="true" className="frise-enluminee absolute left-0 right-0 top-full">
         <svg viewBox="0 0 40 40" className="absolute left-1/2 top-1/2 w-13 h-13 -translate-x-1/2 -translate-y-1/2">

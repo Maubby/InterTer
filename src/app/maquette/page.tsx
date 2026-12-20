@@ -29,22 +29,10 @@ function Appel({
 export default function Maquette() {
   return (
     <main className="mq-page mx-auto max-w-lg px-4 pt-4 pb-10">
-      {/* Filtre « trait de plume » : fait trembler les filets et les fonds de
-          boutons (jamais le texte, qui reste net pour la lecture) */}
-      <svg width="0" height="0" className="absolute" aria-hidden="true">
-        <filter id="mq-tremble">
-          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" />
-          <feDisplacementMap in="SourceGraphic" scale="3.5" />
-        </filter>
-      </svg>
-
-      {/* Incipit : la rubrique rouge puis le titre gothique, comme un copiste */}
+      {/* Banderole peinte : fond tremblé et nuancé, texte net */}
       <header className="text-center">
-        <p className="mq-rubrique">Ici commence le</p>
-        <h1 className="mq-titre">
-          <span className="mq-initiale">T</span>ournoi des Villes
-          <br />
-          de France
+        <h1 className="mq-banniere">
+          <span>Le Tournoi des Villes de France</span>
         </h1>
       </header>
 
@@ -64,16 +52,19 @@ export default function Maquette() {
         Chaque jour, une Quête pour faire briller ta ville face à toute la France.
       </p>
 
-      {/* La Conteuse sort de son médaillon : elle se tient dans la page */}
+      {/* La Conteuse dans son médaillon, comme sur l'accueil */}
       <section className="mq-texte mt-6 relative">
-        <Image
-          src="/personnages/conteuse-salue.webp"
-          alt="La Conteuse, qui te salue"
-          width={320}
-          height={320}
-          unoptimized
-          className="float-right w-36 h-36 -mr-2 -mt-3 ml-1"
-        />
+        {/* Médaillon : même filet d'or que les boutons */}
+        <div className="mq-medaillon float-right ml-3 mb-1">
+          <Image
+            src="/personnages/conteuse-salue.webp"
+            alt="La Conteuse, qui te salue"
+            width={320}
+            height={320}
+            unoptimized
+            className="w-24 h-24 rounded-full bg-parchemin-2"
+          />
+        </div>
         <p className="text-lg leading-relaxed">
           <Lettrine lettre="B" />
           ienvenue dans le grand tournoi&nbsp;! Je suis la Conteuse&nbsp;: chaque
@@ -103,7 +94,7 @@ export default function Maquette() {
             alt=""
             width={309}
             height={420}
-            className="mq-drolerie absolute -top-14 right-1 w-[4.5rem] h-auto z-10 -scale-x-100"
+            className="mq-drolerie absolute -top-[4.25rem] -right-1 w-16 h-auto z-10 -scale-x-100"
           />
           <Appel href="/defi-du-jour" pigment="vermillon">
             La Quête du Jour
@@ -120,18 +111,10 @@ export default function Maquette() {
         </Appel>
       </nav>
 
-      {/* L'escargot chevalier : l'humour des marges pour la série */}
-      <aside className="mq-glose mt-9 flex items-center gap-3">
-        <Image
-          src="/drolleries/escargot.webp"
-          alt=""
-          width={420}
-          height={318}
-          className="mq-drolerie w-24 h-auto shrink-0"
-        />
+      <aside className="mq-glose mt-9">
         <p className="text-base leading-snug">
-          <span className="mq-rubrique-inline">Même l&apos;escargot</span> revient
-          chaque jour. Garde ta série et fais monter ta ville au classement.
+          Reviens chaque jour pour garder ta série et faire monter ta ville au
+          classement.
         </p>
       </aside>
     </main>
