@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Nunito } from "next/font/google";
+import { Cinzel, Nunito, Texturina } from "next/font/google";
 import Header from "@/components/Header";
 import "./globals.css";
 
@@ -14,6 +14,14 @@ const nunito = Nunito({
   subsets: ["latin"],
   weight: ["400", "700", "900"],
   variable: "--nunito-font",
+});
+
+// Gothique lisible pour les titres de la maquette « enluminure peinte »
+const texturina = Texturina({
+  subsets: ["latin"],
+  weight: ["500", "700", "900"],
+  style: ["normal", "italic"],
+  variable: "--texturina-font",
 });
 
 export const metadata: Metadata = {
@@ -36,7 +44,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${cinzel.variable} ${nunito.variable}`}>
+    <html lang="fr" className={`${cinzel.variable} ${nunito.variable} ${texturina.variable}`}>
       {/* suppressHydrationWarning : les extensions navigateur (ex. ColorZilla)
           modifient le <body> avant React ; on ignore ces différences cosmétiques. */}
       <body className="font-sans antialiased min-h-dvh" suppressHydrationWarning>

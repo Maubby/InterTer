@@ -5,14 +5,27 @@
 
 const CLE_RETOUR = "interter_retour";
 
-export function lienDuel(code: string): string {
-  return `${window.location.origin}/duel/${code}`;
+// Genre de partie : le duel entre amis, ou la Veillée de Noël en famille
+export type Genre = "duel" | "veillee";
+export type Contexte = { genre?: Genre; ville?: string | null };
+
+export function lienDuel(code: string, genre: Genre = "duel"): string {
+  return `${window.location.origin}/${genre === "veillee" ? "veillee" : "duel"}/${code}`;
 }
 
 // Score du joueur qui invite, pour piquer l'ami au vif
 export type ScoreInvitation = { score: number; total: number } | null;
 
-export function messageInvitation(code: string, score: ScoreInvitation = null): string {
+export function messageInvitation(
+  code: string,
+  score: ScoreInvitation = null,
+  contexte: Contexte = {}
+): string {
+  if (contexte.genre === "veillee") {
+    const camp = contexte.ville ? `Je défends ${contexte.ville}` : "Je défends ma ville";
+    const defi = score ? ` (${score.score}/${score.total}, qui fait mieux ?)` : "";
+    return `🎄 Veillée de Noël sur Interter ! ${camp}${defi}. 10 questions sur les Noëls de nos régions, chacun sur son téléphone, sans créer de compte : ${lienDuel(code, "veillee")}`;
+  }
   const defi = score
     ? `J'ai fait ${score.score}/${score.total} au duel Interter, fais mieux que moi !`
     : "Je te défie sur Interter !";
@@ -28,12 +41,16 @@ export function partageNatifDisponible(): boolean {
 // Renvoie « partage », « annule », « copie » ou « echec ».
 export async function partagerDuel(
   code: string,
-  score: ScoreInvitation = null
+  score: ScoreInvitation = null,
+  contexte: Contexte = {}
 ): Promise<"partage" | "annule" | "copie" | "echec"> {
-  const texte = messageInvitation(code, score);
+  const texte = messageInvitation(code, score, contexte);
   if (partageNatifDisponible()) {
     try {
-      await navigator.share({ title: "Duel Interter", text: texte });
+      await navigator.share({
+        title: contexte.genre === "veillee" ? "Veillée de Noël Interter" : "Duel Interter",
+        text: texte,
+      });
       return "partage";
     } catch {
       return "annule"; // le joueur a refermé la feuille de partage
@@ -47,12 +64,12 @@ export async function partagerDuel(
   }
 }
 
-export function lienWhatsApp(code: string, score: ScoreInvitation = null): string {
-  return `https://wa.me/?text=${encodeURIComponent(messageInvitation(code, score))}`;
+export function lienWhatsApp(code: string, score: ScoreInvitation = null, contexte: Contexte = {}): string {
+  return `https://wa.me/?text=${encodeURIComponent(messageInvitation(code, score, contexte))}`;
 }
 
-export function lienSms(code: string, score: ScoreInvitation = null): string {
-  return `sms:?&body=${encodeURIComponent(messageInvitation(code, score))}`;
+export function lienSms(code: string, score: ScoreInvitation = null, contexte: Contexte = {}): string {
+  return `sms:?&body=${encodeURIComponent(messageInvitation(code, score, contexte))}`;
 }
 
 // ---------- Contacts du téléphone ----------

@@ -585,3 +585,132 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .carte-swipe { transition: none; }
 }
+
+/* ============================================================
+   MAQUETTE « ENLUMINURE PEINTE » (/maquette) — piste à valider.
+   Pigments plutôt qu'aplats, filets tracés à la plume (filtre
+   #mq-tremble), drôleries dans les marges. Préfixe mq- : rien ici
+   ne touche les autres écrans.
+   ============================================================ */
+.mq-page {
+  --vermillon: #b8321f;
+  --outremer: #27408b;
+  --vert-de-gris: #2f6e5c;
+  --ocre: #94651a;
+  --encre: #3a2a1c;
+  --or-feuille: #c9a03a;
+  color: var(--encre);
+  /* Vélin : quelques taches et un bord plus chaud, très discrets */
+  background-image:
+    radial-gradient(ellipse 60% 40% at 15% 10%, rgba(176, 132, 64, 0.10), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 90% 60%, rgba(150, 110, 60, 0.08), transparent 70%),
+    radial-gradient(ellipse 70% 30% at 40% 100%, rgba(120, 90, 50, 0.10), transparent 70%);
+}
+
+.mq-rubrique {
+  font-family: var(--texturina-font), serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--vermillon);
+}
+.mq-rubrique-inline {
+  font-family: var(--texturina-font), serif;
+  font-weight: 700;
+  color: var(--vermillon);
+}
+.mq-titre {
+  font-family: var(--texturina-font), serif;
+  font-weight: 700;
+  font-size: 2.15rem;
+  line-height: 1.1;
+  color: var(--encre);
+}
+.mq-initiale {
+  font-weight: 900;
+  font-size: 3rem;
+  line-height: 0.8;
+  color: var(--outremer);
+  margin-right: 0.04em;
+}
+
+/* Miniature : double filet d'or puis d'encre, tous deux tremblés */
+.mq-miniature {
+  position: relative;
+  padding: 6px;
+  isolation: isolate;
+}
+.mq-miniature::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--or-feuille);
+  border: 2px solid var(--encre);
+  border-radius: 3px;
+  filter: url(#mq-tremble);
+}
+.mq-miniature img {
+  border: 1.5px solid var(--encre);
+}
+
+/* Drôleries : posées sur le vélin, un peu d'encre bue par le papier */
+.mq-drolerie {
+  filter: url(#mq-tremble) saturate(0.85) sepia(0.12);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mq-drolerie { animation: mq-sautille 3.2s ease-in-out infinite; }
+}
+@keyframes mq-sautille {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
+}
+
+/* Filet de séparation : trait d'or tremblé, point de vermillon au centre */
+.mq-filet {
+  height: 10px;
+  background:
+    radial-gradient(circle at 50% 50%, var(--vermillon) 0 4px, transparent 4.5px),
+    linear-gradient(var(--or-feuille), var(--or-feuille)) center / 100% 2px no-repeat;
+  filter: url(#mq-tremble);
+}
+
+/* Appels : grands (cible senior), couleur de pigment, bord tracé à la
+   plume. Le fond tremble, le texte reste net. Pas d'ombre décalée. */
+.mq-appel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 0.75rem 1.25rem;
+  font-family: var(--texturina-font), serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #fffaf0;
+  isolation: isolate;
+  transition: transform 0.12s ease-out;
+}
+.mq-appel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2.5px solid var(--encre);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 3px rgba(255, 240, 200, 0.28);
+  filter: url(#mq-tremble);
+}
+.mq-appel:active { transform: scale(0.98); }
+.mq-appel:focus-visible { outline: 3px solid var(--outremer); outline-offset: 4px; }
+.mq-vermillon::before { background-color: var(--vermillon); }
+.mq-outremer::before { background-color: var(--outremer); }
+.mq-vert-de-gris::before { background-color: var(--vert-de-gris); }
+.mq-ocre::before { background-color: var(--ocre); }
+
+/* Glose : note de marge, filet vermillon à gauche, pas de cadre */
+.mq-glose {
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--vermillon);
+}
