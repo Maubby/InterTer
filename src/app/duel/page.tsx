@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
-import { memoriserRetour } from "@/lib/duel";
+import { jouerSansCompte, memoriserRetour } from "@/lib/duel";
 import { Bouton } from "@/components/Bouton";
 import { Carte, Lettrine, Titre } from "@/components/Carte";
 import { Separateur } from "@/components/Fioritures";
@@ -70,10 +70,11 @@ export default function PageDuels() {
     })();
   }, [supabase]);
 
-  async function lancer() {
+  // theme « fetes » : le Tournoi de Noël (10 défis), sinon un duel de 5 questions
+  async function lancer(theme?: "fetes") {
     setEnCours(true);
     setErreur(null);
-    const { data, error } = await supabase.rpc("create_duel");
+    const { data, error } = await supabase.rpc("create_duel", theme ? { p_theme: theme } : {});
     if (error || !data) {
       setErreur(error?.message ?? "Impossible de lancer le duel");
       setEnCours(false);
@@ -111,12 +112,32 @@ export default function PageDuels() {
         <Bouton
           variante="primaire"
           pleineLargeur
+          className="anim-respire"
+          disabled={enCours}
+          onClick={async () => {
+            setEnCours(true);
+            const err = await jouerSansCompte(supabase, "/duel");
+            if (err) {
+              setErreur(`Impossible de jouer sans compte : ${err}`);
+              setEnCours(false);
+            }
+          }}
+        >
+          🎄 Jouer sans compte
+        </Bouton>
+      )}
+      {phase === "connecte-toi" && erreur && <p className="text-gueules font-bold text-center">{erreur}</p>}
+
+      {phase === "connecte-toi" && (
+        <Bouton
+          variante="secondaire"
+          pleineLargeur
           onClick={() => {
             memoriserRetour("/duel");
             window.location.href = "/connexion";
           }}
         >
-          Connecte-toi pour lancer un duel
+          J&apos;ai déjà un compte
         </Bouton>
       )}
 
@@ -136,6 +157,20 @@ export default function PageDuels() {
       {phase === "pret" && (
         <>
           {erreur && <p className="text-gueules font-bold text-center">{erreur}</p>}
+          <Carte className="space-y-3 text-center border-gueules">
+            <Titre niveau={2}>🎄 Tournoi de Noël</Titre>
+            <p className="text-lg">
+              Dix défis sur les traditions de Noël de nos régions. Lance le
+              tournoi, joue ta manche, puis envoie le lien à toute la famille :
+              chacun joue sur son téléphone, pour sa ville.
+            </p>
+            <Bouton variante="primaire" pleineLargeur className="anim-respire" onClick={() => lancer("fetes")} disabled={enCours}>
+              <Epees className="w-6 h-6" /> {enCours ? "Préparation…" : "Lancer le Tournoi de Noël"}
+            </Bouton>
+          </Carte>
+
+          <Separateur />
+
           <section className="space-y-3">
             <Titre niveau={2}>Mes amis</Titre>
             <MesAmis />
@@ -149,7 +184,7 @@ export default function PageDuels() {
               Tu joues ta manche, puis tu envoies le duel à qui tu veux, par
               WhatsApp, SMS ou Messenger.
             </p>
-            <Bouton variante="secondaire" pleineLargeur onClick={lancer} disabled={enCours}>
+            <Bouton variante="secondaire" pleineLargeur onClick={() => lancer()} disabled={enCours}>
               <Epees className="w-6 h-6" /> {enCours ? "Préparation…" : "Lancer un duel"}
             </Bouton>
           </section>

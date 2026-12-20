@@ -3,6 +3,8 @@
 // Outils des duels entre amis : partage du lien, et retour au duel après la
 // connexion (un ami invité qui n'a pas de compte doit retomber sur son duel).
 
+import type { SupabaseClient } from "@supabase/supabase-js";
+
 const CLE_RETOUR = "interter_retour";
 
 export function lienDuel(code: string): string {
@@ -12,11 +14,32 @@ export function lienDuel(code: string): string {
 // Score du joueur qui invite, pour piquer l'ami au vif
 export type ScoreInvitation = { score: number; total: number } | null;
 
-export function messageInvitation(code: string, score: ScoreInvitation = null): string {
+export function messageInvitation(code: string, score: ScoreInvitation = null, noel = false): string {
+  if (noel) {
+    const defi = score
+      ? `J'ai fait ${score.score}/${score.total} au Tournoi de Noël Interter, défends ta ville et fais mieux que moi !`
+      : "Rejoins le Tournoi de Noël Interter et défends ta ville !";
+    return `${defi} 10 défis sur les traditions de Noël de nos régions, sans créer de compte : ${lienDuel(code)}`;
+  }
   const defi = score
     ? `J'ai fait ${score.score}/${score.total} au duel Interter, fais mieux que moi !`
     : "Je te défie sur Interter !";
   return `${defi} 5 questions sur nos villes de France, à jouer quand tu veux : ${lienDuel(code)}`;
+}
+
+// Jouer sans compte : un compte anonyme Supabase, puis le choix du prénom et
+// de la ville, et retour à la page d'où l'on vient.
+// shortcut: le compte anonyme vit dans ce navigateur seulement ; si on veut
+// garder ses scores ailleurs, il faudra lier un email au compte (updateUser).
+export async function jouerSansCompte(
+  supabase: SupabaseClient,
+  retour: string
+): Promise<string | null> {
+  const { error } = await supabase.auth.signInAnonymously();
+  if (error) return error.message;
+  memoriserRetour(retour);
+  window.location.href = "/choisir-ma-ville";
+  return null;
 }
 
 // Le téléphone sait-il partager (feuille WhatsApp, SMS, Messenger…) ?
@@ -28,12 +51,13 @@ export function partageNatifDisponible(): boolean {
 // Renvoie « partage », « annule », « copie » ou « echec ».
 export async function partagerDuel(
   code: string,
-  score: ScoreInvitation = null
+  score: ScoreInvitation = null,
+  noel = false
 ): Promise<"partage" | "annule" | "copie" | "echec"> {
-  const texte = messageInvitation(code, score);
+  const texte = messageInvitation(code, score, noel);
   if (partageNatifDisponible()) {
     try {
-      await navigator.share({ title: "Duel Interter", text: texte });
+      await navigator.share({ title: noel ? "Tournoi de Noël Interter" : "Duel Interter", text: texte });
       return "partage";
     } catch {
       return "annule"; // le joueur a refermé la feuille de partage
@@ -47,12 +71,12 @@ export async function partagerDuel(
   }
 }
 
-export function lienWhatsApp(code: string, score: ScoreInvitation = null): string {
-  return `https://wa.me/?text=${encodeURIComponent(messageInvitation(code, score))}`;
+export function lienWhatsApp(code: string, score: ScoreInvitation = null, noel = false): string {
+  return `https://wa.me/?text=${encodeURIComponent(messageInvitation(code, score, noel))}`;
 }
 
-export function lienSms(code: string, score: ScoreInvitation = null): string {
-  return `sms:?&body=${encodeURIComponent(messageInvitation(code, score))}`;
+export function lienSms(code: string, score: ScoreInvitation = null, noel = false): string {
+  return `sms:?&body=${encodeURIComponent(messageInvitation(code, score, noel))}`;
 }
 
 // ---------- Contacts du téléphone ----------

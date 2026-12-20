@@ -81,6 +81,16 @@ export default function Accueil() {
 
       <Separateur />
 
+      {/* Noël : le tournoi en famille, en premier */}
+      <Bouton
+        variante="primaire"
+        pleineLargeur
+        className="anim-respire"
+        onClick={() => (window.location.href = "/duel")}
+      >
+        🎄 Tournoi de Noël en famille
+      </Bouton>
+
       <div className="grid gap-3">
         <Bouton
           variante="primaire"
