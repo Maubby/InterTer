@@ -1,16 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { GUILDE } from "@/lib/guilde";
-import { jouerSansCompte, lienSms, lienWhatsApp, memoriserRetour, partagerDuel, type ScoreInvitation } from "@/lib/duel";
+import { lienSms, lienWhatsApp, memoriserRetour, partagerDuel, type Contexte, type ScoreInvitation } from "@/lib/duel";
 import { Bouton } from "@/components/Bouton";
 import { Carte, Lettrine, Titre } from "@/components/Carte";
 import { Epreuve, HoteEpreuve, useCorrection, type Item, type ReponseEnvoyee } from "@/components/Epreuves";
 import { Compteur, Eclats, Feuillets, Sceau, chiffreRomain } from "@/components/Fioritures";
 import { Tresor, Verdict } from "@/components/Jeu";
 import { Epees } from "@/components/Icons";
+import { RejoindreInvite } from "@/components/RejoindreInvite";
 
 // Le duel tel que le renvoie get_duel
 type Joueur = {
@@ -23,8 +24,9 @@ type Joueur = {
 };
 type InfosDuel = {
   code: string;
-  theme?: string | null; // « fetes » : le Tournoi de Noël
+  genre?: "duel" | "veillee";
   createur: string;
+  ville_createur?: string | null;
   je_suis_createur: boolean;
   expire: boolean;
   a_joue: boolean;
@@ -39,12 +41,14 @@ type Phase =
   | "introuvable"
   | "invite"
   | "sans-ville"
+  | "lancement"
   | "accueil"
   | "question"
   | "scores";
 
 export default function Duel() {
   const { code } = useParams<{ code: string }>();
+  const chemin = usePathname();
   const supabase = getSupabaseBrowserClient();
 
   const [phase, setPhase] = useState<Phase>("chargement");
@@ -59,6 +63,8 @@ export default function Duel() {
   const bonneReponse = correction.verdict;
   const [erreur, setErreur] = useState<string | null>(null);
   const [vientDeJouer, setVientDeJouer] = useState(false);
+  // Joueur connecté sans ville : a-t-il déjà un profil (donc un pseudo) ?
+  const [aUnProfil, setAUnProfil] = useState(false);
 
   const charger = useCallback(async () => {
     const { data } = await supabase.rpc("get_duel", { p_code: code });
@@ -81,11 +87,22 @@ export default function Duel() {
       .eq("id", user.id)
       .maybeSingle();
     if (!profil?.city_id) {
+      setAUnProfil(profil !== null);
       setPhase("sans-ville");
       return;
     }
-    // Le créateur joue tout de suite ; il invitera ses amis avec son score
-    setPhase(infos.a_joue || infos.expire ? "scores" : infos.je_suis_createur ? "question" : "accueil");
+    // Duel : le créateur joue tout de suite, il invitera ses amis avec son
+    // score. Veillée : il invite d'abord la tablée, puis joue avec elle.
+    const veillee = infos.genre === "veillee";
+    setPhase(
+      infos.a_joue || infos.expire
+        ? "scores"
+        : infos.je_suis_createur
+          ? veillee
+            ? "lancement"
+            : "question"
+          : "accueil"
+    );
   }, [supabase, code]);
 
   useEffect(() => {
@@ -103,7 +120,7 @@ export default function Duel() {
     if (!corrige) return; // QCM raté : second essai
     setReponses((r) => [...r, corrige.envoi]);
     const hote = GUILDE[item.theme ?? item.game_type];
-    if (corrige.juste && hote) setTresor((t) => [...t, hote.objet]);
+    if (corrige.juste && hote) setTresor((t) => (t.includes(hote.objet) ? t : [...t, hote.objet]));
   }
 
   async function suivant() {
@@ -126,22 +143,39 @@ export default function Duel() {
   }
 
   function seConnecter(vers: string) {
-    memoriserRetour(`/duel/${code}`);
+    memoriserRetour(chemin || `/duel/${code}`);
     window.location.href = vers;
   }
 
+  // Tableau en direct pendant la veillée : chacun joue à son rythme autour
+  // de la table, les scores arrivent au fil de l'eau
+  const veilleeEnCours = duel?.genre === "veillee" && !duel.expire && phase === "scores";
+  useEffect(() => {
+    if (!veilleeEnCours) return;
+    const t = setInterval(() => {
+      void charger();
+    }, 15000);
+    return () => clearInterval(t);
+  }, [veilleeEnCours, charger]);
+
   // ---------- Duel inconnu ----------
   if (phase === "introuvable") {
+    const surVeillee = chemin?.startsWith("/veillee");
     return (
       <main className="mx-auto max-w-lg px-4 py-8 space-y-6 text-center">
-        <Titre>Duel introuvable</Titre>
+        <Titre>{surVeillee ? "Veillée introuvable" : "Duel introuvable"}</Titre>
         <Carte className="space-y-4">
           <p className="text-lg">
-            Ce lien ne mène à aucun duel. Vérifie le message de ton ami, ou lance
-            ton propre duel !
+            {surVeillee
+              ? "Ce lien ne mène à aucune veillée. Vérifie le message reçu, ou lance ta propre veillée !"
+              : "Ce lien ne mène à aucun duel. Vérifie le message de ton ami, ou lance ton propre duel !"}
           </p>
-          <Bouton variante="primaire" pleineLargeur onClick={() => (window.location.href = "/duel")}>
-            <Epees className="w-6 h-6" /> Lancer un duel
+          <Bouton
+            variante="primaire"
+            pleineLargeur
+            onClick={() => (window.location.href = surVeillee ? "/veillee" : "/duel")}
+          >
+            <Epees className="w-6 h-6" /> {surVeillee ? "Lancer une veillée" : "Lancer un duel"}
           </Bouton>
         </Carte>
       </main>
@@ -152,51 +186,70 @@ export default function Duel() {
     return <main className="mx-auto max-w-lg px-4 py-8 text-center">Chargement du duel…</main>;
   }
 
-  const noel = duel.theme === "fetes";
-  const titreInvitation = noel
-    ? `${duel.createur} t'invite au Tournoi de Noël !`
-    : `${duel.createur} te défie !`;
+  const veillee = duel.genre === "veillee";
+  const titreInvitation = veillee
+    ? `${duel.createur} t'invite à la veillée !`
+    : `${duel.createur} te défie !`;
+  const finie = veillee
+    ? "Cette veillée est terminée."
+    : "Ce duel est terminé : il durait 7 jours.";
 
   // ---------- Invitation (pas de compte, ou pas de ville) ----------
+  // Un prénom et une ville suffisent : pas besoin de créer de compte
   if (phase === "invite" || phase === "sans-ville") {
     return (
       <main className="mx-auto max-w-lg px-4 py-8 space-y-6 text-center">
         <Titre>{titreInvitation}</Titre>
         <Invitation duel={duel} />
         {duel.expire ? (
-          <p className="text-lg font-bold text-gueules">Ce duel est terminé : il durait 7 jours.</p>
-        ) : phase === "invite" ? (
-          <>
-            {/* Sans compte d'abord : à Noël, personne ne veut créer de mot de passe */}
-            <Bouton
-              variante="primaire"
-              pleineLargeur
-              className="anim-respire"
-              disabled={enCours}
-              onClick={async () => {
-                setEnCours(true);
-                const err = await jouerSansCompte(supabase, `/duel/${code}`);
-                if (err) {
-                  setErreur(`Impossible de jouer sans compte : ${err}`);
-                  setEnCours(false);
-                }
-              }}
-            >
-              <Epees className="w-6 h-6" /> {enCours ? "Un instant…" : "Jouer tout de suite"}
-            </Bouton>
-            {erreur && <p className="text-gueules font-bold">{erreur}</p>}
-            <p className="text-base text-sable/70">
-              Pas de compte à créer : choisis juste ton prénom et ta ville.
-            </p>
-            <button className="underline font-bold" onClick={() => seConnecter("/connexion")}>
-              J&apos;ai déjà un compte
-            </button>
-          </>
+          <p className="text-lg font-bold text-gueules">{finie}</p>
         ) : (
-          <Bouton variante="primaire" pleineLargeur onClick={() => seConnecter("/choisir-ma-ville")}>
-            Choisis d&apos;abord ta ville
-          </Bouton>
+          <>
+            <RejoindreInvite
+              avecPrenom={phase === "invite" || !aUnProfil}
+              libelle="À moi de jouer !"
+              // Rechargement complet : l'en-tête affiche aussitôt le prénom
+              onRejoint={() => window.location.reload()}
+            />
+            {phase === "invite" && (
+              <p className="text-base text-sable/70">
+                Tu as déjà un compte ?{" "}
+                <button className="font-bold underline" onClick={() => seConnecter("/connexion")}>
+                  Connecte-toi
+                </button>
+              </p>
+            )}
+          </>
         )}
+      </main>
+    );
+  }
+
+  // ---------- Veillée : son créateur invite d'abord la tablée ----------
+  if (phase === "lancement") {
+    return (
+      <main className="mx-auto max-w-lg px-4 py-8 space-y-6 text-center">
+        <Titre>Ta veillée est prête !</Titre>
+        <Carte className="space-y-3 text-left">
+          <p className="text-lg">
+            <Lettrine lettre="E" couleur="azur" />
+            nvoie le lien à toute la famille : chacun joue les mêmes dix
+            questions sur son téléphone, sans créer de compte. Les scores et
+            les villes s&apos;affichent ici au fur et à mesure.
+          </p>
+        </Carte>
+        <Partage code={duel.code} score={null} contexte={{ genre: "veillee", ville: duel.ville_createur }} />
+        <Bouton
+          variante="succes"
+          pleineLargeur
+          onClick={() => {
+            setIndex(0);
+            setReponses([]);
+            setPhase("question");
+          }}
+        >
+          Je joue moi aussi
+        </Bouton>
       </main>
     );
   }
@@ -217,13 +270,13 @@ export default function Duel() {
             setPhase("question");
           }}
         >
-          <Epees className="w-6 h-6" /> Relever le défi
+          <Epees className="w-6 h-6" /> {veillee ? "À moi de jouer !" : "Relever le défi"}
         </Bouton>
       </main>
     );
   }
 
-  // ---------- Les 5 questions ----------
+  // ---------- Les questions ----------
   if (phase === "question" && duel.items?.[index]) {
     const item = duel.items[index];
     const hote = GUILDE[item.theme ?? item.game_type];
@@ -231,7 +284,7 @@ export default function Duel() {
       <main className="mx-auto max-w-lg px-4 py-8 space-y-6">
         <Feuillets total={duel.items.length} courant={index} />
         <Titre niveau={2}>
-          {noel ? "Tournoi de Noël · défi" : "Duel · feuillet"} {index + 1} sur {duel.items.length}
+          {veillee ? "Veillée" : "Duel"} · feuillet {index + 1} sur {duel.items.length}
         </Titre>
         <div key={item.id} className="anim-page">
           <Carte
@@ -289,22 +342,21 @@ function Invitation({ duel }: { duel: InfosDuel }) {
   const autres = duel.joueurs.filter((j) => !j.moi);
   return (
     <Carte className="space-y-3 text-left">
-      <p className="text-lg">
-        {duel.theme === "fetes" ? (
-          <>
-            <Lettrine lettre="D" couleur="azur" />
-            ix défis sur les traditions de Noël de nos régions, les mêmes pour
-            toute la famille. Chacun joue sur son téléphone, pour sa ville :
-            le meilleur score l&apos;emporte, et ensemble on vise l&apos;objectif commun&nbsp;!
-          </>
-        ) : (
-          <>
-            <Lettrine lettre="C" couleur="azur" />
-            inq questions sur nos villes de France, les mêmes pour tout le monde.
-            Joue quand tu veux : le meilleur score l&apos;emporte&nbsp;!
-          </>
-        )}
-      </p>
+      {duel.genre === "veillee" ? (
+        <p className="text-lg">
+          <Lettrine lettre="D" couleur="azur" />
+          ix questions sur les Noëls de nos régions, les mêmes pour toute la
+          tablée. Chacun joue sur son téléphone et défend sa ville
+          {duel.ville_createur ? ` : ${duel.createur} défend ${duel.ville_createur}` : ""}.
+          Quelle ville l&apos;emportera ?
+        </p>
+      ) : (
+        <p className="text-lg">
+          <Lettrine lettre="C" couleur="azur" />
+          inq questions sur nos villes de France, les mêmes pour tout le monde.
+          Joue quand tu veux : le meilleur score l&apos;emporte !
+        </p>
+      )}
       {autres.length > 0 && (
         <p className="note-ancienne text-base text-sable/80 clear-both pt-1">
           Déjà joué : {autres.map((j) => j.pseudo).join(", ")}
@@ -317,7 +369,8 @@ function Invitation({ duel }: { duel: InfosDuel }) {
 // Défier un ami : un seul bouton, qui ouvre le partage du téléphone (WhatsApp,
 // SMS, Messenger…) avec un message prêt. Sans partage natif (ordinateur), le
 // lien est copié et WhatsApp / SMS apparaissent en secours.
-function Partage({ code, score, noel = false }: { code: string; score: ScoreInvitation; noel?: boolean }) {
+function Partage({ code, score, contexte = {} }: { code: string; score: ScoreInvitation; contexte?: Contexte }) {
+  const veillee = contexte.genre === "veillee";
   const [message, setMessage] = useState<string | null>(null);
   const [secours, setSecours] = useState(false);
   return (
@@ -327,7 +380,7 @@ function Partage({ code, score, noel = false }: { code: string; score: ScoreInvi
         pleineLargeur
         className="anim-respire"
         onClick={async () => {
-          const r = await partagerDuel(code, score, noel);
+          const r = await partagerDuel(code, score, contexte);
           if (r === "copie" || r === "echec") setSecours(true);
           setMessage(
             r === "copie"
@@ -338,11 +391,11 @@ function Partage({ code, score, noel = false }: { code: string; score: ScoreInvi
           );
         }}
       >
-        <Epees className="w-6 h-6" /> {noel ? "Inviter la famille" : "Défier un ami"}
+        <Epees className="w-6 h-6" /> {veillee ? "Inviter la famille" : "Défier un ami"}
       </Bouton>
       <p className="text-base text-sable/70">
-        {noel
-          ? "Chacun reçoit le lien et joue sur son téléphone, sans compte."
+        {veillee
+          ? "Envoie le lien sur le groupe WhatsApp de la famille, ou à chacun par SMS."
           : "Il recevra un lien pour jouer les mêmes questions."}
       </p>
       {message && (
@@ -352,10 +405,10 @@ function Partage({ code, score, noel = false }: { code: string; score: ScoreInvi
       )}
       {secours && (
         <div className="grid grid-cols-2 gap-3">
-          <a href={lienWhatsApp(code, score, noel)} target="_blank" rel="noopener noreferrer" className="choix justify-center" style={{ animation: "none" }}>
+          <a href={lienWhatsApp(code, score, contexte)} target="_blank" rel="noopener noreferrer" className="choix justify-center" style={{ animation: "none" }}>
             WhatsApp
           </a>
-          <a href={lienSms(code, score, noel)} className="choix justify-center" style={{ animation: "none" }}>
+          <a href={lienSms(code, score, contexte)} className="choix justify-center" style={{ animation: "none" }}>
             SMS
           </a>
         </div>
@@ -367,11 +420,12 @@ function Partage({ code, score, noel = false }: { code: string; score: ScoreInvi
 // Le classement du duel, une fois joué (ou terminé)
 function TableauDuel({ duel, vientDeJouer, tresor }: { duel: InfosDuel; vientDeJouer: boolean; tresor: string[] }) {
   const moi = duel.joueurs.find((j) => j.moi);
+  const veillee = duel.genre === "veillee";
   const meilleurAutre = Math.max(-1, ...duel.joueurs.filter((j) => !j.moi).map((j) => j.score ?? -1));
   const verdict = !moi
     ? { texte: "Duel terminé", classe: "" }
     : meilleurAutre < 0
-      ? { texte: "En attente de tes amis", classe: "banderole-azur" }
+      ? { texte: veillee ? "En attente de la famille" : "En attente de tes amis", classe: "banderole-azur" }
       : (moi.score ?? 0) > meilleurAutre
         ? { texte: "Victoire !", classe: "banderole-sinople" }
         : (moi.score ?? 0) < meilleurAutre
@@ -399,14 +453,22 @@ function TableauDuel({ duel, vientDeJouer, tresor }: { duel: InfosDuel; vientDeJ
       )}
       {vientDeJouer && <Tresor objets={tresor} />}
       {!moi && duel.expire && (
-        <p className="text-lg text-gueules font-bold">Ce duel est terminé : il durait 7 jours.</p>
+        <p className="text-lg text-gueules font-bold">
+          {veillee ? "Cette veillée est terminée." : "Ce duel est terminé : il durait 7 jours."}
+        </p>
       )}
 
       <Carte className="space-y-3 text-left">
         {victoire && <Sceau className="absolute -top-7 -right-5 w-20 h-20 anim-sceau" />}
         <p className="font-cinzel font-bold text-lg">
           <span className="rubrique" aria-hidden="true">¶ </span>
-          {duel.je_suis_createur ? "Ton duel" : `Le duel de ${duel.createur}`}
+          {veillee
+            ? duel.je_suis_createur
+              ? "Ta veillée"
+              : `La veillée de ${duel.createur}`
+            : duel.je_suis_createur
+              ? "Ton duel"
+              : `Le duel de ${duel.createur}`}
         </p>
         <ol className="space-y-2">
           {duel.joueurs.map((j, i) => (
@@ -439,72 +501,118 @@ function TableauDuel({ duel, vientDeJouer, tresor }: { duel: InfosDuel; vientDeJ
         </ol>
         {meilleurAutre < 0 && moi && (
           <p className="text-base text-sable/70">
-            Personne d&apos;autre n&apos;a encore joué : défie un ami, son score
-            apparaîtra ici.
+            {veillee
+              ? "Personne d'autre n'a encore joué : invite la famille, les scores arriveront ici tout seuls."
+              : "Personne d'autre n'a encore joué : défie un ami, son score apparaîtra ici."}
           </p>
         )}
       </Carte>
 
-      {duel.theme === "fetes" && <BilanNoel duel={duel} />}
+      {veillee && <ObjectifCommun duel={duel} />}
+      <ClassementVilles joueurs={duel.joueurs} />
 
       {!duel.expire && (
-        <Partage code={duel.code} noel={duel.theme === "fetes"} score={moi?.score != null ? { score: moi.score, total: duel.total } : null} />
+        <Partage
+          code={duel.code}
+          score={moi?.score != null ? { score: moi.score, total: duel.total } : null}
+          contexte={{ genre: duel.genre, ville: moi?.ville }}
+        />
       )}
 
-      <Bouton variante="secondaire" pleineLargeur onClick={() => (window.location.href = "/duel")}>
-        Mes duels
+      <Bouton
+        variante="secondaire"
+        pleineLargeur
+        onClick={() => (window.location.href = veillee ? "/veillee" : "/duel")}
+      >
+        {veillee ? "Lancer une autre veillée" : "Mes duels"}
       </Bouton>
     </main>
   );
 }
 
-// Tournoi de Noël : les villes de la famille, et l'objectif commun.
-// Les scores ne sont connus qu'après avoir joué (get_duel), comme le tableau.
-function BilanNoel({ duel }: { duel: InfosDuel }) {
+// La bataille des villes : chaque ville marque la moyenne de ses joueurs
+// (une tablée de quatre Lyonnais ne gagne pas juste parce qu'ils sont
+// plus nombreux). Affichée dès que deux villes s'affrontent.
+function ClassementVilles({ joueurs }: { joueurs: Joueur[] }) {
+  const parVille = new Map<string, { total: number; nb: number }>();
+  for (const j of joueurs) {
+    if (j.score === null || !j.ville) continue;
+    const v = parVille.get(j.ville) ?? { total: 0, nb: 0 };
+    v.total += j.score;
+    v.nb += 1;
+    parVille.set(j.ville, v);
+  }
+  if (parVille.size < 2) return null;
+  const villes = [...parVille.entries()]
+    .map(([nom, v]) => ({ nom, moyenne: Math.round(v.total / v.nb), nb: v.nb }))
+    .sort((a, b) => b.moyenne - a.moyenne);
+  const egalite = villes[0].moyenne === villes[1].moyenne;
+
+  return (
+    <Carte className="space-y-3 text-left">
+      <p className="font-cinzel font-bold text-lg">
+        <span className="rubrique" aria-hidden="true">¶ </span>
+        La bataille des villes
+      </p>
+      <p className="text-lg font-bold text-center">
+        {egalite ? "Égalité entre les villes en tête !" : `${villes[0].nom} l'emporte !`}
+      </p>
+      <ol className="space-y-2">
+        {villes.map((v, i) => (
+          <li
+            key={v.nom}
+            className={`flex items-center gap-3 rounded-lg border-2 px-3 py-2 ${
+              i === 0 && !egalite ? "border-or bg-or/20" : "border-sable/20 bg-parchemin-2/60"
+            }`}
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border-2 border-sable bg-parchemin font-cinzel font-black">
+              {chiffreRomain(i + 1)}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-bold truncate">{v.nom}</span>
+              <span className="block text-sm text-sable/60">
+                {v.nb} joueur{v.nb > 1 ? "s" : ""}
+              </span>
+            </span>
+            <span className="font-cinzel font-black text-xl text-sinople">{v.moyenne}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="text-sm text-sable/60">Points moyens par joueur de chaque ville.</p>
+    </Carte>
+  );
+}
+
+// Veillée : un objectif à atteindre tous ensemble, 70 % des points
+// possibles de toute la tablée, pour que chacun joue aussi pour les autres
+function ObjectifCommun({ duel }: { duel: InfosDuel }) {
   const joues = duel.joueurs.filter((j) => j.score !== null);
   if (joues.length === 0) return null;
-  // Chaque ville additionne les points de ses défenseurs
-  const villes = new Map<string, number>();
-  for (const j of joues) villes.set(j.ville ?? "Ville inconnue", (villes.get(j.ville ?? "Ville inconnue") ?? 0) + (j.score ?? 0));
-  const classement = [...villes].sort((a, b) => b[1] - a[1]);
-  // Objectif commun : 70 % des points possibles, tous joueurs confondus
   const cumul = joues.reduce((t, j) => t + (j.score ?? 0), 0);
   const objectif = Math.round((duel.total * joues.length * 0.7) / 10) * 10;
-  const atteint = cumul >= objectif;
   return (
-    <>
-      <Carte className="space-y-3 text-left">
-        <p className="font-cinzel font-bold text-lg">
-          <span className="rubrique" aria-hidden="true">¶ </span>Objectif commun
-        </p>
-        <p className="text-lg">
-          Ensemble, vous avez <strong>{cumul}</strong> points sur les <strong>{objectif}</strong> visés.
-        </p>
-        <div className="h-5 rounded-full border-2 border-sable bg-parchemin-2 overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={objectif} aria-valuenow={Math.min(cumul, objectif)} aria-label="Objectif commun">
-          <div className="h-full bg-sinople" style={{ width: `${Math.min(100, (cumul / Math.max(objectif, 1)) * 100)}%` }} />
-        </div>
-        <p className="font-bold">
-          {atteint
-            ? "Objectif atteint : joyeux Noël à toute la tablée !"
-            : "Pas encore : invite d'autres joueurs pour l'atteindre !"}
-        </p>
-      </Carte>
-      {classement.length > 1 && (
-        <Carte className="space-y-3 text-left">
-          <p className="font-cinzel font-bold text-lg">
-            <span className="rubrique" aria-hidden="true">¶ </span>La bataille des villes
-          </p>
-          <ol className="space-y-2">
-            {classement.map(([ville, points], i) => (
-              <li key={ville} className="flex items-center gap-3">
-                <span className="font-cinzel font-black w-8">{chiffreRomain(i + 1)}</span>
-                <span className="flex-1 font-bold truncate">{ville}</span>
-                <span className="font-cinzel font-black text-sinople">{points}</span>
-              </li>
-            ))}
-          </ol>
-        </Carte>
-      )}
-    </>
+    <Carte className="space-y-3 text-left">
+      <p className="font-cinzel font-bold text-lg">
+        <span className="rubrique" aria-hidden="true">¶ </span>L&apos;objectif de la tablée
+      </p>
+      <p className="text-lg">
+        Ensemble, vous avez <strong>{cumul}</strong> points sur les <strong>{objectif}</strong> visés.
+      </p>
+      <div
+        className="h-5 rounded-full border-2 border-sable bg-parchemin-2 overflow-hidden"
+        role="progressbar"
+        aria-label="Objectif de la tablée"
+        aria-valuemin={0}
+        aria-valuemax={objectif}
+        aria-valuenow={Math.min(cumul, objectif)}
+      >
+        <div className="h-full bg-sinople" style={{ width: `${Math.min(100, (cumul / Math.max(objectif, 1)) * 100)}%` }} />
+      </div>
+      <p className="font-bold">
+        {cumul >= objectif
+          ? "Objectif atteint : joyeux Noël à toute la tablée !"
+          : "Pas encore : chaque joueur de plus vous en rapproche !"}
+      </p>
+    </Carte>
   );
 }

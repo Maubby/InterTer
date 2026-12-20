@@ -4,12 +4,13 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
-import { jouerSansCompte, memoriserRetour } from "@/lib/duel";
+import { memoriserRetour } from "@/lib/duel";
 import { Bouton } from "@/components/Bouton";
 import { Carte, Lettrine, Titre } from "@/components/Carte";
 import { Separateur } from "@/components/Fioritures";
 import { Epees } from "@/components/Icons";
 import { MesAmis } from "@/components/MesAmis";
+import { RejoindreInvite } from "@/components/RejoindreInvite";
 
 // Un duel dans la liste « Mes duels » (list_my_duels)
 type DuelResume = {
@@ -70,11 +71,10 @@ export default function PageDuels() {
     })();
   }, [supabase]);
 
-  // theme « fetes » : le Tournoi de Noël (10 défis), sinon un duel de 5 questions
-  async function lancer(theme?: "fetes") {
+  async function lancer() {
     setEnCours(true);
     setErreur(null);
-    const { data, error } = await supabase.rpc("create_duel", theme ? { p_theme: theme } : {});
+    const { data, error } = await supabase.rpc("create_duel");
     if (error || !data) {
       setErreur(error?.message ?? "Impossible de lancer le duel");
       setEnCours(false);
@@ -108,25 +108,10 @@ export default function PageDuels() {
 
       {phase === "chargement" && <p className="text-center">Chargement…</p>}
 
+      {/* Un prénom et une ville suffisent : pas besoin de compte */}
       {phase === "connecte-toi" && (
-        <Bouton
-          variante="primaire"
-          pleineLargeur
-          className="anim-respire"
-          disabled={enCours}
-          onClick={async () => {
-            setEnCours(true);
-            const err = await jouerSansCompte(supabase, "/duel");
-            if (err) {
-              setErreur(`Impossible de jouer sans compte : ${err}`);
-              setEnCours(false);
-            }
-          }}
-        >
-          🎄 Jouer sans compte
-        </Bouton>
+        <RejoindreInvite libelle="Je joue !" onRejoint={() => window.location.reload()} />
       )}
-      {phase === "connecte-toi" && erreur && <p className="text-gueules font-bold text-center">{erreur}</p>}
 
       {phase === "connecte-toi" && (
         <Bouton
@@ -158,14 +143,13 @@ export default function PageDuels() {
         <>
           {erreur && <p className="text-gueules font-bold text-center">{erreur}</p>}
           <Carte className="space-y-3 text-center border-gueules">
-            <Titre niveau={2}>🎄 Tournoi de Noël</Titre>
+            <Titre niveau={2}>🎄 La Veillée de Noël</Titre>
             <p className="text-lg">
-              Dix défis sur les traditions de Noël de nos régions. Lance le
-              tournoi, joue ta manche, puis envoie le lien à toute la famille :
-              chacun joue sur son téléphone, pour sa ville.
+              Dix défis sur les traditions de Noël de nos régions, pour toute la
+              famille : chacun joue sur son téléphone et défend sa ville.
             </p>
-            <Bouton variante="primaire" pleineLargeur className="anim-respire" onClick={() => lancer("fetes")} disabled={enCours}>
-              <Epees className="w-6 h-6" /> {enCours ? "Préparation…" : "Lancer le Tournoi de Noël"}
+            <Bouton variante="primaire" pleineLargeur className="anim-respire" onClick={() => (window.location.href = "/veillee")}>
+              <Epees className="w-6 h-6" /> Lancer une veillée
             </Bouton>
           </Carte>
 
