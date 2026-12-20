@@ -1,0 +1,738 @@
+<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>GeoGaming City</title>
+<script>
+/* ==== GG_CONFIG ==== */
+const GG_TITLE  = "Le tri du marché";
+const GG_INTRO  = "Les étals du marché couvert sont sens dessus dessous ! Chacun son tour : glissez chaque bloc vers le bon étal, ou tapez directement la colonne pour l'y envoyer.";
+const GG_POINTS = 2000; /* total obtenu au sans-faute, reparti sur toutes les bonnes reponses */
+const GG_MALUS  = 50;   /* retire par erreur. Sert aussi de grille d'arrondi des gains.
+                           Le total envoye ne descend jamais sous 0. */
+const GG_SPEED  = 1;    /* vitesse globale : 1 = normal · 1.5 = plus nerveux · 0.7 = plus posé.
+                           Regle la vitesse de chute ET la cadence d'apparition des blocs. */
+/* Les deux pages de texte du jeu. CONVENTION : le premier paragraphe devient le TITRE
+   de la page, les suivants le corps. Une ligne vide separe deux paragraphes.
+   GG_CULTURE s'affiche AVANT le jeu (c'est l'ancien point culturel de l'etape),
+   GG_BRAVO s'affiche APRES le resultat (c'est l'ancien texte de felicitation).
+   Laisser une chaine vide pour sauter la page. */
+const GG_CULTURE = "Le marché couvert des Explorateurs\n\nConstruite en 1898, la halle de fer et de verre accueille le marché chaque samedi matin. Une quarantaine d'étals s'y serrent.\n\nLes trois plus anciens sont le primeur, le fromager et la fleuriste, présents depuis l'ouverture.";
+const GG_BRAVO   = "À retenir\n\nLa halle de fer et de verre date de 1898 et ouvre le samedi matin.\n\nLe primeur, le fromager et la fleuriste y tiennent leur étal depuis l'ouverture.";
+/* Une entree = UNE COLONNE du plateau. label = l'en-tete affiche en haut de la colonne,
+   good = la liste des blocs qui tombent et qui appartiennent a cette colonne.
+   bad n'est PAS utilise par cette mecanique : laisser des tableaux vides.
+   IMPORTANT : libelles de blocs COURTS (un mot, 8 caracteres environ). La largeur d'un bloc
+   vaut la largeur d'ecran divisee par le nombre de colonnes : un libelle long se reduit tout seul.
+   RELAIS : le nombre total de blocs plafonne le nombre de joueurs, un bloc par joueur au
+   minimum. 9 blocs = jusqu'a 9 joueurs. */
+const GG_ITEMS  = [
+{"label": "Primeur", "good": ["Pomme", "Cerise", "Poire"], "bad": [], "note": "Le primeur est là depuis l'ouverture de la halle, en 1898."},
+{"label": "Fromager", "good": ["Comté", "Brie", "Chèvre"], "bad": [], "note": "Le fromager affine ses meules sous la halle."},
+{"label": "Fleuriste", "good": ["Tulipe", "Rose", "Lilas"], "bad": [], "note": "La fleuriste ouvre l'étal le plus coloré du samedi."}
+];
+/* ==== /GG_CONFIG ==== */
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap"><style>
+/* ==== GG_THEME · GeoGaming City, commun à tous les jeux du parcours ==== */
+:root{
+  --gg-font:Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --gg-bg1:#2b9bf0; --gg-bg2:#1167c4; --gg-bg3:#0b2d5c;
+  --gg-ink:#ffffff; --gg-ink2:#d6ebff;
+  --gg-accent:#ffc21f; --gg-accent2:#ffe066; --gg-blade:#ffffff; --gg-blade-hot:#ffe066;
+  --gg-good:#7ee2a8; --gg-bad:#ff8a80;
+  --gg-token-ink:#0a1b2d; --gg-tint-bad:#ffd6d6;
+  --gg-pal:#ffe066,#7cc8ff,#ff9eb8,#8fe3b0,#ffc08a,#c4b5ff,#ffffff;
+  --gg-r:18px;
+  /* mêmes couleurs sous les noms des moteurs « escape game emploi » */
+  --bg-top:#2b9bf0;--bg-mid:#1167c4;--bg-bot:#0b2d5c;
+  --ink:#0a1b2d;--soft:#5b6b78;--card:#ffffff;--line:#cfe3f8;
+  --gold:#ffc21f;--gold-2:#ffe066;
+  --good:#16a34a;--good-2:#4ade80;--good-bg:#dcfce7;
+  --bad:#e11d48;--bad-bg:#ffe4e6;
+}
+:root body{font-family:var(--gg-font)}
+:root h1,:root h2,:root h3,:root .big{font-family:var(--gg-font);letter-spacing:-.01em}
+:root .page .body{background:#fff;border:2px solid #0a1b2d;border-radius:20px;box-shadow:5px 5px 0 rgba(10,27,45,.35)}
+:root .page .body h2{color:#1167c4}
+:root .page .body p{color:#0a1b2d}
+:root .page .kicker{color:#ffe066;opacity:1}
+:root .tag,:root .ib{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+:root .note{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
+/* la petite ville en bas de l'écran */
+body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:110px;z-index:-1;pointer-events:none;opacity:.14;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 110'%3E%3Cg fill='%23fff'%3E%3Crect x='0' y='62' width='30' height='48' rx='3'/%3E%3Crect x='34' y='40' width='26' height='70' rx='3'/%3E%3Crect x='64' y='72' width='22' height='38' rx='3'/%3E%3Crect x='90' y='28' width='30' height='82' rx='3'/%3E%3Cpath d='M90 30 105 12 120 30z'/%3E%3Crect x='124' y='56' width='40' height='54' rx='3'/%3E%3Crect x='168' y='36' width='20' height='74' rx='3'/%3E%3Ccircle cx='178' cy='34' r='8'/%3E%3Crect x='192' y='66' width='34' height='44' rx='3'/%3E%3Crect x='230' y='46' width='28' height='64' rx='3'/%3E%3Crect x='262' y='22' width='14' height='88' rx='2'/%3E%3Cpath d='M262 24 269 4 276 24z'/%3E%3Crect x='280' y='58' width='40' height='52' rx='3'/%3E%3C/g%3E%3C/svg%3E") repeat-x left bottom/320px 110px}
+/* ==== /GG_THEME ==== */
+/* ==== GG_CSS · identique dans tous les jeux, ne pas editer ==== */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{font:600 16px/1.45 var(--gg-font);color:var(--gg-ink);height:100dvh;display:flex;flex-direction:column;
+  background:radial-gradient(120% 90% at 50% 0%,var(--gg-bg1) 0%,var(--gg-bg2) 55%,var(--gg-bg3) 100%);
+  user-select:none;-webkit-user-select:none}
+#hud{display:flex;align-items:center;gap:8px;row-gap:6px;flex-wrap:wrap;padding:10px 12px 0;flex:0 0 auto}
+.tag{background:#ffffff1a;border:1px solid #ffffff26;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:800;white-space:nowrap}
+.tag b{color:var(--gg-accent2)}
+.sp{flex:1}
+.ib{background:#ffffff14;border:1px solid #ffffff26;border-radius:12px;color:var(--gg-ink);font-family:inherit;font-weight:800;font-size:13px;line-height:1;padding:9px 11px;cursor:pointer;min-height:36px}
+.ib:active{transform:translateY(1px)}
+#q{flex:0 0 auto;padding:10px 16px 6px;text-align:center;font-size:clamp(15px,4.2vw,20px);font-weight:800;letter-spacing:-.01em;text-shadow:0 2px 10px #0008}
+#stage{position:relative;flex:1 1 auto;min-height:0}
+#ov{position:absolute;inset:0;display:grid;place-items:center;padding:18px;z-index:5;text-align:center;
+  background:color-mix(in srgb,var(--gg-bg3) 90%,transparent);backdrop-filter:blur(6px)}
+#ov.hide{display:none}
+.panel{width:min(460px,100%);max-height:100%;overflow:auto;touch-action:pan-y}
+h1{font-size:clamp(22px,6.4vw,30px);margin:0 0 8px;letter-spacing:-.02em}
+.lead{font-size:14.5px;font-weight:600;color:var(--gg-ink2);margin:0 0 16px}
+.big{font-size:clamp(34px,11vw,48px);font-weight:900;letter-spacing:-.03em;line-height:1;margin:6px 0 2px}
+.big i{font-style:normal;color:var(--gg-accent2)}
+.pts{display:inline-block;background:linear-gradient(135deg,var(--gg-accent2),var(--gg-accent));color:#0a1b2d;
+  font-weight:900;border-radius:999px;padding:8px 18px;font-size:17px;margin:10px 0 4px}
+.miss{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 0}
+.miss span{background:color-mix(in srgb,var(--gg-bad) 14%,transparent);border:1px solid color-mix(in srgb,var(--gg-bad) 40%,transparent);
+  color:color-mix(in srgb,var(--gg-bad) 35%,white);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700}
+.note{font-size:13.5px;font-weight:600;color:var(--gg-ink2);background:#ffffff0f;border-radius:var(--gg-r);padding:12px 14px;margin:14px 0 0;text-align:left}
+.go{margin-top:18px;width:100%;border:0;border-radius:var(--gg-r);padding:16px;font-family:inherit;font-weight:900;font-size:17px;line-height:1;color:#0a1b2d;
+  background:linear-gradient(135deg,var(--gg-accent2),var(--gg-accent));cursor:pointer;
+  box-shadow:0 10px 26px color-mix(in srgb,var(--gg-accent) 25%,transparent)}
+/* PAS de translateY ici : la zone defilable d'un conteneur inclut les boites TRANSFORMEES
+   de ses descendants. Le bouton etant le dernier element de .panel, un decalage de 1 px
+   pendant l'appui suffisait a faire apparaitre une barre de defilement sur toute page qui
+   tient pile dans la hauteur. Un scale inferieur a 1 reduit la boite, donc ne peut jamais
+   agrandir cette zone, et l'ombre qui se resserre lit comme un enfoncement. */
+.go:active{transform:scale(.99);box-shadow:0 3px 10px color-mix(in srgb,var(--gg-accent) 30%,transparent)}
+#flash{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:0;transition:opacity .18s}
+#banner{position:absolute;left:0;right:0;top:34%;text-align:center;pointer-events:none;z-index:3;opacity:0;
+  font-weight:900;font-size:clamp(28px,10.5vw,52px);letter-spacing:-.02em;color:var(--gg-accent2);
+  text-shadow:0 4px 22px #000b,0 0 42px var(--gg-accent)}
+#banner.on{animation:bn .9s cubic-bezier(.2,.9,.2,1)}
+@keyframes bn{0%{opacity:0;transform:scale(.5) rotate(-7deg)}22%{opacity:1;transform:scale(1.16) rotate(3deg)}
+  58%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(1.06)}}
+.tag.hot{background:color-mix(in srgb,var(--gg-blade-hot) 30%,transparent);border-color:var(--gg-blade-hot)}
+.tag.ko{animation:ko .4s}
+@keyframes ko{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
+.tag.ko b{color:var(--gg-bad)}
+.warn{display:inline-block;margin:0 0 14px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:800;
+  background:color-mix(in srgb,var(--gg-bad) 16%,transparent);color:color-mix(in srgb,var(--gg-bad) 30%,white)}
+.brk{font-size:13.5px;font-weight:700;color:var(--gg-ink2);margin:10px 0 0}
+.brk s{color:color-mix(in srgb,var(--gg-bad) 30%,white);text-decoration:none}
+/* pages de texte (point culturel, felicitation) : rendu IDENTIQUE dans tous les jeux.
+   Ce sont les deux SEULS ecrans du jeu qui se lisent vraiment, le reste se regarde :
+   ils ont donc leur propre contraste, sombre sur blanc, et un corps nettement plus grand.
+   Le titre vit DANS la boite : l'ensemble se lit comme une seule carte posee sur le fond.
+   Montserrat en tete de pile pour coller a la charte de la plateforme ; la ou elle n'est
+   pas disponible on retombe sur la police du theme. AUCUNE police web n'est chargee,
+   le jeu reste sans la moindre ressource externe. */
+.page{text-align:left;font-family:Montserrat,var(--gg-font)}
+.page .kicker{display:block;text-align:center;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:800;color:var(--gg-ink2);opacity:.8;margin:0 0 10px}
+.page .body{background:#ffffff;border-radius:var(--gg-r);padding:18px 18px 20px;
+  box-shadow:0 12px 30px #00000059}
+.page .body h2{font-size:clamp(21px,6.2vw,26px);line-height:1.22;margin:0 0 13px;letter-spacing:-.02em;
+  text-align:center;font-weight:900;color:var(--gg-token-ink)}
+.page .body p{font-size:16.5px;line-height:1.58;font-weight:500;color:var(--gg-token-ink);margin:0 0 13px}
+.page .body p:last-child{margin-bottom:0}
+/* ecran court (iPhone SE, vieux Android) : on resserre plutot que de laisser defiler.
+   Un debordement de quelques dizaines de pixels est le plus traitre de tous : on croit
+   la page finie et on ne voit pas le bouton, juste sous la ligne de flottaison. */
+@media (max-height:720px){
+  .page .body{padding:14px 15px 16px}
+  .page .body h2{font-size:clamp(19px,5.6vw,22px);margin:0 0 11px}
+  .page .body p{font-size:15px;line-height:1.5;margin:0 0 11px}
+}
+/* ==== /GG_CSS ==== */
+/* ==== GG_RELAY_CSS · identique dans tous les jeux, ne pas editer ====
+   Tour de table : composition de l'equipe, carte de passation, classement final.
+   Tout est rendu DANS l'overlay #ov, donc aucun calque supplementaire.
+   #rhint et pas #hint : plusieurs jeux ont deja un #hint dans leur plateau. */
+.row{display:flex;gap:7px;margin:0 0 9px}
+#nom{flex:1 1 auto;min-width:0;min-height:46px;border-radius:12px;border:1px solid #ffffff33;
+  background:#ffffff14;color:var(--gg-ink);font-family:inherit;font-weight:800;font-size:15px;padding:10px 13px}
+#nom::placeholder{color:#ffffff6b}
+#add{flex:0 0 auto;min-height:46px;border-radius:12px;border:0;cursor:pointer;padding:0 16px;
+  font-family:inherit;font-weight:900;font-size:15px;color:#0a1b2d;
+  background:linear-gradient(135deg,var(--gg-accent2),var(--gg-accent))}
+#tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:34px}
+.tg{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 8px 7px 13px;
+  font-family:inherit;font-weight:900;font-size:13px;color:var(--gg-token-ink);
+  background:linear-gradient(165deg,#ffffff,#e9eef5)}
+.tg button{border:0;background:#00000014;border-radius:50%;width:20px;height:20px;cursor:pointer;
+  font-family:inherit;font-weight:900;font-size:13px;line-height:1;color:#7a2f2f;padding:0}
+#rhint{min-height:20px;margin-top:9px;text-align:center;font-size:12px;line-height:1.25;font-weight:800;color:var(--gg-ink2)}
+#rhint.no{color:var(--gg-bad);animation:ko .4s}
+#rhint.go2{color:var(--gg-accent2)}
+.go.off{opacity:.4;pointer-events:none}
+.kick{display:block;text-align:center;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:900;color:var(--gg-ink2);opacity:.65;margin:0 0 9px}
+.prev{display:inline-block;margin:0 0 12px;padding:7px 14px;border-radius:999px;background:#ffffff0f;
+  font-size:13px;font-weight:800;color:var(--gg-ink2)}
+.prev b{color:var(--gg-accent2)}
+.queue{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0 0}
+.queue span{background:#ffffff12;border:1px solid #ffffff2b;border-radius:999px;padding:6px 12px;
+  font-size:12.5px;font-weight:800;color:var(--gg-ink2)}
+.queue span.ok{background:#ffffff21;color:var(--gg-ink)}
+.queue span.me{background:linear-gradient(135deg,var(--gg-accent2),var(--gg-accent));color:#0a1b2d;border-color:transparent}
+.rank{display:flex;flex-direction:column;gap:6px;margin:12px 0 0;text-align:left}
+.rank div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#ffffff0f;
+  border-radius:12px;padding:9px 12px;font-weight:900;font-size:14px}
+.rank div:first-child{background:linear-gradient(135deg,var(--gg-accent2),var(--gg-accent));color:#0a1b2d}
+.rank em{display:block;font-style:normal;font-weight:700;font-size:11.5px;opacity:.72;margin-top:2px}
+.rank i{font-style:normal;flex:0 0 auto;white-space:nowrap}
+.sumline{font-size:13px;font-weight:800;color:var(--gg-ink2);margin:11px 0 0;line-height:1.4}
+.sumline b{color:var(--gg-accent2)}
+.sumline s{color:color-mix(in srgb,var(--gg-bad) 30%,white);text-decoration:none}
+/* ==== /GG_RELAY_CSS ==== */
+/* ==== GG_GAME_CSS · propre a ce jeu ==== */
+/* z-index:1 sur #board : le plateau devient un contexte d'empilement,
+   donc AUCUN bloc ni particule ne peut passer par-dessus #banner, #flash ou #ov. */
+#board{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;gap:6px;padding:8px 10px 6px;
+  touch-action:none}
+/* Le body ne bloque plus le pan (corrige dans GG_CSS le 03/08) : seul le plateau
+   le fait, via touch-action:none ci-dessus. Sans ca l'ecran de fin ne defilait pas
+   au doigt des 5 erreurs, le bouton Continuer passait sous la ligne de flottaison. */
+#board.shake{animation:shk .42s}
+@keyframes shk{0%,100%{transform:translate(0,0)}18%{transform:translate(-7px,3px)}
+  42%{transform:translate(6px,-3px)}68%{transform:translate(-4px,-2px)}86%{transform:translate(3px,1px)}}
+/* les en-tetes sont SOUS le puits : les blocs tombent vers le bas, la colonne doit etre
+   annoncee la ou le bloc atterrit, et a portee de pouce. margin-top negatif pour annuler
+   le gap de #board : l'en-tete se colle au puits et lit comme une tablette continue. */
+#heads{flex:0 0 auto;display:flex;gap:8px;margin-top:-6px}
+.head{flex:1 1 0;min-width:0;min-height:62px;padding:9px 5px;border-radius:3px 3px 14px 14px;
+  background:#ffffff26;border:1px solid #ffffff54;border-top:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  font-size:13.5px;font-weight:900;line-height:1.14;letter-spacing:-.02em;text-align:center;
+  overflow-wrap:break-word;transition:background .2s,border-color .2s,box-shadow .2s}
+.head b{font-size:11.5px;font-weight:900;letter-spacing:.04em;color:var(--gg-ink2);
+  background:#00000042;border-radius:999px;padding:2px 9px}
+.head.full{background:color-mix(in srgb,var(--gg-good) 26%,transparent);border-color:color-mix(in srgb,var(--gg-good) 78%,transparent)}
+.head.full b{color:var(--gg-good);background:#00000052}
+.head.aim{background:color-mix(in srgb,var(--gg-accent) 36%,transparent);border-color:var(--gg-accent2);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--gg-accent2) 55%,transparent),
+             0 -8px 20px color-mix(in srgb,var(--gg-accent) 32%,transparent)}
+.head.aim b{color:var(--gg-accent2);background:#00000052}
+#well{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;border-radius:14px 14px 3px 3px;
+  background:linear-gradient(180deg,#ffffff0a,#00000030);box-shadow:inset 0 0 0 1px #ffffff1c}
+/* meme largeur et meme gap que #heads : les rails tombent pile sous les en-tetes */
+#tracks{position:absolute;inset:0;display:flex;gap:8px}
+.track{flex:1 1 0;min-width:0;position:relative;border-radius:12px 12px 0 0;
+  background:repeating-linear-gradient(0deg,#ffffff0a 0 1px,transparent 1px 26px)}
+.track:after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .34s;
+  background:linear-gradient(180deg,transparent 18%,#ffffff59)}
+.track.lit:after{opacity:1;transition:none}
+.track.g:after{background:linear-gradient(180deg,transparent 18%,color-mix(in srgb,var(--gg-good) 46%,transparent))}
+.track.r:after{background:linear-gradient(180deg,transparent 18%,color-mix(in srgb,var(--gg-bad) 46%,transparent))}
+#floor{position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;opacity:0;z-index:1;
+  transform-origin:50% 100%;background:linear-gradient(90deg,transparent,var(--gg-accent2),transparent)}
+#floor.on{animation:fl .42s ease-out}
+@keyframes fl{0%{opacity:0;transform:scaleY(4)}26%{opacity:1}100%{opacity:0;transform:scaleY(1)}}
+#ghost{position:absolute;z-index:1;pointer-events:none;border:2px dashed var(--gg-accent2);border-radius:10px;
+  background:color-mix(in srgb,var(--gg-accent) 12%,transparent);
+  transition:left .15s cubic-bezier(.2,.9,.2,1),width .15s,top .15s,height .15s}
+#ghost.off{display:none}
+.blk{position:absolute;z-index:2;display:grid;place-items:center;padding:2px 6px;border-radius:10px;overflow:hidden;
+  color:var(--gg-token-ink);background:linear-gradient(165deg,#ffffff,#e8e6da);
+  box-shadow:0 8px 18px #0007,0 0 0 1px #ffffff8c inset;
+  transform-origin:50% 100%;transition:left .13s cubic-bezier(.2,.9,.2,1);will-change:top,transform}
+/* police ajustee bloc par bloc : un libelle court reste en grand,
+   seul un libelle long se reduit. Mieux qu'une taille commune tiree vers le bas. */
+.blk .bt{width:100%;text-align:center;white-space:nowrap;overflow:hidden;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.blk i{position:absolute;top:0;right:4px;font-style:normal;font-size:11px;font-weight:900}
+.blk.g{background:linear-gradient(165deg,#d9ffdf,var(--gg-good));box-shadow:0 6px 14px #0006,0 0 0 2px #ffffffb0 inset}
+.blk.g i{color:#0e6b39}
+.blk.r{background:linear-gradient(165deg,#ffc9c9,var(--gg-bad));color:#fff;box-shadow:0 6px 14px #0006,0 0 0 2px #ffffff8c inset}
+.blk.r i{color:#5e0000}
+.blk.land{animation:sq .28s cubic-bezier(.2,.9,.2,1)}
+@keyframes sq{0%{transform:scale(1.1,.62)}55%{transform:scale(.97,1.05)}100%{transform:none}}
+.p{display:block;position:absolute;z-index:3;width:7px;height:7px;border-radius:2px;pointer-events:none}
+#hint{flex:0 0 auto;min-height:26px;padding:0 4px;display:flex;align-items:center;justify-content:center;
+  font-size:11.5px;line-height:1.2;font-weight:800;color:var(--gg-ink2);text-align:center}
+#banner.sm{font-size:clamp(17px,5.6vw,26px)}
+/* ==== /GG_GAME_CSS ==== */
+</style>
+<div id=hud>
+  <div class=tag id=pl hidden></div>
+  <div class=tag id=sc>Bloc <b><span id=nf>1</span>/<span id=nt>-</span></b> · <b><span id=np>0</span></b> pts</div>
+  <div class=sp></div>
+  <button class=ib id=mute aria-label=Son>🔊</button>
+  <button class=ib id=stop hidden>Terminer</button>
+</div>
+<div id=stage>
+  <div id=board>
+    <div id=well>
+      <div id=tracks></div>
+      <div id=floor></div>
+      <div id=ghost class=off></div>
+    </div>
+    <div id=heads></div>
+    <div id=hint></div>
+  </div>
+  <div id=banner></div>
+  <div id=flash></div>
+  <div id=ov><div class=panel id=panel></div></div>
+</div>
+<script>
+/* ---------- refs ---------- */
+const ov=document.getElementById('ov'),panel=document.getElementById('panel'),
+      nfEl=document.getElementById('nf'),ntEl=document.getElementById('nt'),npEl=document.getElementById('np'),
+      scEl=document.getElementById('sc'),muteEl=document.getElementById('mute'),stopEl=document.getElementById('stop'),
+      bnEl=document.getElementById('banner'),flashEl=document.getElementById('flash'),plEl=document.getElementById('pl'),
+      boardEl=document.getElementById('board'),headsEl=document.getElementById('heads'),
+      wellEl=document.getElementById('well'),tracksEl=document.getElementById('tracks'),
+      floorEl=document.getElementById('floor'),ghostEl=document.getElementById('ghost'),
+      hintEl=document.getElementById('hint');
+const CS=getComputedStyle(document.documentElement),V=n=>CS.getPropertyValue('--gg-'+n).trim();
+const C_GOOD=V('good'),C_BAD=V('bad');
+const GG_TOTAL=GG_ITEMS.reduce((n,it)=>n+it.good.length,0);
+
+/* ---------- son (synthese, aucun fichier) ---------- */
+let AC=null,muted=false;
+const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+function env(node,g0,d){const g=ac().createGain(),t=ac().currentTime;g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(g0,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  node.connect(g);g.connect(ac().destination);}
+function tone(f,d,type,g0,f2){if(muted)return;const o=ac().createOscillator(),t=ac().currentTime;o.type=type||'triangle';
+  o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  env(o,g0||.22,d);o.start();o.stop(t+d+.02);}
+function noise(d,f,q,g0){if(muted)return;const n=Math.floor(ac().sampleRate*d),b=ac().createBuffer(1,n,ac().sampleRate),a=b.getChannelData(0);
+  for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);
+  const s=ac().createBufferSource();s.buffer=b;const bp=ac().createBiquadFilter();
+  bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q||1;s.connect(bp);env(bp,g0||.3,d);s.start();}
+const sDeal=()=>noise(.16,1700,1.1,.2);
+const sTap=()=>{noise(.05,3200,2,.1);tone(760,.07,'triangle',.1);};
+const sPlace=()=>{noise(.09,1100,1.4,.24);tone(300,.1,'square',.08);};
+const sChip=n=>{for(let i=0;i<Math.min(n,5);i++)setTimeout(()=>{noise(.05,4200+Math.random()*900,3,.16);
+  tone(1500+Math.random()*400,.06,'square',.06)},i*55);};
+const sWinR=()=>{tone(523,.14,'triangle',.2);setTimeout(()=>tone(784,.3,'triangle',.24,1046),90);};
+/* feedback negatif doux : deux sinus descendants, pas de scie ni de bruit large */
+const sLoseR=()=>{tone(392,.3,'sine',.17,330);setTimeout(()=>tone(294,.42,'sine',.14,247),120);
+  noise(.1,150,1.2,.06);};
+const sWin=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.4,'triangle',.22),i*95));
+muteEl.onclick=()=>{muted=!muted;muteEl.textContent=muted?'🔇':'🔊';};
+
+/* ---------- etat ---------- */
+let round=0,foundAll=0,wrong=0,queue=[],cols=[],cur=null,target=0,
+    running=false,raf=0,last=0,fastDrop=false,busy=true,log=[],colX=[],CELL=44,played=0;
+const GAPY=2,FALLT=5.4; /* duree de traversee du puits en secondes, a GG_SPEED = 1 */
+/* les gains tombent sur la grille du malus : que des valeurs rondes,
+   et le sans-faute vaut toujours exactement GG_POINTS */
+const STEP=(GG_MALUS>0&&GG_POINTS/GG_TOTAL>=GG_MALUS*2)?GG_MALUS:1;
+const gained=n=>n>=GG_TOTAL?GG_POINTS:Math.round(GG_POINTS*n/GG_TOTAL/STEP)*STEP;
+/* le total de l'equipe = la somme des joueurs (voir GG_RELAY_JS), jamais sous 0 */
+const score=()=>teamPts();
+function refreshHud(){nfEl.textContent=Math.min(round+1,GG_TOTAL);npEl.textContent=score();playerTag();}
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function banner(txt,col){bnEl.style.color=col||'';bnEl.textContent=txt;
+  bnEl.classList.remove('on');void bnEl.offsetWidth;bnEl.classList.add('on');}
+function flash(col,o){flashEl.style.background=col;flashEl.style.opacity=o;setTimeout(()=>flashEl.style.opacity=0,60);}
+/* la classe sm est posee OU retiree a chaque appel : jamais de style residuel */
+function bannerAt(txt,col,sm){bnEl.classList.toggle('sm',!!sm);banner(txt,col);}
+
+/* ==== GG_RELAY_JS · identique dans tous les jeux, ne pas editer ====
+   Tour de table : chacun inscrit son prenom, joue son tour, et un classement individuel
+   cloture l'epreuve. Le jeu fournit les libelles (PTS_WORD, UNIT_1/UNIT_N, HIT_1/HIT_N),
+   trois phrases (setupLead, rosterHint, turnLead) et sa fonction beginTurn().
+   REGLE 1 : chaque joueur a de quoi jouer, quoi qu'il arrive. Selon les jeux, soit les
+   unites sont reparties par quotas sur le tour de table (quotas(), somme exactement egale
+   a GG_TOTAL, ce qui plafonne alors le nombre de joueurs), soit chaque joueur recoit son
+   propre lot et GG_TOTAL grandit avec l'effectif.
+   REGLE 2 : ce que l'equipe empoche est LA SOMME des points de ses joueurs, par definition
+   et non par coincidence. Chaque gain individuel est le delta exact du bareme
+   (gained(n)-gained(n-1)), donc la somme retombe toujours pile sur GG_POINTS au sans-faute.
+   Seul le total envoye a la plateforme est plafonne par le bas a 0. */
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function quotas(n){const q=Array(n).fill(GG_TOTAL/n|0);for(let i=0;i<GG_TOTAL%n;i++)q[i]++;return q}
+let noms=[],players=[],turn=0,QUOTA=[];
+const me=()=>players[turn];
+/* le score de l'equipe EST la somme des scores individuels */
+const teamSum=()=>players.reduce((s,p)=>s+p.pts,0);
+const teamPts=()=>Math.max(0,teamSum());
+/* passation : deux notes montantes, on annonce le joueur suivant */
+const sTurn=()=>{tone(523,.16,'triangle',.18);setTimeout(()=>tone(784,.24,'triangle',.2),110);};
+function gain(d){const p=me();if(p){p.pts+=d;p.hit++}}
+function loss(){const p=me();if(p){p.pts-=GG_MALUS;p.err++}}
+function playerTag(){const p=me();if(!p||players.length<2){plEl.hidden=true;return}plEl.hidden=false;
+  plEl.innerHTML='👤 '+esc(p.n)+' · <b>'+(p.pts>0?'+':'')+p.pts+'</b>';}
+function relayIntro(){
+  ov.className='';stopEl.hidden=true;plEl.hidden=true;
+  panel.innerHTML='<h1>'+GG_TITLE+'</h1><p class=lead>'+GG_INTRO+'</p>'+
+    (GG_MALUS>0?'<div class=warn>Attention : chaque erreur coûte '+GG_MALUS+' '+PTS_WORD+'</div>':'')+
+    '<button class=go id=go>Jouer seul</button><button class=go id=go2 style="margin-top:10px;background:none;border:2px solid var(--gg-accent2);color:var(--gg-ink)">Jouer à plusieurs</button>';
+  document.getElementById('go').onclick=()=>{noms=['Vous'];startGame()};
+  document.getElementById('go2').onclick=setupScreen;
+}
+/* saisie des prenoms : rendue dans l'overlay, les elements sont donc recrees a chaque passage.
+   Appeler setupScreen() remet TOUT l'etat a zero : c'est le reset complet du jeu. */
+function setupScreen(){
+  ov.className='';stopEl.hidden=true;plEl.hidden=true;noms=[];
+  panel.innerHTML='<h1>Qui joue ?</h1><p class=lead>'+setupLead()+'</p>'+
+    '<div class=row><input id=nom type=text placeholder="Ajouter un prénom" autocomplete=off maxlength=14>'+
+    '<button id=add type=button>Ajouter</button></div><div id=tags></div><div id=rhint></div>'+
+    '<button class="go off" id=go>Commencer</button>';
+  const nomEl=document.getElementById('nom'),tagsEl=document.getElementById('tags'),
+        hEl=document.getElementById('rhint'),goEl=document.getElementById('go');
+  const setHint2=()=>{hEl.className=noms.length>=2?'go2':'';
+    hEl.textContent=noms.length<2?'Ajoutez au moins deux prénoms':rosterHint(noms.length);
+    goEl.classList.toggle('off',noms.length<2);};
+  const no=m=>{hEl.textContent=m;hEl.className='';void hEl.offsetWidth;hEl.className='no';
+    sTap();setTimeout(setHint2,1500/GG_SPEED);};
+  const render=()=>{
+    tagsEl.innerHTML='';
+    noms.forEach(n=>{
+      const d=document.createElement('span');d.className='tg';
+      const s=document.createElement('span');s.textContent=n;d.appendChild(s);
+      const b=document.createElement('button');b.type='button';b.textContent='×';
+      b.setAttribute('aria-label','Retirer '+n);
+      b.onclick=()=>{noms=noms.filter(x=>x!==n);render();setHint2();sTap()};
+      d.appendChild(b);tagsEl.appendChild(d);
+    });
+  };
+  const add=()=>{
+    const v=nomEl.value.trim();if(!v)return;
+    if(noms.some(n=>n.toLowerCase()===v.toLowerCase()))return no('Ce prénom est déjà dans la liste');
+    if(noms.length>=MAXJ)return no(MAXJ+' joueurs au maximum pour cette épreuve');
+    noms.push(v);nomEl.value='';render();setHint2();sPlace();
+  };
+  document.getElementById('add').onclick=add;
+  nomEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add()}});
+  goEl.onclick=()=>{if(noms.length>=2)startGame()};
+  render();setHint2();
+  try{ac().resume()}catch(_){}
+}
+/* carte de passation : qui joue, ce que contient son tour, ou en est l'equipe */
+function turnCard(prev){
+  if(players.length<2){refreshHud();beginTurn();return}
+  ov.className='';stopEl.hidden=true;
+  const p=me();refreshHud();sTurn();
+  panel.innerHTML=
+    '<span class=kick>Tour '+(turn+1)+' sur '+players.length+'</span>'+
+    (prev?'<div class=prev>'+prev+'</div>':'')+
+    '<div class=big>À toi, <i>'+esc(p.n)+'</i></div>'+
+    '<p class=lead>'+turnLead(QUOTA[turn])+'</p>'+
+    '<div class=queue>'+players.map((x,i)=>'<span class="'+(i===turn?'me':x.done?'ok':'')+'">'+
+      esc(x.n)+(x.done?' · '+x.pts:'')+'</span>').join('')+'</div>'+
+    '<button class=go id=go>'+(turn?'Téléphone passé · c\'est parti':'C\'est parti')+'</button>';
+  document.getElementById('go').onclick=beginTurn;
+}
+function endTurn(){
+  const p=me();p.done=1;
+  const line=esc(p.n)+' : '+(p.hit?p.hit+' '+(p.hit>1?HIT_N:HIT_1):'aucune '+HIT_1)+
+    (p.err?' · '+p.err+' erreur'+(p.err>1?'s':''):'')+' · <b>'+p.pts+' '+PTS_WORD+'</b>';
+  turn++;
+  if(turn>=players.length){finish();return}
+  turnCard(line);
+}
+/* classement final. Terminer en cours de tour : le tour compte des qu'il a produit quelque chose. */
+function rankHTML(){
+  const cur=players[turn];if(cur&&(cur.hit||cur.err))cur.done=1;
+  if(players.length<2)return '';
+  const cls=players.slice().sort((a,b)=>b.pts-a.pts||b.hit-a.hit);
+  return '<div class=rank>'+cls.map((p,i)=>'<div><span>'+(i+1)+'. '+esc(p.n)+'<em>'+
+    (p.done?(p.hit?p.hit+' '+(p.hit>1?HIT_N:HIT_1):'aucune '+HIT_1)+
+            (p.err?' · '+p.err+' erreur'+(p.err>1?'s':''):'')
+          :'tour non joué')+'</em></span><i>'+p.pts+' '+PTS_WORD+'</i></div>').join('')+'</div>';
+}
+/* l'addition affichee en clair : le total de l'equipe est la somme des joueurs */
+function sumHTML(){
+  if(players.length<2)return '';
+  const cls=players.slice().sort((a,b)=>b.pts-a.pts),
+    terms=cls.map((p,i)=>(i?(p.pts<0?' − ':' + '):(p.pts<0?'− ':''))+Math.abs(p.pts)).join('');
+  return '<div class=sumline>Somme de l\'équipe : '+terms+' = <b>'+teamSum()+'</b> '+PTS_WORD+
+    (teamSum()<0?' · <s>plancher à 0</s>':'')+'</div>';
+}
+function champTitle(){
+  if(players.length<2)return '';
+  const cls=players.slice().sort((a,b)=>b.pts-a.pts),top=cls.length?cls[0].pts:0,
+        ch=cls.filter(p=>p.pts===top&&top>0);
+  return ch.length>1?'Ex æquo !':ch.length?'Bravo '+esc(ch[0].n)+' !':'';
+}
+/* ==== /GG_RELAY_JS ==== */
+/* libelles et phrases du relais pour ce jeu */
+const PTS_WORD='points',UNIT_1='pièce',UNIT_N='pièces',
+      HIT_1='pièce bien rangée',HIT_N='pièces bien rangées';
+const MAXJ=Math.max(2,Math.min(GG_TOTAL,10));
+const setupLead=()=>'Chacun son tour, dans l\'ordre d\'inscription. Les '+GG_TOTAL+' '+UNIT_N+
+  ' à ranger se partagent entre les joueurs, donc '+MAXJ+' au maximum.';
+const rosterHint=n=>n+' joueur'+(n>1?'s':'')+' · '+quotas(n).join(' + ')+' '+UNIT_N;
+const turnLead=q=>q+' '+(q>1?UNIT_N:UNIT_1)+' à ranger avant de passer le téléphone';
+
+/* ---------- plateau ---------- */
+/* les colonnes sont de VRAIS elements (.track) : on lit leur rect au lieu
+   de recalculer des offsets a la main, ca ne peut pas deraper. */
+function buildBoard(){
+  headsEl.innerHTML='';tracksEl.innerHTML='';
+  GG_ITEMS.forEach(it=>{
+    const h=document.createElement('div');h.className='head';
+    h.appendChild(document.createTextNode(it.label));
+    h.appendChild(Object.assign(document.createElement('b'),{textContent:'0/'+it.good.length}));
+    headsEl.appendChild(h);
+    tracksEl.appendChild(Object.assign(document.createElement('div'),{className:'track'}));
+  });
+}
+function measure(){
+  const wr=wellEl.getBoundingClientRect();
+  colX=[...tracksEl.children].map(t=>{const r=t.getBoundingClientRect();
+    return{l:r.left-wr.left,w:r.width,c:r.left+r.width/2}});
+}
+/* hauteur de cellule : on reserve la zone d'apparition en haut, puis on divise
+   ce qui reste par la plus haute pile PLUS UN. Rien ne peut deborder du puits,
+   et la valeur ne fait que decroitre : aucun sautillement de mise en page. */
+function computeCell(){
+  const wh=wellEl.clientHeight||360;
+  let mx=1;cols.forEach(s=>{if(s.length+1>mx)mx=s.length+1});
+  const base=Math.max(26,Math.min(46,wh*.078)),avail=Math.max(20,wh-base-10);
+  /* le plancher de hauteur cede toujours devant la place reellement disponible :
+     sur un puits minuscule les blocs rapetissent plutot que de deborder */
+  CELL=Math.min(base,Math.max(8,avail/mx-GAPY),avail/mx-GAPY);
+}
+const fsMax=()=>Math.max(7.5,Math.min(15,CELL*.42));
+function fitLabel(el,avail){
+  const t=el.querySelector('.bt'),mx=fsMax();t.style.fontSize=mx+'px';
+  const fs=Math.max(8,Math.min(mx,mx*Math.max(22,avail)/Math.max(1,t.scrollWidth)));
+  t.style.fontSize=fs.toFixed(2)+'px';
+}
+function blkBox(el,i,topPx){
+  const c=colX[i];
+  el.style.left=(c.l+5)+'px';el.style.width=(c.w-10)+'px';
+  el.style.height=CELL+'px';el.style.top=topPx.toFixed(1)+'px';
+  fitLabel(el,c.w-22);
+}
+const landTop=i=>wellEl.clientHeight-(cols[i].length+1)*(CELL+GAPY);
+function relayout(){
+  const wh=wellEl.clientHeight;measure();
+  cols.forEach((st,i)=>st.forEach((b,k)=>blkBox(b.el,i,wh-(k+1)*(CELL+GAPY))));
+}
+function place(){
+  if(!cur){ghostEl.classList.add('off');return}
+  const c=colX[target];
+  cur.el.style.left=(c.l+5)+'px';cur.el.style.width=(c.w-10)+'px';
+  cur.el.style.top=cur.y.toFixed(1)+'px';
+  ghostEl.classList.remove('off');
+  ghostEl.style.left=(c.l+5)+'px';ghostEl.style.width=(c.w-10)+'px';
+  ghostEl.style.height=CELL+'px';ghostEl.style.top=landTop(target)+'px';
+}
+function aim(){[...headsEl.children].forEach((h,i)=>h.classList.toggle('aim',!!cur&&i===target));}
+/* on compte les blocs BIEN tries, exactement comme le compteur affiche dans l'en-tete :
+   un bloc rouge tombe par erreur dans la colonne ne doit pas empecher le passage au vert
+   quand les 3 bonnes pieces y sont, sinon l'en-tete affiche 3/3 sans jamais s'allumer. */
+const isFull=i=>cols[i].filter(b=>b.ok).length===GG_ITEMS[i].good.length;
+function updateHeads(){
+  GG_ITEMS.forEach((it,i)=>{
+    const h=headsEl.children[i];
+    h.querySelector('b').textContent=cols[i].filter(b=>b.ok).length+'/'+it.good.length;
+    h.classList.toggle('full',isFull(i));
+  });
+}
+
+/* ---------- effets ---------- */
+function litTrack(i,ok){
+  const t=tracksEl.children[i];
+  t.classList.remove('lit','g','r');void t.offsetWidth;
+  t.classList.add('lit',ok?'g':'r');
+  setTimeout(()=>t.classList.remove('lit'),120);
+  setTimeout(()=>t.classList.remove('g','r'),520);
+}
+function burst(i,ok){
+  const c=colX[i],y=wellEl.clientHeight-(cols[i].length-1)*(CELL+GAPY)-GAPY;
+  for(let k=0;k<12;k++){
+    const p=document.createElement('i');p.className='p';
+    p.style.background=ok?C_GOOD:C_BAD;
+    p.style.left=(c.l+c.w/2-3.5)+'px';p.style.top=(y-3.5)+'px';
+    wellEl.appendChild(p);void p.offsetWidth;
+    const a=-Math.PI/2+(Math.random()-.5)*2.5,d=24+Math.random()*46,ms=360+Math.random()*260;
+    p.style.transition='transform '+ms+'ms cubic-bezier(.2,.7,.4,1),opacity '+ms+'ms';
+    p.style.transform='translate('+(Math.cos(a)*d).toFixed(1)+'px,'+(Math.sin(a)*d*.85).toFixed(1)+
+      'px) rotate('+(Math.random()*360|0)+'deg) scale(.35)';
+    p.style.opacity=0;
+    setTimeout(()=>p.remove(),ms+80);
+  }
+  floorEl.classList.remove('on');void floorEl.offsetWidth;floorEl.classList.add('on');
+  setTimeout(()=>floorEl.classList.remove('on'),460);
+}
+
+/* ---------- chute ---------- */
+function spawn(){
+  if(busy)return; /* Terminer a pu tomber entre deux blocs : ne rien relancer derriere l'ecran final */
+  if(round>=queue.length){finish();return}
+  computeCell();measure();
+  const q=queue[round],b=document.createElement('div');
+  b.className='blk';b.innerHTML='<span class=bt></span>';
+  b.querySelector('.bt').textContent=q.t;
+  wellEl.appendChild(b);
+  cur={t:q.t,col:q.col,el:b,y:-CELL*.6};
+  target=Math.random()*GG_ITEMS.length|0;
+  blkBox(b,target,cur.y);place();aim();
+  /* on repart d'un geste vierge : sinon un doigt reste appuye apres la chute rapide
+     du bloc precedent garde son ancien px/py, et le premier micro-mouvement sur le
+     nouveau bloc redeclenche aussitot drop() (dy est deja au-dela du seuil). */
+  fastDrop=false;pDown=false;pMoved=false;sDeal();refreshHud();
+  running=true;last=performance.now();
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+}
+function tick(now){
+  if(!running||!cur)return;
+  let dt=(now-last)/1000;last=now;
+  if(dt>.05)dt=.05; /* onglet masque ou frame perdue : pas de saut de plusieurs cellules */
+  const v=wellEl.clientHeight/(FALLT/GG_SPEED)*(fastDrop?7:1),ly=landTop(target);
+  cur.y+=v*dt;
+  if(cur.y>=ly){cur.y=ly;land();return}
+  cur.el.style.top=cur.y.toFixed(1)+'px';
+  raf=requestAnimationFrame(tick);
+}
+function drop(){if(cur&&!fastDrop){fastDrop=true;sTap();}}
+function moveTo(i){
+  if(!cur)return;
+  i=Math.max(0,Math.min(GG_ITEMS.length-1,i));
+  if(i===target)return;
+  target=i;sTap();place();aim();
+}
+function land(){
+  running=false;cancelAnimationFrame(raf);
+  /* la colonne d'origine du bloc est portee par la file, pas deduite du libelle :
+     deux colonnes pourraient contenir le meme mot sans casser le test */
+  const b=cur,i=target,it=GG_ITEMS[i],ok=b.col===i;
+  cur=null;ghostEl.classList.add('off');aim();
+  cols[i].push({t:b.t,ok,el:b.el});
+  b.el.classList.add(ok?'g':'r');
+  b.el.appendChild(Object.assign(document.createElement('i'),{textContent:ok?'✓':'✗'}));
+  b.el.classList.remove('land');void b.el.offsetWidth;b.el.classList.add('land');
+  setTimeout(()=>b.el.classList.remove('land'),320);
+  computeCell();relayout();
+  sPlace();litTrack(i,ok);burst(i,ok);
+  log.push({t:b.t,col:it.label,ok,attendu:GG_ITEMS[b.col].label,qui:me()?me().n:''});
+  if(ok){
+    foundAll++;const d=gained(foundAll)-gained(foundAll-1);gain(d);
+    bannerAt('+'+d,C_GOOD);flash(C_GOOD,.18);sWinR();
+  }else{
+    wrong++;loss();bannerAt('-'+GG_MALUS,C_BAD);flash(C_BAD,.24);sLoseR();
+    scEl.classList.remove('ko');void scEl.offsetWidth;scEl.classList.add('ko');
+    setTimeout(()=>scEl.classList.remove('ko'),450);
+    boardEl.classList.remove('shake');void boardEl.offsetWidth;boardEl.classList.add('shake');
+    setTimeout(()=>boardEl.classList.remove('shake'),440);
+  }
+  round++;played++;refreshHud();updateHeads();
+  /* colonne au complet : mise en valeur, mais AUCUN point en plus */
+  const bravo=ok&&isFull(i);
+  if(bravo)setTimeout(()=>{if(!busy){bannerAt(it.label+' au complet',C_GOOD,true);sChip(4)}},560/GG_SPEED);
+  const wait=(bravo?1500:ok?820:940)/GG_SPEED;
+  /* le tour passe des que le joueur a range son quota de pieces */
+  setTimeout(()=>{if(busy)return;
+    if(round>=queue.length||played>=QUOTA[turn]){busy=true;endTurn()}else spawn()},wait);
+}
+
+/* ---------- entrees : glisser gauche/droite, glisser bas, taper une colonne ---------- */
+let px=0,py=0,pt0=0,pMoved=false,pDown=false;
+const colFromX=x=>{let best=0,bd=1e9;
+  colX.forEach((c,i)=>{const d=Math.abs(x-c.c);if(d<bd){bd=d;best=i}});return best};
+boardEl.addEventListener('pointerdown',e=>{
+  if(!cur)return;
+  pDown=true;pMoved=false;px=e.clientX;py=e.clientY;pt0=performance.now();
+  try{boardEl.setPointerCapture(e.pointerId)}catch(_){}
+});
+boardEl.addEventListener('pointermove',e=>{
+  if(!pDown||!cur)return;
+  const dx=e.clientX-px,dy=e.clientY-py;
+  if(Math.abs(dx)>=26){moveTo(target+(dx>0?1:-1));px=e.clientX;py=e.clientY;pMoved=true}
+  else if(dy>=34){drop();pMoved=true}
+});
+boardEl.addEventListener('pointerup',e=>{
+  if(!pDown)return;pDown=false;
+  try{boardEl.releasePointerCapture(e.pointerId)}catch(_){}
+  if(pMoved||!cur)return;
+  if(Math.abs(e.clientX-px)+Math.abs(e.clientY-py)<14&&performance.now()-pt0<600){
+    moveTo(colFromX(e.clientX));drop();
+  }
+});
+boardEl.addEventListener('pointercancel',()=>{pDown=false});
+/* confort clavier pour tester sur PC. Pas de barre d'espace : elle reactiverait
+   le bouton encore focus de l'ecran d'intro et relancerait la partie. */
+addEventListener('keydown',e=>{
+  if(!cur)return;
+  if(e.key==='ArrowLeft')moveTo(target-1);
+  else if(e.key==='ArrowRight')moveTo(target+1);
+  else if(e.key==='ArrowDown')drop();
+  else return;
+  e.preventDefault();
+});
+
+/* ---------- ecrans ---------- */
+function startGame(){
+  players=noms.map(n=>({n,pts:0,hit:0,err:0,done:0}));
+  QUOTA=quotas(players.length);turn=0;
+  running=false;cancelAnimationFrame(raf);
+  round=0;foundAll=0;wrong=0;log=[];cur=null;fastDrop=false;busy=true;pDown=false;played=0;
+  cols=GG_ITEMS.map(()=>[]);
+  buildBoard(); /* ne vide que #heads et #tracks : #ghost et #floor restent en place */
+  [...wellEl.querySelectorAll('.blk,.p')].forEach(e=>e.remove());
+  ghostEl.classList.add('off');
+  scEl.classList.remove('ko');boardEl.classList.remove('shake');floorEl.classList.remove('on');
+  queue=shuf(GG_ITEMS.flatMap((it,i)=>it.good.map(t=>({t,col:i}))));
+  ntEl.textContent=GG_TOTAL;refreshHud();updateHeads();
+  /* deux lignes courtes explicites : a 375 px, une seule ligne se couperait n'importe ou */
+  hintEl.innerHTML='Glissez ou tapez une colonne<br>Vers le bas pour accélérer la chute';
+  turnCard('');
+}
+function beginTurn(){
+  ov.className='hide';stopEl.hidden=false;
+  /* le bouton de la carte garde le focus sous l'overlay masque : on le relache */
+  try{document.activeElement.blur()}catch(_){}
+  busy=false;played=0;pDown=false;fastDrop=false;
+  refreshHud();
+  try{ac().resume()}catch(_){}
+  setTimeout(spawn,260/GG_SPEED);
+}
+function finish(){
+  busy=true;running=false;cancelAnimationFrame(raf);
+  stopEl.hidden=true;ov.className='';plEl.hidden=true;
+  /* purge de tout ce qui vole, sinon ca passerait devant l'ecran final */
+  if(cur){cur.el.remove();cur=null}
+  [...wellEl.querySelectorAll('.p')].forEach(p=>p.remove());
+  [...tracksEl.children].forEach(t=>t.classList.remove('lit','g','r'));
+  ghostEl.classList.add('off');floorEl.classList.remove('on');
+  boardEl.classList.remove('shake');scEl.classList.remove('ko');aim();
+  const pts=score(),perfect=foundAll===GG_TOTAL&&!wrong;
+  if(perfect)sWin();
+  const rates=log.filter(l=>!l.ok),rest=queue.slice(round).map(q=>q.t);
+  panel.innerHTML=
+    '<h1>'+(perfect?'Tri parfait !':champTitle()||'Partie terminée')+'</h1>'+
+    '<div class=big><i>'+foundAll+'</i> / '+GG_TOTAL+'</div>'+
+    '<div class=lead>pièces bien rangées</div>'+
+    '<div class=pts>'+pts+' points</div>'+
+    rankHTML()+sumHTML()+
+    (rates.length||rest.length?'<div class=miss>'+
+      rates.map(l=>'<span>'+l.t+' en '+l.col+' au lieu de '+l.attendu+'</span>').join('')+
+      rest.map(t=>'<span>'+t+' non trié</span>').join('')+'</div>':'')+
+    '<button class=go id=cont>Continuer</button>';
+  document.getElementById('cont').onclick=()=>bravo(pts);
+}
+stopEl.onclick=()=>{if(!busy)finish()};
+/* ---------- pages de texte ----------
+   Rendu commun a tous les jeux : premier paragraphe = titre, le reste = corps.
+   culture() ouvre le jeu, bravo() se glisse entre le resultat et l'envoi des points. */
+function pageHTML(kick,txt,btn){
+  const parts=txt.split('\n\n').map(s=>s.trim()).filter(Boolean),titre=parts.shift()||'';
+  return '<div class=page><span class=kicker>'+kick+'</span><div class=body><h2>'+titre+'</h2>'+
+    parts.map(s=>'<p>'+s.replace(/\n/g,'<br>')+'</p>').join('')+
+    '</div></div><button class=go id=go>'+btn+'</button>';
+}
+function culture(){
+  if(!GG_CULTURE){relayIntro();return}
+  ov.className='';stopEl.hidden=true;
+  panel.innerHTML=pageHTML('💡 Le saviez-vous ? 💡',GG_CULTURE,'Poursuivre');
+  document.getElementById('go').onclick=()=>{try{ac().resume()}catch(_){}relayIntro()};
+}
+function bravo(pts){
+  if(!GG_BRAVO){send(pts);return}
+  ov.className='';stopEl.hidden=true;
+  panel.innerHTML=pageHTML('Épreuve terminée',GG_BRAVO,'Continuer');
+  document.getElementById('go').onclick=()=>send(pts);
+}
+function send(p){
+  const m={completed:true,activityKey:GG_TITLE.toLowerCase().replace(/[^a-z0-9]+/g,'-'),points:p};
+  try{window.postMessage(m,'*')}catch(_){}
+  try{if(window.parent&&window.parent!==window)window.parent.postMessage(m,'*')}catch(_){}
+}
+new ResizeObserver(()=>{
+  if(!cols.length)return;
+  computeCell();relayout();
+  place();
+  /* place() ne repasse pas par blkBox : le bloc en vol garderait la police calculee
+     a l'ancienne largeur et son libelle serait rogne apres une rotation d'ecran. */
+  if(cur){cur.el.style.height=CELL+'px';fitLabel(cur.el,colX[target].w-22)}
+}).observe(wellEl);
+ntEl.textContent=GG_TOTAL;npEl.textContent=0;culture();
+</script>

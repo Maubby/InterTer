@@ -1,0 +1,1034 @@
+[
+  {
+    "theme": "cuisine",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tri",
+      "question": "Range chaque fromage dans sa région d’origine.",
+      "explanation": "Camembert, livarot et neufchâtel sont normands ; reblochon, beaufort et abondance savoyards ; comté, morbier et mont-d’or franc-comtois.",
+      "config": {
+        "GG_TITLE": "Le tri des fromages",
+        "GG_INTRO": "Des fromages tombent du ciel ! Envoie chacun dans la région où il est fabriqué.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLa France compte plus de quarante fromages AOP : chaque région a les siens, liés à ses prairies et à ses races de vaches.",
+        "GG_ITEMS": [
+          {
+            "label": "Normandie",
+            "good": [
+              "Camembert",
+              "Livarot",
+              "Neufchâtel"
+            ],
+            "bad": [],
+            "note": "Le neufchâtel normand se reconnaît souvent à sa forme de cœur."
+          },
+          {
+            "label": "Savoie",
+            "good": [
+              "Reblochon",
+              "Beaufort",
+              "Abondance"
+            ],
+            "bad": [],
+            "note": "Le reblochon est le fromage roi de la tartiflette."
+          },
+          {
+            "label": "Jura",
+            "good": [
+              "Comté",
+              "Morbier",
+              "Mont-d’Or"
+            ],
+            "bad": [],
+            "note": "Le morbier porte une fine raie de charbon végétal en son milieu."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "cuisine",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tri",
+      "question": "Range chaque spécialité dans sa région.",
+      "explanation": "Choucroute, bretzel et kouglof viennent d’Alsace ; crêpe, far et chouchen de Bretagne ; tapenade, aïoli et calisson de Provence.",
+      "config": {
+        "GG_TITLE": "Le tri des spécialités",
+        "GG_INTRO": "Des spécialités tombent une à une. Envoie chacune dans la région qui l’a rendue célèbre.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLe calisson est la grande spécialité d’Aix-en-Provence, et le chouchen une boisson bretonne au miel.",
+        "GG_ITEMS": [
+          {
+            "label": "Alsace",
+            "good": [
+              "Choucroute",
+              "Bretzel",
+              "Kouglof"
+            ],
+            "bad": [],
+            "note": "Le kouglof est une brioche cuite dans un moule haut et cannelé."
+          },
+          {
+            "label": "Bretagne",
+            "good": [
+              "Crêpe",
+              "Far",
+              "Chouchen"
+            ],
+            "bad": [],
+            "note": "Le far breton est un flan épais, souvent garni de pruneaux."
+          },
+          {
+            "label": "Provence",
+            "good": [
+              "Tapenade",
+              "Aïoli",
+              "Calisson"
+            ],
+            "bad": [],
+            "note": "La tapenade est une purée d’olives et de câpres."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "geographie",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tri",
+      "question": "Dans quelle mer chaque fleuve se jette-t-il ?",
+      "explanation": "Seine, Somme et Orne finissent dans la Manche ; Loire, Charente et Adour dans l’Atlantique ; Rhône, Aude et Var en Méditerranée.",
+      "config": {
+        "GG_TITLE": "Le tri des fleuves",
+        "GG_INTRO": "Des fleuves tombent du ciel. Envoie chacun vers la mer où il se jette.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLa Loire est le plus long fleuve de France : plus de 1 000 km, du mont Gerbier-de-Jonc jusqu’à l’Atlantique.",
+        "GG_ITEMS": [
+          {
+            "label": "Manche",
+            "good": [
+              "Seine",
+              "Somme",
+              "Orne"
+            ],
+            "bad": [],
+            "note": "La Seine se jette dans la Manche entre Le Havre et Honfleur."
+          },
+          {
+            "label": "Atlantique",
+            "good": [
+              "Loire",
+              "Charente",
+              "Adour"
+            ],
+            "bad": [],
+            "note": "L’Adour rejoint l’océan près de Bayonne."
+          },
+          {
+            "label": "Méditerranée",
+            "good": [
+              "Rhône",
+              "Aude",
+              "Var"
+            ],
+            "bad": [],
+            "note": "Le Rhône forme la Camargue avant d’atteindre la mer."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "geographie",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tri",
+      "question": "Range chaque ville dans sa région.",
+      "explanation": "Rennes, Brest et Quimper sont bretonnes ; Toulouse, Nîmes et Perpignan sont en Occitanie ; Rouen, Caen et Le Havre en Normandie.",
+      "config": {
+        "GG_TITLE": "Le tri des villes",
+        "GG_INTRO": "Des villes tombent une à une. Envoie chacune dans la bonne région.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nRennes est la préfecture de la Bretagne, Toulouse celle de l’Occitanie et Rouen celle de la Normandie.",
+        "GG_ITEMS": [
+          {
+            "label": "Bretagne",
+            "good": [
+              "Rennes",
+              "Brest",
+              "Quimper"
+            ],
+            "bad": [],
+            "note": "Brest, à la pointe du Finistère, est un grand port militaire."
+          },
+          {
+            "label": "Occitanie",
+            "good": [
+              "Toulouse",
+              "Nîmes",
+              "Perpignan"
+            ],
+            "bad": [],
+            "note": "Nîmes garde des arènes romaines parmi les mieux conservées."
+          },
+          {
+            "label": "Normandie",
+            "good": [
+              "Rouen",
+              "Caen",
+              "Le Havre"
+            ],
+            "bad": [],
+            "note": "Le Havre se trouve à l’embouchure de la Seine."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "legendes",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tri",
+      "question": "Monstre, fée ou saint : range chaque personnage.",
+      "explanation": "Tarasque, Graoully et Drac sont des monstres ; Mélusine, Viviane et Morgane des fées ; Geneviève, Martin et Nicolas des saints.",
+      "config": {
+        "GG_TITLE": "Monstres, fées et saints",
+        "GG_INTRO": "Des personnages de légende tombent du ciel. Envoie chacun dans sa famille : monstre, fée ou saint.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nSelon la légende, la Tarasque fut domptée par sainte Marthe à Tarascon, et le Graoully chassé de Metz par saint Clément.",
+        "GG_ITEMS": [
+          {
+            "label": "Monstres",
+            "good": [
+              "Tarasque",
+              "Graoully",
+              "Drac"
+            ],
+            "bad": [],
+            "note": "Le Drac est un dragon du Rhône qui, dit-on, hantait Beaucaire."
+          },
+          {
+            "label": "Fées",
+            "good": [
+              "Mélusine",
+              "Viviane",
+              "Morgane"
+            ],
+            "bad": [],
+            "note": "Selon la légende, Viviane vivait dans la forêt de Brocéliande."
+          },
+          {
+            "label": "Saints",
+            "good": [
+              "Geneviève",
+              "Martin",
+              "Nicolas"
+            ],
+            "bad": [],
+            "note": "Sainte Geneviève est la patronne de Paris, saint Nicolas celui de la Lorraine."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "legendes",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tri",
+      "question": "Ces légendes sont-elles bretonnes ou provençales ?",
+      "explanation": "Korrigans, Ankou et ville d’Ys viennent des légendes bretonnes ; Tarasque, sainte Marthe et Sara des légendes de Provence.",
+      "config": {
+        "GG_TITLE": "Légendes du bout de France",
+        "GG_INTRO": "Des héros de légende tombent du ciel. Envoie chacun en Bretagne ou en Provence.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nSelon la légende bretonne, la ville d’Ys fut engloutie par la mer. En Provence, on raconte que sainte Marthe dompta la Tarasque.",
+        "GG_ITEMS": [
+          {
+            "label": "Bretagne",
+            "good": [
+              "Korrigan",
+              "Ankou",
+              "Ys"
+            ],
+            "bad": [],
+            "note": "L’Ankou, dit-on, est le serviteur de la mort qui vient chercher les âmes."
+          },
+          {
+            "label": "Provence",
+            "good": [
+              "Tarasque",
+              "Marthe",
+              "Sara"
+            ],
+            "bad": [],
+            "note": "Selon la tradition, Sara est vénérée aux Saintes-Maries-de-la-Mer."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "histoire",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tri",
+      "question": "Range chaque bataille dans son époque.",
+      "explanation": "Bouvines (1214), Azincourt (1415) et Castillon (1453) sont médiévales ; Verdun, la Marne et la Somme datent de la Grande Guerre.",
+      "config": {
+        "GG_TITLE": "Le tri des batailles",
+        "GG_INTRO": "Des batailles tombent une à une. Envoie chacune au Moyen Âge ou dans la guerre de 1914-1918.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLa bataille de Castillon, en 1453, met fin à la guerre de Cent Ans. Celle de Verdun, en 1916, a duré près de dix mois.",
+        "GG_ITEMS": [
+          {
+            "label": "Moyen Âge",
+            "good": [
+              "Bouvines",
+              "Azincourt",
+              "Castillon"
+            ],
+            "bad": [],
+            "note": "À Bouvines, en 1214, Philippe Auguste bat l’empereur et ses alliés."
+          },
+          {
+            "label": "1914-1918",
+            "good": [
+              "Verdun",
+              "Marne",
+              "Somme"
+            ],
+            "bad": [],
+            "note": "La bataille de la Marne, en 1914, arrête l’avancée allemande vers Paris."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "histoire",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tri",
+      "question": "Range chaque roi dans sa dynastie.",
+      "explanation": "Clovis, Dagobert et Childéric sont des rois mérovingiens ; Henri IV, Louis XIV et Louis XVI des rois Bourbons.",
+      "config": {
+        "GG_TITLE": "Le tri des rois",
+        "GG_INTRO": "Des rois de France tombent du ciel. Envoie chacun dans sa famille : Mérovingiens ou Bourbons.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLes Mérovingiens ont régné aux premiers siècles du royaume. Henri IV, né à Pau, fut le premier roi Bourbon.",
+        "GG_ITEMS": [
+          {
+            "label": "Mérovingiens",
+            "good": [
+              "Clovis",
+              "Dagobert",
+              "Childéric"
+            ],
+            "bad": [],
+            "note": "Clovis fut baptisé à Reims, selon la tradition par l’évêque Remi."
+          },
+          {
+            "label": "Bourbons",
+            "good": [
+              "Henri IV",
+              "Louis XIV",
+              "Louis XVI"
+            ],
+            "bad": [],
+            "note": "Louis XIV fit de Versailles le siège de la cour."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "armes",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tri",
+      "question": "Château de la Loire ou château cathare ?",
+      "explanation": "Chambord, Amboise et Blois sont des châteaux de la Loire ; Montségur, Quéribus et Puilaurens des châteaux cathares d’Occitanie.",
+      "config": {
+        "GG_TITLE": "Le tri des châteaux",
+        "GG_INTRO": "Des châteaux tombent du ciel. Envoie chacun au bord de la Loire ou au pays cathare.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLes châteaux cathares sont perchés sur des pics des Corbières et de l’Ariège. Chambord est le plus grand château de la Loire.",
+        "GG_ITEMS": [
+          {
+            "label": "Loire",
+            "good": [
+              "Chambord",
+              "Amboise",
+              "Blois"
+            ],
+            "bad": [],
+            "note": "Chambord a été construit pour le roi François Ier."
+          },
+          {
+            "label": "Cathares",
+            "good": [
+              "Montségur",
+              "Quéribus",
+              "Puilaurens"
+            ],
+            "bad": [],
+            "note": "Montségur, en Ariège, est perché sur un piton rocheux."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "armes",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tri",
+      "question": "Remparts de Vauban ou remparts du Moyen Âge ?",
+      "explanation": "Besançon, Briançon et Belfort sont célèbres pour leurs fortifications de Vauban ; Provins, Avignon et Dinan pour leurs remparts médiévaux.",
+      "config": {
+        "GG_TITLE": "Le tri des remparts",
+        "GG_INTRO": "Des villes fortifiées tombent une à une. Envoie chacune selon ses remparts les plus célèbres : Vauban ou Moyen Âge.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nVauban, ingénieur de Louis XIV, a fortifié des dizaines de villes. Douze de ses sites sont inscrits à l’Unesco.",
+        "GG_ITEMS": [
+          {
+            "label": "Vauban",
+            "good": [
+              "Besançon",
+              "Briançon",
+              "Belfort"
+            ],
+            "bad": [],
+            "note": "Vauban a fortifié Belfort, aujourd’hui gardée par son célèbre Lion."
+          },
+          {
+            "label": "Moyen Âge",
+            "good": [
+              "Provins",
+              "Avignon",
+              "Dinan"
+            ],
+            "bad": [],
+            "note": "Les remparts d’Avignon datent du temps où les papes y vivaient."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "quotidien",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tri",
+      "question": "Couteau, cristal ou porcelaine : range chaque nom.",
+      "explanation": "Laguiole, Opinel et Nontron sont des couteaux ; Baccarat, Daum et Lalique du cristal ; Limoges, Sèvres et Haviland de la porcelaine.",
+      "config": {
+        "GG_TITLE": "Le tri des savoir-faire",
+        "GG_INTRO": "Des noms célèbres tombent du ciel. Envoie chacun vers ce qu’il fabrique : couteaux, cristal ou porcelaine.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nL’Opinel vient de Savoie et le Laguiole de l’Aubrac. Baccarat et Daum sont deux grands noms du cristal lorrain.",
+        "GG_ITEMS": [
+          {
+            "label": "Couteaux",
+            "good": [
+              "Laguiole",
+              "Opinel",
+              "Nontron"
+            ],
+            "bad": [],
+            "note": "Le couteau de Nontron, en Dordogne, est l’un des plus anciens de France."
+          },
+          {
+            "label": "Cristal",
+            "good": [
+              "Baccarat",
+              "Daum",
+              "Lalique"
+            ],
+            "bad": [],
+            "note": "La maison Daum est née à Nancy."
+          },
+          {
+            "label": "Porcelaine",
+            "good": [
+              "Limoges",
+              "Sèvres",
+              "Haviland"
+            ],
+            "bad": [],
+            "note": "Haviland est une grande maison de porcelaine de Limoges."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "quotidien",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tri",
+      "question": "Ville de la faïence ou ville de la dentelle ?",
+      "explanation": "Quimper, Moustiers et Gien sont réputés pour leur faïence ; Calais, Alençon et Le Puy pour leur dentelle.",
+      "config": {
+        "GG_TITLE": "Faïence ou dentelle ?",
+        "GG_INTRO": "Des villes tombent une à une. Envoie chacune vers son savoir-faire : la faïence ou la dentelle.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLa faïence de Quimper est peinte de petits personnages bretons. Le savoir-faire de la dentelle d’Alençon est inscrit à l’Unesco.",
+        "GG_ITEMS": [
+          {
+            "label": "Faïence",
+            "good": [
+              "Quimper",
+              "Moustiers",
+              "Gien"
+            ],
+            "bad": [],
+            "note": "Moustiers-Sainte-Marie, en Provence, est célèbre pour sa faïence depuis le XVIIe siècle."
+          },
+          {
+            "label": "Dentelle",
+            "good": [
+              "Calais",
+              "Alençon",
+              "Le Puy"
+            ],
+            "bad": [],
+            "note": "Au Puy-en-Velay, la dentelle se fait au fuseau."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "chroniques",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tri",
+      "question": "Range chaque monument selon l’époque de sa construction.",
+      "explanation": "Les cathédrales de Chartres, Reims et Albi datent du Moyen Âge ; Eiffel, Fourvière et Bonne Mère du XIXe ; Millau, MuCEM et Louvre-Lens (à Lens) du XXIe.",
+      "config": {
+        "GG_TITLE": "Le tri des monuments",
+        "GG_INTRO": "Des monuments tombent du ciel. Envoie chacun vers l’époque où il a été bâti.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLa tour Eiffel a été inaugurée en 1889 et le viaduc de Millau en 2004.",
+        "GG_ITEMS": [
+          {
+            "label": "Moyen Âge",
+            "good": [
+              "Chartres",
+              "Reims",
+              "Albi"
+            ],
+            "bad": [],
+            "note": "La cathédrale d’Albi est bâtie presque entièrement en briques."
+          },
+          {
+            "label": "XIXe siècle",
+            "good": [
+              "Eiffel",
+              "Fourvière",
+              "Bonne Mère"
+            ],
+            "bad": [],
+            "note": "La Bonne Mère, c’est Notre-Dame-de-la-Garde, qui veille sur Marseille."
+          },
+          {
+            "label": "XXIe siècle",
+            "good": [
+              "Millau",
+              "MuCEM",
+              "Louvre-Lens"
+            ],
+            "bad": [],
+            "note": "Le Louvre-Lens a ouvert en 2012, et le MuCEM, à Marseille, en 2013."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "chroniques",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tri",
+      "question": "Qui a fondé chaque ville : Grecs, Romains ou rois de France ?",
+      "explanation": "Marseille, Nice et Antibes sont des fondations grecques ; Lyon, Aix et Narbonne romaines ; Le Havre, Lorient et Sète datent des rois de France.",
+      "config": {
+        "GG_TITLE": "Qui a fondé la ville ?",
+        "GG_INTRO": "Des villes tombent une à une. Envoie chacune vers ses fondateurs : Grecs, Romains ou rois de France.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nMarseille, fondée vers 600 avant J.-C. par des Grecs de Phocée, est la plus ancienne ville de France.",
+        "GG_ITEMS": [
+          {
+            "label": "Grecs",
+            "good": [
+              "Marseille",
+              "Nice",
+              "Antibes"
+            ],
+            "bad": [],
+            "note": "Nice vient de Nikaia, et Antibes d’Antipolis, deux noms grecs."
+          },
+          {
+            "label": "Romains",
+            "good": [
+              "Lyon",
+              "Aix",
+              "Narbonne"
+            ],
+            "bad": [],
+            "note": "Lyon a été fondée en 43 avant J.-C. sous le nom de Lugdunum."
+          },
+          {
+            "label": "Rois",
+            "good": [
+              "Le Havre",
+              "Lorient",
+              "Sète"
+            ],
+            "bad": [],
+            "note": "Le Havre est fondé en 1517 sous François Ier, Lorient et Sète en 1666 sous Louis XIV."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "fetes",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tri",
+      "question": "Festival de cinéma, de musique ou carnaval ?",
+      "explanation": "Cannes, Deauville et Annecy accueillent des festivals de cinéma ; Carhaix, Belfort et Lorient de musique ; Nice, Dunkerque et Limoux des carnavals.",
+      "config": {
+        "GG_TITLE": "Le tri des festivals",
+        "GG_INTRO": "Des villes en fête tombent du ciel. Envoie chacune vers sa grande fête : cinéma, musique ou carnaval.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLe festival de Cannes remet la Palme d’or. À Carhaix, en Bretagne, se tiennent les Vieilles Charrues.",
+        "GG_ITEMS": [
+          {
+            "label": "Cinéma",
+            "good": [
+              "Cannes",
+              "Deauville",
+              "Annecy"
+            ],
+            "bad": [],
+            "note": "Annecy accueille un grand festival du film d’animation."
+          },
+          {
+            "label": "Musique",
+            "good": [
+              "Carhaix",
+              "Belfort",
+              "Lorient"
+            ],
+            "bad": [],
+            "note": "Lorient accueille chaque été le Festival interceltique."
+          },
+          {
+            "label": "Carnaval",
+            "good": [
+              "Nice",
+              "Dunkerque",
+              "Limoux"
+            ],
+            "bad": [],
+            "note": "Le carnaval de Limoux, dans l’Aude, dure plusieurs semaines."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "fetes",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tri",
+      "question": "Ces traditions sont-elles bretonnes ou provençales ?",
+      "explanation": "Biniou, bombarde et fest-noz sont bretons ; galoubet, tambourin et farandole sont provençaux.",
+      "config": {
+        "GG_TITLE": "Musiques de nos régions",
+        "GG_INTRO": "Des instruments et des danses tombent du ciel. Envoie chacun en Bretagne ou en Provence.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nEn Provence, un seul musicien joue du galoubet, une petite flûte, et du tambourin en même temps.",
+        "GG_ITEMS": [
+          {
+            "label": "Bretagne",
+            "good": [
+              "Biniou",
+              "Bombarde",
+              "Fest-noz"
+            ],
+            "bad": [],
+            "note": "Le fest-noz, fête de nuit bretonne, est inscrit à l’Unesco."
+          },
+          {
+            "label": "Provence",
+            "good": [
+              "Galoubet",
+              "Tambourin",
+              "Farandole"
+            ],
+            "bad": [],
+            "note": "La farandole se danse en longue chaîne, main dans la main."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "nature",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tri",
+      "question": "Range chaque animal dans son milieu.",
+      "explanation": "Marmotte, bouquetin et chamois vivent en montagne ; dauphin, phoque et macareux en mer ; cerf, sanglier et chevreuil en forêt.",
+      "config": {
+        "GG_TITLE": "Le tri des animaux",
+        "GG_INTRO": "Des animaux tombent du ciel. Envoie chacun là où il vit : montagne, mer ou forêt.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLe macareux moine niche en Bretagne, sur l’archipel des Sept-Îles. Le bouquetin est l’emblème du parc de la Vanoise.",
+        "GG_ITEMS": [
+          {
+            "label": "Montagne",
+            "good": [
+              "Marmotte",
+              "Bouquetin",
+              "Chamois"
+            ],
+            "bad": [],
+            "note": "La marmotte siffle pour prévenir les siennes d’un danger."
+          },
+          {
+            "label": "Mer",
+            "good": [
+              "Dauphin",
+              "Phoque",
+              "Macareux"
+            ],
+            "bad": [],
+            "note": "Des phoques vivent en baie de Somme."
+          },
+          {
+            "label": "Forêt",
+            "good": [
+              "Cerf",
+              "Sanglier",
+              "Chevreuil"
+            ],
+            "bad": [],
+            "note": "À l’automne, le cerf brame pour appeler les biches."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "nature",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tri",
+      "question": "Parc national des Alpes ou d’outre-mer ?",
+      "explanation": "Vanoise, Écrins et Mercantour sont des parcs nationaux des Alpes ; Guadeloupe, Réunion et Guyane des parcs nationaux d’outre-mer.",
+      "config": {
+        "GG_TITLE": "Le tri des parcs",
+        "GG_INTRO": "Des parcs nationaux tombent du ciel. Envoie chacun dans les Alpes ou en outre-mer.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLa Vanoise, créée en 1963, est le premier parc national français. Celui de Guyane est le plus vaste.",
+        "GG_ITEMS": [
+          {
+            "label": "Alpes",
+            "good": [
+              "Vanoise",
+              "Écrins",
+              "Mercantour"
+            ],
+            "bad": [],
+            "note": "Le Mercantour, au-dessus de Nice, abrite des loups."
+          },
+          {
+            "label": "Outre-mer",
+            "good": [
+              "Guadeloupe",
+              "Réunion",
+              "Guyane"
+            ],
+            "bad": [],
+            "note": "Le parc de Guyane protège une partie de la forêt amazonienne."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "sciences",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tri",
+      "question": "Range chaque savant dans son siècle.",
+      "explanation": "Pascal, Descartes et Fermat sont du XVIIe siècle ; Lavoisier, Buffon et Coulomb du XVIIIe ; Pasteur, Braille et Foucault du XIXe.",
+      "config": {
+        "GG_TITLE": "Le tri des savants",
+        "GG_INTRO": "Des savants tombent du ciel. Envoie chacun vers le siècle où il a vécu et travaillé.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nBlaise Pascal est né à Clermont-Ferrand, Louis Pasteur à Dole et Louis Braille à Coupvray.",
+        "GG_ITEMS": [
+          {
+            "label": "XVIIe",
+            "good": [
+              "Pascal",
+              "Descartes",
+              "Fermat"
+            ],
+            "bad": [],
+            "note": "Pascal a inventé une machine à calculer, la pascaline."
+          },
+          {
+            "label": "XVIIIe",
+            "good": [
+              "Lavoisier",
+              "Buffon",
+              "Coulomb"
+            ],
+            "bad": [],
+            "note": "Lavoisier est considéré comme le père de la chimie moderne."
+          },
+          {
+            "label": "XIXe",
+            "good": [
+              "Pasteur",
+              "Braille",
+              "Foucault"
+            ],
+            "bad": [],
+            "note": "Foucault a prouvé la rotation de la Terre avec son pendule."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "sciences",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tri",
+      "question": "Savant lyonnais ou bourguignon ?",
+      "explanation": "Ampère, Jacquard et les frères Lumière sont liés à Lyon ; Niépce, Buffon et Eiffel sont nés en Bourgogne.",
+      "config": {
+        "GG_TITLE": "Lyon ou Bourgogne ?",
+        "GG_INTRO": "Des savants et inventeurs tombent du ciel. Envoie chacun vers Lyon ou vers la Bourgogne.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nNiépce, né à Chalon-sur-Saône, a réalisé l’une des premières photographies. Eiffel est né à Dijon.",
+        "GG_ITEMS": [
+          {
+            "label": "Lyon",
+            "good": [
+              "Ampère",
+              "Jacquard",
+              "Lumière"
+            ],
+            "bad": [],
+            "note": "Ampère et Jacquard sont nés à Lyon ; les frères Lumière y ont inventé le cinématographe."
+          },
+          {
+            "label": "Bourgogne",
+            "good": [
+              "Niépce",
+              "Buffon",
+              "Eiffel"
+            ],
+            "bad": [],
+            "note": "Buffon, grand naturaliste, est né à Montbard."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "cuisine",
+    "collection": "noel",
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tri",
+      "question": "Douceur de Noël provençale ou alsacienne ?",
+      "explanation": "Nougat, pompe à l’huile et mendiants font partie des treize desserts de Provence ; bredele, kouglof et stollen sont des douceurs de Noël alsaciennes.",
+      "config": {
+        "GG_TITLE": "Les douceurs de Noël",
+        "GG_INTRO": "Des gourmandises de Noël tombent du ciel. Envoie chacune en Provence ou en Alsace.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nEn Provence, on sert treize desserts le soir de Noël. En Alsace, on prépare des petits gâteaux, les bredele.",
+        "GG_ITEMS": [
+          {
+            "label": "Provence",
+            "good": [
+              "Nougat",
+              "Pompe",
+              "Mendiant"
+            ],
+            "bad": [],
+            "note": "La pompe à l’huile est une galette à l’huile d’olive."
+          },
+          {
+            "label": "Alsace",
+            "good": [
+              "Bredele",
+              "Kouglof",
+              "Stollen"
+            ],
+            "bad": [],
+            "note": "Le stollen est un pain sucré aux fruits secs."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "fetes",
+    "collection": "noel",
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tri",
+      "question": "Tradition de Noël provençale ou alsacienne ?",
+      "explanation": "Santons, pastorale et cacho-fio sont des traditions provençales ; sapin, marché de Noël et Christkindel des traditions alsaciennes.",
+      "config": {
+        "GG_TITLE": "Noël en Provence ou en Alsace",
+        "GG_INTRO": "Des traditions de Noël tombent du ciel. Envoie chacune en Provence ou en Alsace.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLe plus ancien écrit qui parle d’un sapin de Noël date de 1521, à Sélestat, en Alsace.",
+        "GG_ITEMS": [
+          {
+            "label": "Provence",
+            "good": [
+              "Santon",
+              "Pastorale",
+              "Cacho-fio"
+            ],
+            "bad": [],
+            "note": "Le cacho-fio est l’allumage de la bûche, le soir de Noël."
+          },
+          {
+            "label": "Alsace",
+            "good": [
+              "Sapin",
+              "Bredele",
+              "Christkind"
+            ],
+            "bad": [],
+            "note": "Le marché de Noël de Strasbourg est l’un des plus anciens de France."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "geographie",
+    "collection": "noel",
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tri",
+      "question": "Range chaque ville de marché de Noël dans sa région.",
+      "explanation": "Strasbourg, Colmar et Mulhouse sont en Alsace ; Metz, Nancy et Épinal en Lorraine. Toutes ont un marché de Noël réputé.",
+      "config": {
+        "GG_TITLE": "Les marchés de Noël",
+        "GG_INTRO": "Des villes de marchés de Noël tombent du ciel. Envoie chacune en Alsace ou en Lorraine.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nStrasbourg se dit « capitale de Noël ». Épinal est aussi célèbre pour ses images colorées.",
+        "GG_ITEMS": [
+          {
+            "label": "Alsace",
+            "good": [
+              "Strasbourg",
+              "Colmar",
+              "Mulhouse"
+            ],
+            "bad": [],
+            "note": "À Colmar, plusieurs petits marchés se tiennent dans la vieille ville."
+          },
+          {
+            "label": "Lorraine",
+            "good": [
+              "Metz",
+              "Nancy",
+              "Épinal"
+            ],
+            "bad": [],
+            "note": "À Nancy, on fête surtout la Saint-Nicolas, début décembre."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "chroniques",
+    "collection": "noel",
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tri",
+      "question": "À quelle date de l’hiver chaque tradition se rattache-t-elle ?",
+      "explanation": "Saint Nicolas, Père Fouettard et manala : 6 décembre ; réveillon, gros souper et messe : 24 décembre ; galette, fève et couronne : 6 janvier.",
+      "config": {
+        "GG_TITLE": "Le calendrier des fêtes",
+        "GG_INTRO": "Des traditions tombent du ciel. Envoie chacune vers sa date : 6 décembre, 24 décembre ou 6 janvier.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLe 6 janvier, à l’Épiphanie, on tire les rois : galette au nord, couronne briochée au sud.",
+        "GG_ITEMS": [
+          {
+            "label": "6 décembre",
+            "good": [
+              "Nicolas",
+              "Fouettard",
+              "Manala"
+            ],
+            "bad": [],
+            "note": "En Alsace, on offre des manala, petits bonshommes en brioche, à la Saint-Nicolas."
+          },
+          {
+            "label": "24 décembre",
+            "good": [
+              "Réveillon",
+              "Souper",
+              "Messe"
+            ],
+            "bad": [],
+            "note": "En Provence, le gros souper maigre précède la messe de minuit."
+          },
+          {
+            "label": "6 janvier",
+            "good": [
+              "Galette",
+              "Fève",
+              "Couronne"
+            ],
+            "bad": [],
+            "note": "Celui qui trouve la fève devient roi ou reine."
+          }
+        ]
+      }
+    }
+  }
+]

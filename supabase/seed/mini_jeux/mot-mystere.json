@@ -1,0 +1,410 @@
+[
+  {
+    "theme": "quotidien",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : un couteau savoyard",
+      "explanation": "Le couteau Opinel est né en Savoie en 1890, créé par Joseph Opinel. Sa lame se bloque grâce à une bague tournante, la virole.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-opinel",
+        "GG_WORD": "OPINEL",
+        "GG_CLUE": "Célèbre couteau pliant de Savoie à manche en bois, né en 1890 et marqué d’une main couronnée.",
+        "GG_FIRST_LETTER": false
+      }
+    }
+  },
+  {
+    "theme": "quotidien",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : un couteau aveyronnais",
+      "explanation": "Laguiole est un village de l’Aubrac, en Aveyron, qui a donné son nom à un couteau pliant reconnaissable à sa petite abeille.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-laguiole",
+        "GG_WORD": "LAGUIOLE",
+        "GG_CLUE": "Village de l’Aveyron qui a donné son nom à un couteau pliant orné d’une petite abeille.",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  },
+  {
+    "theme": "histoire",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : une prison célèbre",
+      "explanation": "La prise de la Bastille, forteresse et prison de Paris, a eu lieu le 14 juillet 1789. C’est le symbole du début de la Révolution.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-bastille",
+        "GG_WORD": "BASTILLE",
+        "GG_CLUE": "Forteresse de Paris prise par le peuple le 14 juillet 1789.",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  },
+  {
+    "theme": "histoire",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : le surnom d’une héroïne",
+      "explanation": "Jeanne d’Arc fit lever le siège d’Orléans en 1429. On la surnomme depuis « la Pucelle d’Orléans ».",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-pucelle",
+        "GG_WORD": "PUCELLE",
+        "GG_CLUE": "Surnom de Jeanne d’Arc, qui délivra Orléans en 1429 : la … d’Orléans.",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  },
+  {
+    "theme": "legendes",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : un monstre provençal",
+      "explanation": "Selon la légende, la Tarasque, monstre du Rhône, fut domptée par sainte Marthe. La ville de Tarascon lui doit son nom et sa fête.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-tarasque",
+        "GG_WORD": "TARASQUE",
+        "GG_CLUE": "Selon la légende, ce monstre du Rhône fut dompté par sainte Marthe à Tarascon.",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  },
+  {
+    "theme": "legendes",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : un dragon lorrain",
+      "explanation": "Selon la légende, saint Clément chassa le Graoully, un dragon qui terrorisait Metz. Il est devenu l’emblème de la ville.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-graoully",
+        "GG_WORD": "GRAOULLY",
+        "GG_CLUE": "Selon la légende, ce dragon de Metz fut chassé par saint Clément.",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  },
+  {
+    "theme": "armes",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : un symbole breton",
+      "explanation": "L’hermine, petite bête au pelage blanc, est le symbole de la Bretagne. Ses mouchetures noires ornent le drapeau breton.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-hermine",
+        "GG_WORD": "HERMINE",
+        "GG_CLUE": "Petit animal blanc dont les mouchetures noires ornent le blason et le drapeau de la Bretagne.",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  },
+  {
+    "theme": "armes",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : l’emblème de Nancy",
+      "explanation": "Le chardon est l’emblème de Nancy et de la Lorraine. Il illustre la devise de la ville : « Qui s’y frotte s’y pique ».",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-chardon",
+        "GG_WORD": "CHARDON",
+        "GG_CLUE": "Plante piquante, emblème de Nancy, dont la devise dit « Qui s’y frotte s’y pique ».",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  },
+  {
+    "theme": "cuisine",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : un gâteau bordelais",
+      "explanation": "Le canelé est un petit gâteau de Bordeaux parfumé au rhum et à la vanille, croustillant dehors et moelleux dedans.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-canele",
+        "GG_WORD": "CANELE",
+        "GG_CLUE": "Petit gâteau cannelé de Bordeaux, caramélisé dehors, moelleux dedans, parfumé au rhum.",
+        "GG_FIRST_LETTER": false
+      }
+    }
+  },
+  {
+    "theme": "cuisine",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : une épice réunionnaise",
+      "explanation": "En 1841, à La Réunion, le jeune Edmond Albius, 12 ans, trouva comment polliniser la vanille à la main. La vanille Bourbon était née.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-vanille",
+        "GG_WORD": "VANILLE",
+        "GG_CLUE": "Gousse parfumée cultivée à La Réunion, dite « Bourbon », qui sert à parfumer les desserts.",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  },
+  {
+    "theme": "chroniques",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : un avion légendaire",
+      "explanation": "Le Concorde, avion supersonique franco-britannique, a effectué son premier vol le 2 mars 1969 à Toulouse.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-concorde",
+        "GG_WORD": "CONCORDE",
+        "GG_CLUE": "Avion supersonique qui fit son premier vol à Toulouse le 2 mars 1969.",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  },
+  {
+    "theme": "chroniques",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : un pont record",
+      "explanation": "Le viaduc de Millau, en Aveyron, a été inauguré en décembre 2004. Ses piles comptent parmi les plus hautes du monde.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-viaduc",
+        "GG_WORD": "VIADUC",
+        "GG_CLUE": "Ouvrage géant inauguré en 2004 au-dessus du Tarn, à Millau, dans l’Aveyron.",
+        "GG_FIRST_LETTER": false
+      }
+    }
+  },
+  {
+    "theme": "geographie",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : un grand fleuve",
+      "explanation": "La Loire est le plus long fleuve de France, avec plus de 1 000 km. Elle traverse Orléans, Tours et Nantes avant l’Atlantique.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-loire",
+        "GG_WORD": "LOIRE",
+        "GG_CLUE": "Plus long fleuve de France, il passe par Orléans, Tours et Nantes et est bordé de châteaux.",
+        "GG_FIRST_LETTER": false
+      }
+    }
+  },
+  {
+    "theme": "geographie",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : un fleuve du Sud-Ouest",
+      "explanation": "La Garonne prend sa source en Espagne, dans le val d’Aran. Elle arrose Toulouse et Bordeaux avant de rejoindre l’estuaire de la Gironde.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-garonne",
+        "GG_WORD": "GARONNE",
+        "GG_CLUE": "Fleuve né en Espagne qui traverse Toulouse puis Bordeaux.",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  },
+  {
+    "theme": "fetes",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : une fête niçoise",
+      "explanation": "Le carnaval de Nice, l’un des plus célèbres du monde, défile chaque hiver avec ses chars géants et ses batailles de fleurs.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-carnaval",
+        "GG_WORD": "CARNAVAL",
+        "GG_CLUE": "Grande fête d’hiver de Nice, avec chars géants, masques et batailles de fleurs.",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  },
+  {
+    "theme": "fetes",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : une fête lilloise",
+      "explanation": "La braderie de Lille a lieu le premier week-end de septembre. C’est un immense marché aux puces où l’on mange des moules-frites.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-braderie",
+        "GG_WORD": "BRADERIE",
+        "GG_CLUE": "Immense marché aux puces de Lille, en septembre, célèbre pour ses montagnes de moules-frites.",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  },
+  {
+    "theme": "nature",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : un oiseau camarguais",
+      "explanation": "Le flamant rose vit dans les étangs de Camargue. Sa couleur rose vient des petites crevettes qu’il mange.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-flamant",
+        "GG_WORD": "FLAMANT",
+        "GG_CLUE": "Grand oiseau rose aux longues pattes qui vit dans les étangs de Camargue.",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  },
+  {
+    "theme": "nature",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : un animal des Alpes",
+      "explanation": "La marmotte vit en montagne, notamment dans le parc de la Vanoise, premier parc national français (1963). Elle siffle pour prévenir du danger.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-marmotte",
+        "GG_WORD": "MARMOTTE",
+        "GG_CLUE": "Rongeur siffleur qui hiberne, emblème du parc national de la Vanoise, en Savoie.",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  },
+  {
+    "theme": "sciences",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : un savant jurassien",
+      "explanation": "Louis Pasteur est né à Dole, dans le Jura, en 1822. En 1885, il réussit le premier vaccin contre la rage.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-pasteur",
+        "GG_WORD": "PASTEUR",
+        "GG_CLUE": "Savant né à Dole, dans le Jura, qui mit au point le vaccin contre la rage en 1885.",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  },
+  {
+    "theme": "sciences",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : un inventeur francilien",
+      "explanation": "Louis Braille, né en 1809 à Coupvray, en Seine-et-Marne, inventa une écriture en points en relief que lisent les aveugles du monde entier.",
+      "config": {
+        "GG_TITLE": "Le mot mystère",
+        "GG_KEY": "mot-mystere-braille",
+        "GG_WORD": "BRAILLE",
+        "GG_CLUE": "Né à Coupvray (Seine-et-Marne), il inventa l’écriture en points en relief pour les aveugles.",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  },
+  {
+    "theme": "cuisine",
+    "collection": "noel",
+    "difficulty": 1,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : des biscuits alsaciens",
+      "explanation": "En Alsace, on prépare pour Noël des bredele : petits biscuits aux formes variées, à l’anis, à la cannelle ou au beurre.",
+      "config": {
+        "GG_TITLE": "Le mot mystère de Noël",
+        "GG_KEY": "mot-mystere-noel-bredele",
+        "GG_WORD": "BREDELE",
+        "GG_CLUE": "Petits biscuits de Noël d’Alsace, à l’anis ou à la cannelle, qu’on prépare en famille.",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  },
+  {
+    "theme": "quotidien",
+    "collection": "noel",
+    "difficulty": 1,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : une figurine provençale",
+      "explanation": "Les santons sont de petites figurines en argile qui peuplent la crèche provençale. Marseille accueille chaque année une foire aux santons.",
+      "config": {
+        "GG_TITLE": "Le mot mystère de Noël",
+        "GG_KEY": "mot-mystere-noel-santon",
+        "GG_WORD": "SANTON",
+        "GG_CLUE": "Petite figurine en argile de la crèche de Provence, vendue à la foire de Marseille.",
+        "GG_FIRST_LETTER": false
+      }
+    }
+  },
+  {
+    "theme": "chroniques",
+    "collection": "noel",
+    "difficulty": 2,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : un arbre de Noël",
+      "explanation": "À Sélestat, en Alsace, un registre de 1521 mentionne des arbres coupés pour Noël : l’une des plus anciennes traces écrites du sapin de Noël.",
+      "config": {
+        "GG_TITLE": "Le mot mystère de Noël",
+        "GG_KEY": "mot-mystere-noel-sapin",
+        "GG_WORD": "SAPIN",
+        "GG_CLUE": "Arbre de Noël dont l’une des plus anciennes mentions écrites, en 1521, vient de Sélestat en Alsace.",
+        "GG_FIRST_LETTER": false
+      }
+    }
+  },
+  {
+    "theme": "legendes",
+    "collection": "noel",
+    "difficulty": 1,
+    "payload": {
+      "jeu": "mot-mystere",
+      "question": "Trouve le mot mystère : un saint lorrain",
+      "explanation": "Saint Nicolas, patron de la Lorraine, est fêté le 6 décembre. À Nancy, un grand défilé l’accompagne, suivi du père Fouettard.",
+      "config": {
+        "GG_TITLE": "Le mot mystère de Noël",
+        "GG_KEY": "mot-mystere-noel-nicolas",
+        "GG_WORD": "NICOLAS",
+        "GG_CLUE": "Saint patron de la Lorraine, fêté à Nancy le 6 décembre avec le père Fouettard.",
+        "GG_FIRST_LETTER": true
+      }
+    }
+  }
+]

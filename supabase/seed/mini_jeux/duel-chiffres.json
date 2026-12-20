@@ -1,0 +1,1586 @@
+[
+  {
+    "theme": "quotidien",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quelle maison française est la plus ancienne ?",
+      "explanation": "Maille vend sa moutarde depuis 1747. Michelin et Opinel sont nés à un an d’écart, en 1889 et 1890.",
+      "config": {
+        "GG_TITLE": "Le duel des grandes maisons",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Cinq maisons françaises connues de tous. Devine laquelle est la plus ancienne !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-maisons-francaises",
+        "GG_MANCHES": [
+          {
+            "titre": "Année de création",
+            "plus": "Plus récent",
+            "moins": "Plus ancien",
+            "annee": true,
+            "elements": [
+              {
+                "nom": "Moutarde Maille",
+                "valeur": 1747,
+                "unite": "",
+                "detail": "La maison Maille est fondée en 1747 ; sa moutarde est restée liée à Dijon.",
+                "image": ""
+              },
+              {
+                "nom": "Biscuiterie LU",
+                "valeur": 1846,
+                "unite": "",
+                "detail": "Lefèvre-Utile, d’où le nom LU, naît à Nantes en 1846.",
+                "image": ""
+              },
+              {
+                "nom": "Michelin",
+                "valeur": 1889,
+                "unite": "",
+                "detail": "Les frères Michelin fondent leur entreprise à Clermont-Ferrand en 1889.",
+                "image": ""
+              },
+              {
+                "nom": "Opinel",
+                "valeur": 1890,
+                "unite": "",
+                "detail": "Joseph Opinel crée son couteau en Savoie en 1890.",
+                "image": ""
+              },
+              {
+                "nom": "Lacoste",
+                "valeur": 1933,
+                "unite": "",
+                "detail": "Le joueur de tennis René Lacoste lance sa marque au crocodile en 1933.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Maille est née en 1747, bien avant les autres.",
+          "Michelin (1889) et Opinel (1890) sont presque jumeaux."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "quotidien",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quel objet du quotidien est apparu le premier ?",
+      "explanation": "Le Petit Beurre LU date de 1886, le Guide Michelin de 1900. Le stylo Bic Cristal (1950) précède de peu le Carambar (1954).",
+      "config": {
+        "GG_TITLE": "Le duel des objets",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Un biscuit, un guide, une cocotte, un stylo et un bonbon. À toi de les ranger dans le temps !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-objets-quotidien",
+        "GG_MANCHES": [
+          {
+            "titre": "Année de lancement",
+            "plus": "Plus récent",
+            "moins": "Plus ancien",
+            "annee": true,
+            "elements": [
+              {
+                "nom": "Petit Beurre LU",
+                "valeur": 1886,
+                "unite": "",
+                "detail": "Louis Lefèvre-Utile crée à Nantes le Petit Beurre en 1886.",
+                "image": ""
+              },
+              {
+                "nom": "Guide Michelin",
+                "valeur": 1900,
+                "unite": "",
+                "detail": "Le premier Guide Michelin est offert aux automobilistes en 1900.",
+                "image": ""
+              },
+              {
+                "nom": "Cocotte Le Creuset",
+                "valeur": 1925,
+                "unite": "",
+                "detail": "Les cocottes en fonte Le Creuset sont fabriquées à Fresnoy-le-Grand depuis 1925.",
+                "image": ""
+              },
+              {
+                "nom": "Stylo Bic Cristal",
+                "valeur": 1950,
+                "unite": "",
+                "detail": "Marcel Bich lance le stylo Bic Cristal en 1950.",
+                "image": ""
+              },
+              {
+                "nom": "Carambar",
+                "valeur": 1954,
+                "unite": "",
+                "detail": "Le Carambar naît en 1954 à Marcq-en-Barœul, près de Lille.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Le Petit Beurre LU (1886) est l’aîné de la bande.",
+          "Le Bic Cristal (1950) a quatre ans de plus que le Carambar."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "histoire",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quelle bataille a eu lieu en premier ?",
+      "explanation": "Poitiers (732) est la plus ancienne. Jeanne d’Arc délivre Orléans en 1429 ; Castillon met fin à la guerre de Cent Ans en 1453.",
+      "config": {
+        "GG_TITLE": "Le duel des batailles",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Cinq batailles célèbres livrées en France. Devine laquelle est la plus récente !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-batailles-france",
+        "GG_MANCHES": [
+          {
+            "titre": "Année de la bataille",
+            "plus": "Plus récent",
+            "moins": "Plus ancien",
+            "annee": true,
+            "elements": [
+              {
+                "nom": "Bataille de Poitiers",
+                "valeur": 732,
+                "unite": "",
+                "detail": "Charles Martel arrête une armée venue d’Al-Andalus près de Poitiers en 732.",
+                "image": ""
+              },
+              {
+                "nom": "Bataille de Bouvines",
+                "valeur": 1214,
+                "unite": "",
+                "detail": "Philippe Auguste remporte la victoire de Bouvines, près de Lille, en 1214.",
+                "image": ""
+              },
+              {
+                "nom": "Délivrance d’Orléans",
+                "valeur": 1429,
+                "unite": "",
+                "detail": "Jeanne d’Arc fait lever le siège d’Orléans en mai 1429.",
+                "image": ""
+              },
+              {
+                "nom": "Bataille de Castillon",
+                "valeur": 1453,
+                "unite": "",
+                "detail": "La victoire de Castillon, en Gironde, met fin à la guerre de Cent Ans en 1453.",
+                "image": ""
+              },
+              {
+                "nom": "Bataille de Valmy",
+                "valeur": 1792,
+                "unite": "",
+                "detail": "À Valmy, dans la Marne, l’armée révolutionnaire arrête les Prussiens en 1792.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Poitiers (732) est la plus ancienne bataille de la liste.",
+          "Orléans (1429) et Castillon (1453) : la fin de la guerre de Cent Ans."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "histoire",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quel grand texte de l’histoire de France est le plus ancien ?",
+      "explanation": "Les Serments de Strasbourg (842) précèdent d’un an le traité de Verdun (843), qui partage l’empire de Charlemagne.",
+      "config": {
+        "GG_TITLE": "Le duel des grands textes",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Serments, traités, ordonnance et édit ont fait la France. Devine lequel est le plus récent !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-grands-textes",
+        "GG_MANCHES": [
+          {
+            "titre": "Année du texte",
+            "plus": "Plus récent",
+            "moins": "Plus ancien",
+            "annee": true,
+            "elements": [
+              {
+                "nom": "Serments de Strasbourg",
+                "valeur": 842,
+                "unite": "",
+                "detail": "Prononcés à Strasbourg en 842, ils sont l’un des plus anciens textes en langue romane.",
+                "image": ""
+              },
+              {
+                "nom": "Traité de Verdun",
+                "valeur": 843,
+                "unite": "",
+                "detail": "Signé à Verdun en 843, il partage l’empire de Charlemagne entre ses trois petits-fils.",
+                "image": ""
+              },
+              {
+                "nom": "Traité de Troyes",
+                "valeur": 1420,
+                "unite": "",
+                "detail": "Signé à Troyes en 1420, il promet la couronne de France au roi d’Angleterre.",
+                "image": ""
+              },
+              {
+                "nom": "Ordonnance de Villers-Cotterêts",
+                "valeur": 1539,
+                "unite": "",
+                "detail": "François Ier impose en 1539 le français dans les actes officiels.",
+                "image": ""
+              },
+              {
+                "nom": "Édit de Nantes",
+                "valeur": 1598,
+                "unite": "",
+                "detail": "Henri IV signe à Nantes en 1598 l’édit qui accorde des droits aux protestants.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Strasbourg (842) et Verdun (843) n’ont qu’un an d’écart.",
+          "Villers-Cotterêts (1539) impose le français dans les actes."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "legendes",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quelle légende est née la première ?",
+      "explanation": "Selon la tradition, saint Aubert fonde le sanctuaire du Mont-Saint-Michel en 708. La Bête du Gévaudan attaque à partir de 1764.",
+      "config": {
+        "GG_TITLE": "Le duel des légendes",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Archange, fée, géant, contes et bête mystérieuse. Devine quelle légende est la plus récente !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-legendes-dates",
+        "GG_MANCHES": [
+          {
+            "titre": "Année de la légende",
+            "plus": "Plus récent",
+            "moins": "Plus ancien",
+            "annee": true,
+            "elements": [
+              {
+                "nom": "Le Mont-Saint-Michel",
+                "valeur": 708,
+                "unite": "",
+                "detail": "Selon la légende, l’archange Michel demande à l’évêque Aubert d’y bâtir un sanctuaire en 708.",
+                "image": ""
+              },
+              {
+                "nom": "Mélusine, la fée serpent",
+                "valeur": 1393,
+                "unite": "",
+                "detail": "Jean d’Arras achève en 1393 le roman de Mélusine, liée au Poitou et à Lusignan.",
+                "image": ""
+              },
+              {
+                "nom": "Gargantua de Rabelais",
+                "valeur": 1534,
+                "unite": "",
+                "detail": "Rabelais publie Gargantua en 1534, inspiré d’un géant des légendes populaires.",
+                "image": ""
+              },
+              {
+                "nom": "Les Contes de Perrault",
+                "valeur": 1697,
+                "unite": "",
+                "detail": "Charles Perrault publie en 1697 ses contes : le Petit Chaperon rouge, Barbe-Bleue…",
+                "image": ""
+              },
+              {
+                "nom": "La Bête du Gévaudan",
+                "valeur": 1764,
+                "unite": "",
+                "detail": "Les attaques de la Bête du Gévaudan, en Lozère, commencent en 1764.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Le Mont-Saint-Michel, fondé selon la légende en 708, ouvre la liste.",
+          "La Bête du Gévaudan sème la peur à partir de 1764."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "legendes",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Lequel de ces personnages légendaires est né le premier ?",
+      "explanation": "Jeanne d’Arc naît en 1412, Nostradamus en 1503. Les brigands Cartouche (1693) et Mandrin (1725) sont devenus des héros de chansons.",
+      "config": {
+        "GG_TITLE": "Le duel des légendes vivantes",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Une héroïne, un devin, un poète et deux brigands. Devine lequel est né le plus tard !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-personnages-legendaires",
+        "GG_MANCHES": [
+          {
+            "titre": "Année de naissance",
+            "plus": "Plus récent",
+            "moins": "Plus ancien",
+            "annee": true,
+            "elements": [
+              {
+                "nom": "Jeanne d’Arc",
+                "valeur": 1412,
+                "unite": "",
+                "detail": "Jeanne d’Arc naît à Domrémy, en Lorraine, en 1412.",
+                "image": ""
+              },
+              {
+                "nom": "Nostradamus",
+                "valeur": 1503,
+                "unite": "",
+                "detail": "Le célèbre devin naît à Saint-Rémy-de-Provence en 1503.",
+                "image": ""
+              },
+              {
+                "nom": "Cyrano de Bergerac",
+                "valeur": 1619,
+                "unite": "",
+                "detail": "L’écrivain Cyrano de Bergerac naît à Paris en 1619 ; Edmond Rostand en a fait un héros.",
+                "image": ""
+              },
+              {
+                "nom": "Cartouche",
+                "valeur": 1693,
+                "unite": "",
+                "detail": "Le brigand Cartouche naît à Paris en 1693 et devient une légende du crime.",
+                "image": ""
+              },
+              {
+                "nom": "Louis Mandrin",
+                "valeur": 1725,
+                "unite": "",
+                "detail": "Le contrebandier Mandrin naît en Dauphiné en 1725 ; on le chante encore.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Jeanne d’Arc (1412) est la plus ancienne du groupe.",
+          "Mandrin (1725) est né le dernier, en Dauphiné."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "armes",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quelle forteresse a été bâtie la première ?",
+      "explanation": "Richard Cœur de Lion bâtit Château-Gaillard en 1196. Vauban élève la citadelle de Lille en 1667 et Neuf-Brisach en 1698.",
+      "config": {
+        "GG_TITLE": "Le duel des forteresses",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Château fort, château royal, citadelles et château rebâti. Devine lequel a été commencé en dernier !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-forteresses",
+        "GG_MANCHES": [
+          {
+            "titre": "Début des travaux",
+            "plus": "Plus récent",
+            "moins": "Plus ancien",
+            "annee": true,
+            "elements": [
+              {
+                "nom": "Château-Gaillard",
+                "valeur": 1196,
+                "unite": "",
+                "detail": "Richard Cœur de Lion le fait bâtir aux Andelys, en Normandie, à partir de 1196.",
+                "image": ""
+              },
+              {
+                "nom": "Château de Chambord",
+                "valeur": 1519,
+                "unite": "",
+                "detail": "François Ier lance le chantier de Chambord, en Loir-et-Cher, en 1519.",
+                "image": ""
+              },
+              {
+                "nom": "Citadelle de Lille",
+                "valeur": 1667,
+                "unite": "",
+                "detail": "Vauban commence la citadelle de Lille en 1667, juste après la conquête de la ville.",
+                "image": ""
+              },
+              {
+                "nom": "Neuf-Brisach",
+                "valeur": 1698,
+                "unite": "",
+                "detail": "Vauban dessine cette ville fortifiée d’Alsace, fondée en 1698.",
+                "image": ""
+              },
+              {
+                "nom": "Château de Pierrefonds",
+                "valeur": 1857,
+                "unite": "",
+                "detail": "Viollet-le-Duc commence en 1857 à rebâtir ce château de l’Oise pour Napoléon III.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Château-Gaillard (1196) est le plus ancien de la liste.",
+          "Vauban signe la citadelle de Lille (1667) et Neuf-Brisach (1698)."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "armes",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quel site fortifié est entré le premier au patrimoine mondial ?",
+      "explanation": "Le Mont-Saint-Michel est inscrit par l’Unesco dès 1979. Les fortifications de Vauban le sont en 2008.",
+      "config": {
+        "GG_TITLE": "Le duel des remparts",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Cinq sites fortifiés inscrits au patrimoine mondial de l’Unesco. Devine lequel est inscrit le plus tard !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-forteresses-unesco",
+        "GG_MANCHES": [
+          {
+            "titre": "Inscription à l’Unesco",
+            "plus": "Plus récent",
+            "moins": "Plus ancien",
+            "annee": true,
+            "elements": [
+              {
+                "nom": "Mont-Saint-Michel",
+                "valeur": 1979,
+                "unite": "",
+                "detail": "Le Mont-Saint-Michel et sa baie sont inscrits au patrimoine mondial en 1979.",
+                "image": ""
+              },
+              {
+                "nom": "Avignon",
+                "valeur": 1995,
+                "unite": "",
+                "detail": "Le centre historique d’Avignon, avec le palais des Papes et ses remparts, est inscrit en 1995.",
+                "image": ""
+              },
+              {
+                "nom": "Cité de Carcassonne",
+                "valeur": 1997,
+                "unite": "",
+                "detail": "La ville fortifiée de Carcassonne est inscrite en 1997.",
+                "image": ""
+              },
+              {
+                "nom": "Provins",
+                "valeur": 2001,
+                "unite": "",
+                "detail": "Provins, ville de foire médiévale entourée de remparts, est inscrite en 2001.",
+                "image": ""
+              },
+              {
+                "nom": "Fortifications de Vauban",
+                "valeur": 2008,
+                "unite": "",
+                "detail": "Douze sites fortifiés par Vauban sont inscrits ensemble en 2008.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Le Mont-Saint-Michel est inscrit dès 1979.",
+          "Avignon (1995) et Carcassonne (1997) se suivent de près."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "cuisine",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quel fromage a été protégé le premier ?",
+      "explanation": "Le roquefort est le premier fromage protégé, dès 1925. Le brie de Meaux (1980) précède de peu le camembert de Normandie (1983).",
+      "config": {
+        "GG_TITLE": "Le duel des fromages",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Cinq fromages à appellation d’origine. Devine lequel a obtenu son AOC le plus tard !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-fromages-aoc",
+        "GG_MANCHES": [
+          {
+            "titre": "Année de l’AOC",
+            "plus": "Plus récent",
+            "moins": "Plus ancien",
+            "annee": true,
+            "elements": [
+              {
+                "nom": "Roquefort",
+                "valeur": 1925,
+                "unite": "",
+                "detail": "Le roquefort, de l’Aveyron, est le premier fromage protégé par une loi, en 1925.",
+                "image": ""
+              },
+              {
+                "nom": "Comté",
+                "valeur": 1958,
+                "unite": "",
+                "detail": "Le comté du Jura obtient son appellation d’origine en 1958.",
+                "image": ""
+              },
+              {
+                "nom": "Beaufort",
+                "valeur": 1968,
+                "unite": "",
+                "detail": "Le beaufort, fromage des Alpes de Savoie, obtient son AOC en 1968.",
+                "image": ""
+              },
+              {
+                "nom": "Brie de Meaux",
+                "valeur": 1980,
+                "unite": "",
+                "detail": "Le brie de Meaux, de Seine-et-Marne, obtient son AOC en 1980.",
+                "image": ""
+              },
+              {
+                "nom": "Camembert de Normandie",
+                "valeur": 1983,
+                "unite": "",
+                "detail": "Le camembert de Normandie obtient son AOC en 1983.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Le roquefort est le premier fromage protégé, en 1925.",
+          "Le brie de Meaux (1980) précède le camembert de Normandie (1983)."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "cuisine",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quel fromage doit mûrir le plus longtemps ?",
+      "explanation": "Le reblochon s’affine au moins 15 jours, le beaufort au moins 5 mois. Le temps d’affinage minimum est fixé par chaque appellation.",
+      "config": {
+        "GG_TITLE": "Le duel de l’affinage",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Chaque fromage AOP doit mûrir un temps minimum. Devine lequel attend le plus longtemps en cave !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-fromages-affinage",
+        "GG_MANCHES": [
+          {
+            "titre": "Affinage minimum",
+            "plus": "Plus long",
+            "moins": "Plus court",
+            "annee": false,
+            "elements": [
+              {
+                "nom": "Reblochon",
+                "valeur": 15,
+                "unite": "jours",
+                "detail": "Le reblochon de Haute-Savoie s’affine au moins 15 jours.",
+                "image": ""
+              },
+              {
+                "nom": "Camembert de Normandie",
+                "valeur": 21,
+                "unite": "jours",
+                "detail": "Le camembert de Normandie s’affine au moins 21 jours.",
+                "image": ""
+              },
+              {
+                "nom": "Roquefort",
+                "valeur": 90,
+                "unite": "jours",
+                "detail": "Le roquefort mûrit au moins 90 jours, dont une partie dans les caves de Roquefort.",
+                "image": ""
+              },
+              {
+                "nom": "Comté",
+                "valeur": 120,
+                "unite": "jours",
+                "detail": "Le comté s’affine au moins 4 mois, soit 120 jours.",
+                "image": ""
+              },
+              {
+                "nom": "Beaufort",
+                "valeur": 150,
+                "unite": "jours",
+                "detail": "Le beaufort s’affine au moins 5 mois, soit environ 150 jours.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Le reblochon est prêt en 15 jours seulement.",
+          "Le beaufort attend au moins 5 mois en cave."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "chroniques",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quel ouvrage a été inauguré le premier ?",
+      "explanation": "La tour Eiffel est inaugurée en 1889. Le tunnel sous la Manche (1994) et le pont de Normandie (1995) n’ont qu’un an d’écart.",
+      "config": {
+        "GG_TITLE": "Le duel des inaugurations",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Une tour, un immeuble, un tunnel, un pont et un viaduc. Devine lequel a été inauguré le plus tard !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-inaugurations",
+        "GG_MANCHES": [
+          {
+            "titre": "Année d’inauguration",
+            "plus": "Plus récent",
+            "moins": "Plus ancien",
+            "annee": true,
+            "elements": [
+              {
+                "nom": "Tour Eiffel",
+                "valeur": 1889,
+                "unite": "",
+                "detail": "La tour Eiffel est inaugurée à Paris en 1889 pour l’Exposition universelle.",
+                "image": ""
+              },
+              {
+                "nom": "Cité radieuse",
+                "valeur": 1952,
+                "unite": "",
+                "detail": "La Cité radieuse de Le Corbusier est inaugurée à Marseille en 1952.",
+                "image": ""
+              },
+              {
+                "nom": "Tunnel sous la Manche",
+                "valeur": 1994,
+                "unite": "",
+                "detail": "Le tunnel qui relie Coquelles, près de Calais, à l’Angleterre est inauguré en 1994.",
+                "image": ""
+              },
+              {
+                "nom": "Pont de Normandie",
+                "valeur": 1995,
+                "unite": "",
+                "detail": "Le pont de Normandie relie Le Havre à Honfleur depuis 1995.",
+                "image": ""
+              },
+              {
+                "nom": "Viaduc de Millau",
+                "valeur": 2004,
+                "unite": "",
+                "detail": "Le viaduc de Millau, dans l’Aveyron, est inauguré en décembre 2004.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "La tour Eiffel date de 1889.",
+          "Le tunnel sous la Manche (1994) précède le pont de Normandie (1995)."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "chroniques",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quel monument est le plus haut ?",
+      "explanation": "Le viaduc de Millau culmine à 343 m, plus haut que la tour Eiffel (330 m). La flèche de Rouen dépasse celle de Strasbourg.",
+      "config": {
+        "GG_TITLE": "Le duel des géants",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Viaduc, tours et cathédrales battent des records de hauteur. Devine lequel monte le plus haut !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-hauteurs-records",
+        "GG_MANCHES": [
+          {
+            "titre": "Hauteur",
+            "plus": "Plus haut",
+            "moins": "Plus bas",
+            "annee": false,
+            "elements": [
+              {
+                "nom": "Viaduc de Millau",
+                "valeur": 343,
+                "unite": "m",
+                "detail": "Le sommet d’un pylône du viaduc de Millau culmine à 343 m.",
+                "image": ""
+              },
+              {
+                "nom": "Tour Eiffel",
+                "valeur": 330,
+                "unite": "m",
+                "detail": "Avec ses antennes, la tour Eiffel mesure 330 m.",
+                "image": ""
+              },
+              {
+                "nom": "Tour Montparnasse",
+                "valeur": 210,
+                "unite": "m",
+                "detail": "La tour Montparnasse, à Paris, mesure 210 m.",
+                "image": ""
+              },
+              {
+                "nom": "Cathédrale de Rouen",
+                "valeur": 151,
+                "unite": "m",
+                "detail": "Avec sa flèche de 151 m, Rouen a la plus haute cathédrale de France.",
+                "image": ""
+              },
+              {
+                "nom": "Cathédrale de Strasbourg",
+                "valeur": 142,
+                "unite": "m",
+                "detail": "La flèche de la cathédrale de Strasbourg culmine à 142 m.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Le viaduc de Millau (343 m) dépasse la tour Eiffel (330 m).",
+          "Rouen a la plus haute cathédrale de France : 151 m."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "geographie",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quelle grande ville a le plus grand numéro de département ?",
+      "explanation": "Toulouse est en Haute-Garonne (31), Bordeaux en Gironde (33). Strasbourg est dans le Bas-Rhin (67) et Lyon dans le Rhône (69).",
+      "config": {
+        "GG_TITLE": "Le duel des départements",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Chaque grande ville a un numéro de département. Devine lequel est le plus grand !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-numeros-departements",
+        "GG_MANCHES": [
+          {
+            "titre": "Numéro du département",
+            "plus": "Plus grand",
+            "moins": "Plus petit",
+            "annee": false,
+            "elements": [
+              {
+                "nom": "Toulouse",
+                "valeur": 31,
+                "unite": "",
+                "detail": "Toulouse est la préfecture de la Haute-Garonne, numéro 31.",
+                "image": ""
+              },
+              {
+                "nom": "Bordeaux",
+                "valeur": 33,
+                "unite": "",
+                "detail": "Bordeaux est la préfecture de la Gironde, numéro 33.",
+                "image": ""
+              },
+              {
+                "nom": "Lille",
+                "valeur": 59,
+                "unite": "",
+                "detail": "Lille est la préfecture du Nord, numéro 59.",
+                "image": ""
+              },
+              {
+                "nom": "Strasbourg",
+                "valeur": 67,
+                "unite": "",
+                "detail": "Strasbourg est la préfecture du Bas-Rhin, numéro 67.",
+                "image": ""
+              },
+              {
+                "nom": "Lyon",
+                "valeur": 69,
+                "unite": "",
+                "detail": "Lyon est la préfecture du Rhône, numéro 69.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Les numéros suivent à peu près l’ordre alphabétique des départements.",
+          "Haute-Garonne 31, Gironde 33, Rhône 69."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "geographie",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quel sommet est le plus haut ?",
+      "explanation": "Le piton des Neiges, à La Réunion, culmine à 3 070 m. Dans le Massif central, le puy de Sancy (1 885 m) domine le puy de Dôme.",
+      "config": {
+        "GG_TITLE": "Le duel des sommets",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Des Pyrénées à La Réunion, cinq sommets se défient. Devine lequel monte le plus haut !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-sommets",
+        "GG_MANCHES": [
+          {
+            "titre": "Altitude",
+            "plus": "Plus haut",
+            "moins": "Plus bas",
+            "annee": false,
+            "elements": [
+              {
+                "nom": "Piton des Neiges",
+                "valeur": 3070,
+                "unite": "m",
+                "detail": "Le plus haut sommet de La Réunion, un ancien volcan, culmine à 3 070 m.",
+                "image": ""
+              },
+              {
+                "nom": "Pic du Midi de Bigorre",
+                "valeur": 2877,
+                "unite": "m",
+                "detail": "Ce sommet des Pyrénées et son observatoire culminent à 2 877 m.",
+                "image": ""
+              },
+              {
+                "nom": "Monte Cinto",
+                "valeur": 2706,
+                "unite": "m",
+                "detail": "Le plus haut sommet de Corse culmine à 2 706 m.",
+                "image": ""
+              },
+              {
+                "nom": "Puy de Sancy",
+                "valeur": 1885,
+                "unite": "m",
+                "detail": "Le plus haut sommet du Massif central culmine à 1 885 m.",
+                "image": ""
+              },
+              {
+                "nom": "Puy de Dôme",
+                "valeur": 1465,
+                "unite": "m",
+                "detail": "Le volcan qui domine Clermont-Ferrand culmine à 1 465 m.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Le piton des Neiges (3 070 m) est le toit de La Réunion.",
+          "Le Monte Cinto (2 706 m) est le toit de la Corse."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "fetes",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quel festival est le plus ancien ?",
+      "explanation": "Le festival de Cannes (1946) a un an de plus que celui d’Avignon (1947). Lorient (1971) et Angoulême (1974) sont presque du même âge.",
+      "config": {
+        "GG_TITLE": "Le duel des festivals",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Cinéma, théâtre, musique celtique, bande dessinée et rock. Devine quel festival est le plus récent !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-festivals",
+        "GG_MANCHES": [
+          {
+            "titre": "Première édition",
+            "plus": "Plus récent",
+            "moins": "Plus ancien",
+            "annee": true,
+            "elements": [
+              {
+                "nom": "Festival de Cannes",
+                "valeur": 1946,
+                "unite": "",
+                "detail": "Le premier festival de Cannes se tient en 1946.",
+                "image": ""
+              },
+              {
+                "nom": "Festival d’Avignon",
+                "valeur": 1947,
+                "unite": "",
+                "detail": "Jean Vilar crée le festival d’Avignon en 1947.",
+                "image": ""
+              },
+              {
+                "nom": "Festival interceltique",
+                "valeur": 1971,
+                "unite": "",
+                "detail": "Le festival interceltique de Lorient, en Bretagne, naît en 1971.",
+                "image": ""
+              },
+              {
+                "nom": "Festival BD d’Angoulême",
+                "valeur": 1974,
+                "unite": "",
+                "detail": "Le festival international de la bande dessinée d’Angoulême naît en 1974.",
+                "image": ""
+              },
+              {
+                "nom": "Les Vieilles Charrues",
+                "valeur": 1992,
+                "unite": "",
+                "detail": "Le festival des Vieilles Charrues, à Carhaix, naît en 1992.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Cannes (1946) et Avignon (1947) sont nés coup sur coup.",
+          "Les Vieilles Charrues, en Bretagne, datent de 1992."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "fetes",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quelle fête est la plus ancienne ?",
+      "explanation": "Le premier corso du carnaval de Nice défile en 1873. Les fêtes de Bayonne datent de 1932 et Jazz in Marciac de 1978.",
+      "config": {
+        "GG_TITLE": "Le duel des fêtes",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Carnaval, fêtes basques, féria et festivals. Devine quelle fête est la plus récente !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-fetes-regions",
+        "GG_MANCHES": [
+          {
+            "titre": "Première édition",
+            "plus": "Plus récent",
+            "moins": "Plus ancien",
+            "annee": true,
+            "elements": [
+              {
+                "nom": "Carnaval de Nice",
+                "valeur": 1873,
+                "unite": "",
+                "detail": "Le carnaval de Nice organise son premier corso, avec des chars, en 1873.",
+                "image": ""
+              },
+              {
+                "nom": "Festival de Cornouaille",
+                "valeur": 1923,
+                "unite": "",
+                "detail": "Les fêtes de Cornouaille, à Quimper, naissent en 1923.",
+                "image": ""
+              },
+              {
+                "nom": "Fêtes de Bayonne",
+                "valeur": 1932,
+                "unite": "",
+                "detail": "Les fêtes de Bayonne, au Pays basque, sont créées en 1932.",
+                "image": ""
+              },
+              {
+                "nom": "Féria de Nîmes",
+                "valeur": 1952,
+                "unite": "",
+                "detail": "La féria de Pentecôte de Nîmes naît en 1952.",
+                "image": ""
+              },
+              {
+                "nom": "Jazz in Marciac",
+                "valeur": 1978,
+                "unite": "",
+                "detail": "Le festival Jazz in Marciac, dans le Gers, naît en 1978.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Le carnaval de Nice défile avec des chars depuis 1873.",
+          "Les fêtes de Bayonne existent depuis 1932."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "nature",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quel parc national a été créé le premier ?",
+      "explanation": "La Vanoise est le premier parc national français, en 1963. Le parc des Calanques, près de Marseille, date de 2012.",
+      "config": {
+        "GG_TITLE": "Le duel des parcs",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Montagnes, forêts tropicales et calanques. Devine quel parc national est le plus récent !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-parcs-nationaux",
+        "GG_MANCHES": [
+          {
+            "titre": "Année de création",
+            "plus": "Plus récent",
+            "moins": "Plus ancien",
+            "annee": true,
+            "elements": [
+              {
+                "nom": "Parc de la Vanoise",
+                "valeur": 1963,
+                "unite": "",
+                "detail": "Premier parc national de France, créé en Savoie en 1963.",
+                "image": ""
+              },
+              {
+                "nom": "Parc des Pyrénées",
+                "valeur": 1967,
+                "unite": "",
+                "detail": "Le parc national des Pyrénées est créé en 1967.",
+                "image": ""
+              },
+              {
+                "nom": "Parc des Cévennes",
+                "valeur": 1970,
+                "unite": "",
+                "detail": "Le parc national des Cévennes est créé en 1970.",
+                "image": ""
+              },
+              {
+                "nom": "Parc de la Guadeloupe",
+                "valeur": 1989,
+                "unite": "",
+                "detail": "Le parc national de la Guadeloupe est créé en 1989.",
+                "image": ""
+              },
+              {
+                "nom": "Parc des Calanques",
+                "valeur": 2012,
+                "unite": "",
+                "detail": "Le parc national des Calanques, entre Marseille et Cassis, est créé en 2012.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "La Vanoise est le premier parc national, en 1963.",
+          "Le parc des Calanques est né en 2012."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "nature",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quel lac est le plus profond ?",
+      "explanation": "Le Léman descend jusqu’à 310 m. Le lac Pavin, un ancien cratère d’Auvergne, est plus profond que le lac d’Annecy.",
+      "config": {
+        "GG_TITLE": "Le duel des lacs",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Des Alpes à l’Auvergne, cinq lacs plongent dans les profondeurs. Devine lequel est le plus profond !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-lacs-profondeur",
+        "GG_MANCHES": [
+          {
+            "titre": "Profondeur maximale",
+            "plus": "Plus profond",
+            "moins": "Moins profond",
+            "annee": false,
+            "elements": [
+              {
+                "nom": "Lac Léman",
+                "valeur": 310,
+                "unite": "m",
+                "detail": "Partagé avec la Suisse, le Léman descend jusqu’à 310 m.",
+                "image": ""
+              },
+              {
+                "nom": "Lac du Bourget",
+                "valeur": 145,
+                "unite": "m",
+                "detail": "Le plus grand lac naturel de France, en Savoie, atteint 145 m de fond.",
+                "image": ""
+              },
+              {
+                "nom": "Lac Pavin",
+                "valeur": 92,
+                "unite": "m",
+                "detail": "Logé dans un ancien cratère d’Auvergne, le lac Pavin atteint 92 m de fond.",
+                "image": ""
+              },
+              {
+                "nom": "Lac d’Annecy",
+                "valeur": 82,
+                "unite": "m",
+                "detail": "Le lac d’Annecy, en Haute-Savoie, atteint 82 m de fond.",
+                "image": ""
+              },
+              {
+                "nom": "Lac d’Aiguebelette",
+                "valeur": 71,
+                "unite": "m",
+                "detail": "Le lac d’Aiguebelette, en Savoie, atteint 71 m de fond.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Le Léman est le plus profond : 310 m.",
+          "Le lac Pavin, ancien cratère, plonge à 92 m."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "sciences",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quelle invention française est la plus ancienne ?",
+      "explanation": "Les frères Montgolfier font voler leur ballon à Annonay en 1783. Le cinématographe des frères Lumière date de 1895.",
+      "config": {
+        "GG_TITLE": "Le duel des inventions",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Ballon, écriture pour aveugles, photographie, vaccin et cinéma. Devine quelle invention est la plus récente !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-inventions",
+        "GG_MANCHES": [
+          {
+            "titre": "Année de l’invention",
+            "plus": "Plus récent",
+            "moins": "Plus ancien",
+            "annee": true,
+            "elements": [
+              {
+                "nom": "Montgolfière",
+                "valeur": 1783,
+                "unite": "",
+                "detail": "Les frères Montgolfier font voler leur premier ballon à Annonay, en Ardèche, en 1783.",
+                "image": ""
+              },
+              {
+                "nom": "Écriture braille",
+                "valeur": 1829,
+                "unite": "",
+                "detail": "Louis Braille, né à Coupvray, publie sa méthode d’écriture en relief en 1829.",
+                "image": ""
+              },
+              {
+                "nom": "Daguerréotype",
+                "valeur": 1839,
+                "unite": "",
+                "detail": "Le procédé photographique de Daguerre est présenté en 1839.",
+                "image": ""
+              },
+              {
+                "nom": "Vaccin contre la rage",
+                "valeur": 1885,
+                "unite": "",
+                "detail": "Louis Pasteur vaccine le jeune Joseph Meister contre la rage en 1885.",
+                "image": ""
+              },
+              {
+                "nom": "Cinématographe",
+                "valeur": 1895,
+                "unite": "",
+                "detail": "Les frères Lumière, de Lyon, présentent leur cinématographe en 1895.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "La montgolfière vole dès 1783 à Annonay.",
+          "Le vaccin de Pasteur (1885) précède le cinéma des Lumière (1895)."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "sciences",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quel savant est né le premier ?",
+      "explanation": "Blaise Pascal naît à Clermont-Ferrand en 1623. Louis Pasteur naît à Dole, dans le Jura, en 1822.",
+      "config": {
+        "GG_TITLE": "Le duel des savants",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Cinq savants français qui ont marqué l’histoire. Devine lequel est né le plus tard !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-savants",
+        "GG_MANCHES": [
+          {
+            "titre": "Année de naissance",
+            "plus": "Plus récent",
+            "moins": "Plus ancien",
+            "annee": true,
+            "elements": [
+              {
+                "nom": "Blaise Pascal",
+                "valeur": 1623,
+                "unite": "",
+                "detail": "Le mathématicien Blaise Pascal naît à Clermont-Ferrand en 1623.",
+                "image": ""
+              },
+              {
+                "nom": "Antoine Lavoisier",
+                "valeur": 1743,
+                "unite": "",
+                "detail": "Le père de la chimie moderne naît à Paris en 1743.",
+                "image": ""
+              },
+              {
+                "nom": "André-Marie Ampère",
+                "valeur": 1775,
+                "unite": "",
+                "detail": "Le physicien de l’électricité naît à Lyon en 1775.",
+                "image": ""
+              },
+              {
+                "nom": "Jean-François Champollion",
+                "valeur": 1790,
+                "unite": "",
+                "detail": "Celui qui a déchiffré les hiéroglyphes naît à Figeac, dans le Lot, en 1790.",
+                "image": ""
+              },
+              {
+                "nom": "Louis Pasteur",
+                "valeur": 1822,
+                "unite": "",
+                "detail": "Louis Pasteur naît à Dole, dans le Jura, en 1822.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Pascal (1623) est le plus ancien des cinq.",
+          "Ampère (1775) et Champollion (1790) sont presque contemporains."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "histoire",
+    "collection": "noel",
+    "difficulty": 1,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quelle tradition de Noël est la plus ancienne ?",
+      "explanation": "Le sapin de Noël est mentionné à Sélestat dès 1521. Selon la tradition, les boules de verre naissent à Meisenthal en 1858.",
+      "config": {
+        "GG_TITLE": "Le duel des traditions",
+        "GG_LIEU": "Alsace et Provence",
+        "GG_INTRO": "Sapin, marché, santons, lumières et boules de verre. Devine quelle tradition de Noël est la plus récente !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-noel-traditions",
+        "GG_MANCHES": [
+          {
+            "titre": "Année d’apparition",
+            "plus": "Plus récent",
+            "moins": "Plus ancien",
+            "annee": true,
+            "elements": [
+              {
+                "nom": "Sapin de Sélestat",
+                "valeur": 1521,
+                "unite": "",
+                "detail": "Un registre de Sélestat, en Alsace, mentionne des sapins de Noël en 1521.",
+                "image": ""
+              },
+              {
+                "nom": "Marché de Noël de Strasbourg",
+                "valeur": 1570,
+                "unite": "",
+                "detail": "Le Christkindelsmärik de Strasbourg existe depuis 1570.",
+                "image": ""
+              },
+              {
+                "nom": "Foire aux santons de Marseille",
+                "valeur": 1803,
+                "unite": "",
+                "detail": "La première foire aux santons se tient à Marseille en 1803.",
+                "image": ""
+              },
+              {
+                "nom": "Fête des Lumières de Lyon",
+                "valeur": 1852,
+                "unite": "",
+                "detail": "Le 8 décembre 1852, les Lyonnais posent des lumignons à leurs fenêtres.",
+                "image": ""
+              },
+              {
+                "nom": "Boules de Meisenthal",
+                "valeur": 1858,
+                "unite": "",
+                "detail": "Selon la tradition, des boules en verre remplacent les pommes du sapin en 1858.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Le sapin de Noël est cité à Sélestat dès 1521.",
+          "Les lumignons lyonnais brillent depuis 1852."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "chroniques",
+    "collection": "noel",
+    "difficulty": 1,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quelle fête de décembre vient la première dans le mois ?",
+      "explanation": "Sainte-Barbe (4 décembre) ouvre le bal : en Provence, on sème du blé ce jour-là. Saint Nicolas passe le 6 décembre.",
+      "config": {
+        "GG_TITLE": "Le duel du calendrier",
+        "GG_LIEU": "France",
+        "GG_INTRO": "Le mois de décembre est plein de fêtes. Devine laquelle tombe le plus tard dans le mois !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-noel-calendrier",
+        "GG_MANCHES": [
+          {
+            "titre": "Jour de décembre",
+            "plus": "Plus tard",
+            "moins": "Plus tôt",
+            "annee": false,
+            "elements": [
+              {
+                "nom": "Sainte-Barbe",
+                "valeur": 4,
+                "unite": "décembre",
+                "detail": "En Provence, on sème le blé de la Sainte-Barbe le 4 décembre.",
+                "image": ""
+              },
+              {
+                "nom": "Saint-Nicolas",
+                "valeur": 6,
+                "unite": "décembre",
+                "detail": "Saint Nicolas gâte les enfants de Lorraine et du Nord le 6 décembre.",
+                "image": ""
+              },
+              {
+                "nom": "Fête des Lumières",
+                "valeur": 8,
+                "unite": "décembre",
+                "detail": "Lyon s’illumine autour du 8 décembre.",
+                "image": ""
+              },
+              {
+                "nom": "Sainte-Lucie",
+                "valeur": 13,
+                "unite": "décembre",
+                "detail": "La Sainte-Lucie, fête de la lumière, tombe le 13 décembre.",
+                "image": ""
+              },
+              {
+                "nom": "Noël",
+                "valeur": 25,
+                "unite": "décembre",
+                "detail": "Noël est fêté le 25 décembre.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Le blé de la Sainte-Barbe se sème le 4 décembre.",
+          "Saint Nicolas passe le 6, Lyon s’illumine le 8."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "quotidien",
+    "collection": "noel",
+    "difficulty": 2,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Quel grand magasin parisien est le plus ancien ?",
+      "explanation": "Le Bon Marché ouvre la voie en 1852. Les Galeries Lafayette, célèbres pour leur sapin géant, naissent en 1893.",
+      "config": {
+        "GG_TITLE": "Le duel des grands magasins",
+        "GG_LIEU": "Paris",
+        "GG_INTRO": "Leurs vitrines de Noël attirent les familles. Devine quel grand magasin est le plus récent !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-noel-grands-magasins",
+        "GG_MANCHES": [
+          {
+            "titre": "Année de fondation",
+            "plus": "Plus récent",
+            "moins": "Plus ancien",
+            "annee": true,
+            "elements": [
+              {
+                "nom": "Le Bon Marché",
+                "valeur": 1852,
+                "unite": "",
+                "detail": "Aristide Boucicaut fait du Bon Marché un grand magasin à partir de 1852.",
+                "image": ""
+              },
+              {
+                "nom": "Le BHV",
+                "valeur": 1856,
+                "unite": "",
+                "detail": "Le Bazar de l’Hôtel de Ville ouvre en 1856.",
+                "image": ""
+              },
+              {
+                "nom": "Le Printemps",
+                "valeur": 1865,
+                "unite": "",
+                "detail": "Le Printemps ouvre boulevard Haussmann en 1865.",
+                "image": ""
+              },
+              {
+                "nom": "La Samaritaine",
+                "valeur": 1870,
+                "unite": "",
+                "detail": "Ernest Cognacq fonde la Samaritaine près du Pont-Neuf en 1870.",
+                "image": ""
+              },
+              {
+                "nom": "Galeries Lafayette",
+                "valeur": 1893,
+                "unite": "",
+                "detail": "Les Galeries Lafayette naissent en 1893 d’une petite mercerie.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "Le Bon Marché (1852) est le doyen des grands magasins.",
+          "Le BHV suit de près, en 1856."
+        ]
+      }
+    }
+  },
+  {
+    "theme": "fetes",
+    "collection": "noel",
+    "difficulty": 1,
+    "payload": {
+      "jeu": "duel-chiffres",
+      "question": "Combien ? Retrouve les nombres de Noël en Provence.",
+      "explanation": "Le gros souper provençal compte 7 plats maigres, servis sur 3 nappes, suivis de 13 desserts. La Chandeleur tombe 40 jours après Noël.",
+      "config": {
+        "GG_TITLE": "Le duel des nombres",
+        "GG_LIEU": "Provence",
+        "GG_INTRO": "Noël se compte en desserts, en plats et en jours. Devine quel nombre est le plus grand !",
+        "GG_TEAM": "",
+        "GG_KEY": "duel-noel-nombres",
+        "GG_MANCHES": [
+          {
+            "titre": "Le nombre",
+            "plus": "Plus",
+            "moins": "Moins",
+            "annee": false,
+            "elements": [
+              {
+                "nom": "Nappes du gros souper",
+                "valeur": 3,
+                "unite": "nappes",
+                "detail": "En Provence, la table du gros souper se dresse sur trois nappes.",
+                "image": ""
+              },
+              {
+                "nom": "Dimanches de l’Avent",
+                "valeur": 4,
+                "unite": "dimanches",
+                "detail": "L’Avent compte quatre dimanches avant Noël.",
+                "image": ""
+              },
+              {
+                "nom": "Plats du gros souper",
+                "valeur": 7,
+                "unite": "plats",
+                "detail": "Le gros souper du 24 décembre compte sept plats maigres.",
+                "image": ""
+              },
+              {
+                "nom": "Desserts de Noël",
+                "valeur": 13,
+                "unite": "desserts",
+                "detail": "Les treize desserts provençaux rappellent le Christ et ses douze apôtres.",
+                "image": ""
+              },
+              {
+                "nom": "De Noël à la Chandeleur",
+                "valeur": 40,
+                "unite": "jours",
+                "detail": "La Chandeleur, le 2 février, tombe 40 jours après Noël.",
+                "image": ""
+              }
+            ]
+          }
+        ],
+        "GG_RETENIR": [
+          "En Provence, 13 desserts suivent 7 plats maigres.",
+          "La Chandeleur tombe 40 jours après Noël."
+        ]
+      }
+    }
+  }
+]

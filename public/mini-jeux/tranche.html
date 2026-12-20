@@ -1,0 +1,606 @@
+<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>GeoGaming City</title>
+<script>
+/* ==== GG_CONFIG ==== */
+const GG_TITLE  = "Tranche du vrai";
+const GG_INTRO  = "Une volée de propositions monte à l'écran : glissez le doigt pour trancher celles qui sont vraies et laissez tomber les fausses. À plusieurs, chacun joue sa volée et passe le téléphone au suivant.";
+const GG_POINTS = 2000; /* total obtenu au sans-faute, reparti sur toutes les bonnes reponses */
+const GG_MALUS  = 50;   /* retire par erreur. Sert aussi de grille d'arrondi des gains.
+                           Le total envoye ne descend jamais sous 0. */
+const GG_SPEED  = 1;    /* vitesse globale : 1 = normal · 1.5 = plus nerveux · 0.7 = plus posé.
+                           Regle en meme temps la cadence d'apparition et le temps de vol des mots. */
+/* Les deux pages de texte du jeu. CONVENTION : le premier paragraphe devient le TITRE
+   de la page, les suivants le corps. Une ligne vide separe deux paragraphes.
+   GG_CULTURE s'affiche AVANT le jeu (c'est l'ancien point culturel de l'etape),
+   GG_BRAVO s'affiche APRES le resultat (c'est l'ancien texte de felicitation).
+   Laisser une chaine vide pour sauter la page. */
+const GG_CULTURE = "Le phare de la Pointe\n\nAllumé pour la première fois en 1874, le phare de GeoGaming City mesure 42 mètres. Ses rayures bleues et blanches se voient depuis tout le port.\n\nPour atteindre la lanterne, il faut grimper 213 marches. Le dernier gardien, Célestin, y a vécu jusqu'en 1962 avec son chat, Boussole.";
+const GG_BRAVO   = "À retenir\n\nAllumé en 1874, le phare de la Pointe mesure 42 mètres et porte des rayures bleues et blanches.\n\n213 marches mènent à la lanterne, où le gardien Célestin a vécu jusqu'en 1962 avec son chat.";
+/* good = a trancher, points pour chacune · bad = a laisser passer.
+   IMPORTANT : privilegier une question dont les reponses tiennent en UN OU DEUX MOTS.
+   Des libelles courts restent lisibles en vol, ne se chevauchent pas sur mobile,
+   et on peut en faire tomber davantage en meme temps.
+   RELAIS : le nombre de bonnes reponses fixe aussi le NOMBRE MAXIMUM DE JOUEURS,
+   puisque chaque joueur doit en avoir au moins une a trouver dans sa volee.
+   6 bonnes reponses = jusqu'a 6 joueurs. Pour accueillir plus de monde, en ajouter.
+   Une seule entree est attendue ; s'il y en avait plusieurs, leurs reponses seraient
+   fusionnees dans un meme vivier et seule la premiere question serait affichee. */
+const GG_ITEMS  = [
+{"label": "Qu'est-ce qui décrit vraiment le phare de la Pointe ?", "good": ["1874", "42 mètres", "Bleu et blanc", "213 marches", "Célestin", "Un chat"], "bad": ["1974", "24 mètres", "Rouge et blanc", "312 marches", "Marcel", "Un chien"], "note": "Allumé en 1874, le phare mesure 42 mètres. Le gardien Célestin a grimpé ses 213 marches jusqu'en 1962, avec son chat Boussole."}
+];
+/* ==== /GG_CONFIG ==== */
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap"><style>
+/* ==== GG_THEME · GeoGaming City, commun à tous les jeux du parcours ==== */
+:root{
+  --gg-font:Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --gg-bg1:#2b9bf0; --gg-bg2:#1167c4; --gg-bg3:#0b2d5c;
+  --gg-ink:#ffffff; --gg-ink2:#d6ebff;
+  --gg-accent:#ffc21f; --gg-accent2:#ffe066; --gg-blade:#ffffff; --gg-blade-hot:#ffe066;
+  --gg-good:#7ee2a8; --gg-bad:#ff8a80;
+  --gg-token-ink:#0a1b2d; --gg-tint-bad:#ffd6d6;
+  --gg-pal:#ffe066,#7cc8ff,#ff9eb8,#8fe3b0,#ffc08a,#c4b5ff,#ffffff;
+  --gg-r:18px;
+  /* mêmes couleurs sous les noms des moteurs « escape game emploi » */
+  --bg-top:#2b9bf0;--bg-mid:#1167c4;--bg-bot:#0b2d5c;
+  --ink:#0a1b2d;--soft:#5b6b78;--card:#ffffff;--line:#cfe3f8;
+  --gold:#ffc21f;--gold-2:#ffe066;
+  --good:#16a34a;--good-2:#4ade80;--good-bg:#dcfce7;
+  --bad:#e11d48;--bad-bg:#ffe4e6;
+}
+:root body{font-family:var(--gg-font)}
+:root h1,:root h2,:root h3,:root .big{font-family:var(--gg-font);letter-spacing:-.01em}
+:root .page .body{background:#fff;border:2px solid #0a1b2d;border-radius:20px;box-shadow:5px 5px 0 rgba(10,27,45,.35)}
+:root .page .body h2{color:#1167c4}
+:root .page .body p{color:#0a1b2d}
+:root .page .kicker{color:#ffe066;opacity:1}
+:root .tag,:root .ib{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+:root .note{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
+/* la petite ville en bas de l'écran */
+body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:110px;z-index:-1;pointer-events:none;opacity:.14;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 110'%3E%3Cg fill='%23fff'%3E%3Crect x='0' y='62' width='30' height='48' rx='3'/%3E%3Crect x='34' y='40' width='26' height='70' rx='3'/%3E%3Crect x='64' y='72' width='22' height='38' rx='3'/%3E%3Crect x='90' y='28' width='30' height='82' rx='3'/%3E%3Cpath d='M90 30 105 12 120 30z'/%3E%3Crect x='124' y='56' width='40' height='54' rx='3'/%3E%3Crect x='168' y='36' width='20' height='74' rx='3'/%3E%3Ccircle cx='178' cy='34' r='8'/%3E%3Crect x='192' y='66' width='34' height='44' rx='3'/%3E%3Crect x='230' y='46' width='28' height='64' rx='3'/%3E%3Crect x='262' y='22' width='14' height='88' rx='2'/%3E%3Cpath d='M262 24 269 4 276 24z'/%3E%3Crect x='280' y='58' width='40' height='52' rx='3'/%3E%3C/g%3E%3C/svg%3E") repeat-x left bottom/320px 110px}
+/* ==== /GG_THEME ==== */
+/* ==== GG_CSS · identique dans tous les jeux, ne pas editer ==== */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{font:600 16px/1.45 var(--gg-font);color:var(--gg-ink);height:100dvh;display:flex;flex-direction:column;
+  background:radial-gradient(120% 90% at 50% 0%,var(--gg-bg1) 0%,var(--gg-bg2) 55%,var(--gg-bg3) 100%);
+  user-select:none;-webkit-user-select:none}
+#hud{display:flex;align-items:center;gap:8px;row-gap:6px;flex-wrap:wrap;padding:10px 12px 0;flex:0 0 auto}
+.tag{background:#ffffff1a;border:1px solid #ffffff26;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:800;white-space:nowrap}
+.tag b{color:var(--gg-accent2)}
+.sp{flex:1}
+.ib{background:#ffffff14;border:1px solid #ffffff26;border-radius:12px;color:var(--gg-ink);font-family:inherit;font-weight:800;font-size:13px;line-height:1;padding:9px 11px;cursor:pointer;min-height:36px}
+.ib:active{transform:translateY(1px)}
+#q{flex:0 0 auto;padding:10px 16px 6px;text-align:center;font-size:clamp(15px,4.2vw,20px);font-weight:800;letter-spacing:-.01em;text-shadow:0 2px 10px #0008}
+#stage{position:relative;flex:1 1 auto;min-height:0}
+#ov{position:absolute;inset:0;display:grid;place-items:center;padding:18px;z-index:5;text-align:center;
+  background:color-mix(in srgb,var(--gg-bg3) 90%,transparent);backdrop-filter:blur(6px)}
+#ov.hide{display:none}
+.panel{width:min(460px,100%);max-height:100%;overflow:auto;touch-action:pan-y}
+h1{font-size:clamp(22px,6.4vw,30px);margin:0 0 8px;letter-spacing:-.02em}
+.lead{font-size:14.5px;font-weight:600;color:var(--gg-ink2);margin:0 0 16px}
+.big{font-size:clamp(34px,11vw,48px);font-weight:900;letter-spacing:-.03em;line-height:1;margin:6px 0 2px}
+.big i{font-style:normal;color:var(--gg-accent2)}
+.pts{display:inline-block;background:linear-gradient(135deg,var(--gg-accent2),var(--gg-accent));color:#0a1b2d;
+  font-weight:900;border-radius:999px;padding:8px 18px;font-size:17px;margin:10px 0 4px}
+.miss{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 0}
+.miss span{background:color-mix(in srgb,var(--gg-bad) 14%,transparent);border:1px solid color-mix(in srgb,var(--gg-bad) 40%,transparent);
+  color:color-mix(in srgb,var(--gg-bad) 35%,white);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700}
+.note{font-size:13.5px;font-weight:600;color:var(--gg-ink2);background:#ffffff0f;border-radius:var(--gg-r);padding:12px 14px;margin:14px 0 0;text-align:left}
+.go{margin-top:18px;width:100%;border:0;border-radius:var(--gg-r);padding:16px;font-family:inherit;font-weight:900;font-size:17px;line-height:1;color:#0a1b2d;
+  background:linear-gradient(135deg,var(--gg-accent2),var(--gg-accent));cursor:pointer;
+  box-shadow:0 10px 26px color-mix(in srgb,var(--gg-accent) 25%,transparent)}
+/* PAS de translateY ici : la zone defilable d'un conteneur inclut les boites TRANSFORMEES
+   de ses descendants. Le bouton etant le dernier element de .panel, un decalage de 1 px
+   pendant l'appui suffisait a faire apparaitre une barre de defilement sur toute page qui
+   tient pile dans la hauteur. Un scale inferieur a 1 reduit la boite, donc ne peut jamais
+   agrandir cette zone, et l'ombre qui se resserre lit comme un enfoncement. */
+.go:active{transform:scale(.99);box-shadow:0 3px 10px color-mix(in srgb,var(--gg-accent) 30%,transparent)}
+#flash{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:0;transition:opacity .18s}
+#banner{position:absolute;left:0;right:0;top:34%;text-align:center;pointer-events:none;z-index:3;opacity:0;
+  font-weight:900;font-size:clamp(28px,10.5vw,52px);letter-spacing:-.02em;color:var(--gg-accent2);
+  text-shadow:0 4px 22px #000b,0 0 42px var(--gg-accent)}
+#banner.on{animation:bn .9s cubic-bezier(.2,.9,.2,1)}
+@keyframes bn{0%{opacity:0;transform:scale(.5) rotate(-7deg)}22%{opacity:1;transform:scale(1.16) rotate(3deg)}
+  58%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(1.06)}}
+.tag.hot{background:color-mix(in srgb,var(--gg-blade-hot) 30%,transparent);border-color:var(--gg-blade-hot)}
+.tag.ko{animation:ko .4s}
+@keyframes ko{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
+.tag.ko b{color:var(--gg-bad)}
+.warn{display:inline-block;margin:0 0 14px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:800;
+  background:color-mix(in srgb,var(--gg-bad) 16%,transparent);color:color-mix(in srgb,var(--gg-bad) 30%,white)}
+.brk{font-size:13.5px;font-weight:700;color:var(--gg-ink2);margin:10px 0 0}
+.brk s{color:color-mix(in srgb,var(--gg-bad) 30%,white);text-decoration:none}
+/* pages de texte (point culturel, felicitation) : rendu IDENTIQUE dans tous les jeux.
+   Ce sont les deux SEULS ecrans du jeu qui se lisent vraiment, le reste se regarde :
+   ils ont donc leur propre contraste, sombre sur blanc, et un corps nettement plus grand.
+   Le titre vit DANS la boite : l'ensemble se lit comme une seule carte posee sur le fond.
+   Montserrat en tete de pile pour coller a la charte de la plateforme ; la ou elle n'est
+   pas disponible on retombe sur la police du theme. AUCUNE police web n'est chargee,
+   le jeu reste sans la moindre ressource externe. */
+.page{text-align:left;font-family:Montserrat,var(--gg-font)}
+.page .kicker{display:block;text-align:center;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:800;color:var(--gg-ink2);opacity:.8;margin:0 0 10px}
+.page .body{background:#ffffff;border-radius:var(--gg-r);padding:18px 18px 20px;
+  box-shadow:0 12px 30px #00000059}
+.page .body h2{font-size:clamp(21px,6.2vw,26px);line-height:1.22;margin:0 0 13px;letter-spacing:-.02em;
+  text-align:center;font-weight:900;color:var(--gg-token-ink)}
+.page .body p{font-size:16.5px;line-height:1.58;font-weight:500;color:var(--gg-token-ink);margin:0 0 13px}
+.page .body p:last-child{margin-bottom:0}
+/* ecran court (iPhone SE, vieux Android) : on resserre plutot que de laisser defiler.
+   Un debordement de quelques dizaines de pixels est le plus traitre de tous : on croit
+   la page finie et on ne voit pas le bouton, juste sous la ligne de flottaison. */
+@media (max-height:720px){
+  .page .body{padding:14px 15px 16px}
+  .page .body h2{font-size:clamp(19px,5.6vw,22px);margin:0 0 11px}
+  .page .body p{font-size:15px;line-height:1.5;margin:0 0 11px}
+}
+/* ==== /GG_CSS ==== */
+/* ==== GG_GAME_CSS · propre a ce jeu ==== */
+/* la surface de jeu bloque le pan, plus le body : sinon l'ecran de resultat ne defile pas au doigt */
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+/* main animee de l'intro : le doigt qui glisse. Propre a ce jeu, donc hors GG_CSS. */
+.swipe{height:52px;margin:2px 0 14px;position:relative;overflow:hidden}
+.swipe:before{content:"";position:absolute;top:26px;left:12%;width:76%;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,#fff0,var(--gg-ink),#fff0);animation:sw 1.7s ease-in-out infinite}
+.swipe:after{content:"☝";position:absolute;top:6px;font-size:26px;animation:sf 1.7s ease-in-out infinite}
+@keyframes sw{0%,100%{opacity:0;transform:scaleX(.2)}45%{opacity:1;transform:scaleX(1)}}
+@keyframes sf{0%{left:10%;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:80%;opacity:0}}
+/* saisie des prenoms : rendue DANS l'overlay, donc aucun calque supplementaire */
+.row{display:flex;gap:7px;margin:0 0 9px}
+#nom{flex:1 1 auto;min-width:0;min-height:46px;border-radius:12px;border:1px solid #ffffff33;
+  background:#ffffff14;color:var(--gg-ink);font-family:inherit;font-weight:800;font-size:15px;padding:10px 13px}
+#nom::placeholder{color:#ffffff6b}
+#add{flex:0 0 auto;min-height:46px;border-radius:12px;border:0;cursor:pointer;padding:0 16px;
+  font-family:inherit;font-weight:900;font-size:15px;color:#0a1b2d;
+  background:linear-gradient(135deg,var(--gg-accent2),var(--gg-accent))}
+#tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:34px}
+.tg{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 8px 7px 13px;
+  font-family:inherit;font-weight:900;font-size:13px;color:var(--gg-token-ink);
+  background:linear-gradient(165deg,#ffffff,#e6ecf9)}
+.tg button{border:0;background:#00000014;border-radius:50%;width:20px;height:20px;cursor:pointer;
+  font-family:inherit;font-weight:900;font-size:13px;line-height:1;color:#7a2f2f;padding:0}
+#hint{min-height:20px;margin-top:9px;text-align:center;font-size:12px;line-height:1.25;font-weight:800;color:var(--gg-ink2)}
+#hint.no{color:var(--gg-bad);animation:ko .4s}
+#hint.go2{color:var(--gg-accent2)}
+.go.off{opacity:.4;pointer-events:none}
+/* carte de passation entre deux joueurs */
+.kick{display:block;text-align:center;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:900;color:var(--gg-ink2);opacity:.65;margin:0 0 9px}
+.prev{display:inline-block;margin:0 0 12px;padding:7px 14px;border-radius:999px;background:#ffffff0f;
+  font-size:13px;font-weight:800;color:var(--gg-ink2)}
+.prev b{color:var(--gg-accent2)}
+.queue{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0 0}
+.queue span{background:#ffffff12;border:1px solid #ffffff2b;border-radius:999px;padding:6px 12px;
+  font-size:12.5px;font-weight:800;color:var(--gg-ink2)}
+.queue span.ok{background:#ffffff21;color:var(--gg-ink)}
+.queue span.me{background:linear-gradient(135deg,var(--gg-accent2),var(--gg-accent));color:#0a1b2d;border-color:transparent}
+/* classement final */
+.rank{display:flex;flex-direction:column;gap:6px;margin:12px 0 0;text-align:left}
+.rank div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#ffffff0f;
+  border-radius:12px;padding:9px 12px;font-weight:900;font-size:14px}
+.rank div:first-child{background:linear-gradient(135deg,var(--gg-accent2),var(--gg-accent));color:#0a1b2d}
+.rank em{display:block;font-style:normal;font-weight:700;font-size:11.5px;opacity:.72;margin-top:2px}
+.rank i{font-style:normal;flex:0 0 auto;white-space:nowrap}
+.sumline{font-size:13px;font-weight:800;color:var(--gg-ink2);margin:11px 0 0;line-height:1.4}
+.sumline b{color:var(--gg-accent2)}
+.sumline s{color:color-mix(in srgb,var(--gg-bad) 30%,white);text-decoration:none}
+/* ==== GG_BG · fond photo de l'etape, seule l'URL change d'une ville a l'autre ==== */
+#ov{background:color-mix(in srgb,var(--gg-bg3) 58%,transparent)}
+/* ==== /GG_BG ==== */
+/* ==== /GG_GAME_CSS ==== */
+</style>
+<div id=hud>
+  <div class=tag id=pl hidden></div>
+  <div class=tag id=sc><b><span id=nf>0</span>/<span id=nt>0</span></b> · <b><span id=np>0</span></b> pts</div>
+  <div class=tag id=cbo hidden>SÉRIE <b>x2</b></div>
+  <div class=sp></div>
+  <button class=ib id=mute aria-label=Son>🔊</button>
+  <button class=ib id=stop hidden>Terminer</button>
+</div>
+<div id=q></div>
+<div id=stage>
+  <canvas id=c></canvas>
+  <div id=banner></div>
+  <div id=flash></div>
+  <div id=ov><div class=panel id=panel></div></div>
+</div>
+<script>
+/* ---------- refs ---------- */
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),stage=document.getElementById('stage'),
+      ov=document.getElementById('ov'),panel=document.getElementById('panel'),qEl=document.getElementById('q'),
+      nfEl=document.getElementById('nf'),ntEl=document.getElementById('nt'),npEl=document.getElementById('np'),
+      scEl=document.getElementById('sc'),cboEl=document.getElementById('cbo'),plEl=document.getElementById('pl'),
+      flashEl=document.getElementById('flash'),muteEl=document.getElementById('mute'),stopEl=document.getElementById('stop'),
+      bnEl=document.getElementById('banner');
+/* couleurs du canvas lues dans GG_THEME : une seule source de verite */
+const CS=getComputedStyle(document.documentElement),V=n=>CS.getPropertyValue('--gg-'+n).trim();
+const C_GOOD=V('good'),C_BAD=V('bad'),C_BLADE=V('blade'),C_HOT=V('blade-hot'),C_TINK=V('token-ink'),
+      PAL=V('pal').split(',').map(s=>s.trim()),FONT=V('font');
+/* teinte des mauvaises reponses : un rouge tres pale, juste assez pour prevenir au vol.
+   La palette des bonnes reponses a ete purgee de ses tons roses et peche, sinon le signal
+   serait ambigu : un jeton peche se lirait comme un jeton rouge. */
+const C_TINT_BAD=V('tint-bad');
+/* vivier unique : le relais distribue les bonnes reponses tour par tour */
+const POOL_GOOD=GG_ITEMS.flatMap(i=>i.good),POOL_BAD=GG_ITEMS.flatMap(i=>i.bad);
+const GG_TOTAL=POOL_GOOD.length;
+/* une bonne reponse minimum par joueur, sinon un tour serait vide */
+const MAXJ=Math.max(2,Math.min(GG_TOTAL,10));
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let W=0,H=0,DPR=1;
+function fit(){const r=stage.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx.setTransform(DPR,0,0,DPR,0,0);}
+new ResizeObserver(fit).observe(stage);
+
+/* ---------- son (synthese, aucun fichier) ---------- */
+let AC=null,muted=false;
+const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+function env(node,g0,d){const g=ac().createGain(),t=ac().currentTime;g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(g0,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  node.connect(g);g.connect(ac().destination);}
+function tone(f,d,type,g0,f2){if(muted)return;const o=ac().createOscillator(),t=ac().currentTime;o.type=type||'triangle';
+  o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  env(o,g0||.22,d);o.start();o.stop(t+d+.02);}
+function noise(d,f,q,g0){if(muted)return;const n=Math.floor(ac().sampleRate*d),b=ac().createBuffer(1,n,ac().sampleRate),a=b.getChannelData(0);
+  for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);
+  const s=ac().createBufferSource();s.buffer=b;const bp=ac().createBiquadFilter();
+  bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q||1;s.connect(bp);env(bp,g0||.3,d);s.start();}
+const sSwipe=()=>noise(.14,2600,1.4,.12);
+const sTap=()=>{noise(.05,3200,2,.1);tone(760,.07,'triangle',.1);};
+const sPlace=()=>{noise(.09,1100,1.4,.24);tone(300,.1,'square',.08);};
+const sGood=n=>{const k=Math.min(n,6);noise(.1,5200,2,.2);tone(520*Math.pow(1.09,k),.1,'square',.1);
+  setTimeout(()=>tone(780*Math.pow(1.12,k),.26,'triangle',.24,1560*Math.pow(1.12,k)),40);};
+/* feedback negatif doux : deux sinus descendants, pas de scie ni de bruit large */
+const sLoseR=()=>{tone(392,.3,'sine',.17,330);setTimeout(()=>tone(294,.42,'sine',.14,247),120);
+  noise(.1,150,1.2,.06);};
+const sCombo=n=>{noise(.22,3400,1.1,.22);
+  for(let i=0;i<Math.min(n,5);i++)setTimeout(()=>tone(523*Math.pow(1.26,i),.32,'triangle',.26),i*72);};
+/* passation : deux notes montantes, on annonce le joueur suivant */
+const sTurn=()=>{tone(523,.16,'triangle',.18);setTimeout(()=>tone(784,.24,'triangle',.2),110);};
+const sWin=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.4,'triangle',.22),i*95));
+muteEl.onclick=()=>{muted=!muted;muteEl.textContent=muted?'🔇':'🔊';};
+
+/* ---------- etat ---------- */
+let noms=[],players=[],turn=0,QUOTA=[],rest=[],wave=[],
+    found=new Set(),foundAll=0,wrong=0,tok=[],deb=[],par=[],pop=[],
+    serie=0,lastHit=0,strokeHits=0,bestStroke=0,bestSerie=0,
+    shake=0,slow=1,running=false,last=0,spawnT=0,endT=0;
+/* les gains tombent sur la grille du malus : que des valeurs rondes,
+   et le sans-faute vaut toujours exactement GG_POINTS */
+const STEP=(GG_MALUS>0&&GG_POINTS/GG_TOTAL>=GG_MALUS*2)?GG_MALUS:1;
+const gained=n=>n>=GG_TOTAL?GG_POINTS:Math.round(GG_POINTS*n/GG_TOTAL/STEP)*STEP;
+/* Ce que l'equipe empoche EST la somme des points de ses joueurs, par definition.
+   Chaque gain individuel etant le delta exact du bareme, la somme retombe toujours
+   pile sur GG_POINTS au sans-faute. Seul le total envoye est plafonne par le bas a 0. */
+const teamSum=()=>players.reduce((s,p)=>s+p.pts,0);
+const teamPts=()=>Math.max(0,teamSum());
+const score=()=>teamPts();
+/* l'addition affichee en clair sur l'ecran final */
+function sumHTML(){
+  if(players.length<2)return '';
+  const cls=players.slice().sort((a,b)=>b.pts-a.pts),
+    terms=cls.map((p,i)=>(i?(p.pts<0?' − ':' + '):(p.pts<0?'− ':''))+Math.abs(p.pts)).join('');
+  return '<div class=sumline>Somme de l\'équipe : '+terms+' = <b>'+teamSum()+'</b> points'+
+    (teamSum()<0?' · <s>plancher à 0</s>':'')+'</div>';
+}
+function refreshHud(){
+  nfEl.textContent=foundAll;npEl.textContent=score();
+  const p=players[turn];
+  if(p&&players.length>1){plEl.hidden=false;plEl.innerHTML='👤 '+esc(p.n)+' · <b>'+(p.pts>0?'+':'')+p.pts+'</b>'}
+}
+const G=()=>H*.85*GG_SPEED*GG_SPEED;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ---------- combo ---------- */
+const CNAME=['','','DOUBLE !','TRIPLE !','QUADRUPLE !','QUINTUPLE !'];
+function banner(txt){bnEl.textContent=txt;bnEl.classList.remove('on');void bnEl.offsetWidth;bnEl.classList.add('on');}
+function onCombo(n){bestStroke=Math.max(bestStroke,n);banner(CNAME[n]||'COMBO x'+n);
+  sCombo(n);slow=Math.max(.3,.42-n*.03);flash(C_HOT,.22);}
+function showSerie(){
+  if(serie<2){cboEl.hidden=true;return}
+  cboEl.hidden=false;cboEl.classList.toggle('hot',serie>=4);
+  cboEl.innerHTML='SÉRIE <b>x'+serie+'</b>';clearTimeout(cboEl._t);
+  cboEl._t=setTimeout(()=>cboEl.hidden=true,1400);
+}
+
+/* ---------- relais : une volee par joueur ----------
+   Les GG_TOTAL bonnes reponses sont reparties le plus egalement possible sur le
+   tour de table, le reste allant aux premiers joueurs. La somme des quotas vaut
+   donc exactement GG_TOTAL : personne ne joue une volee vide, et le sans-faute
+   de l'equipe tombe toujours pile sur GG_POINTS. */
+function quotas(n){const q=Array(n).fill(GG_TOTAL/n|0);for(let i=0;i<GG_TOTAL%n;i++)q[i]++;return q}
+const decoys=q=>Math.min(POOL_BAD.length,q+1);
+function dealTurn(){
+  const g=shuf(rest).splice(0,QUOTA[turn]);          /* retirees du vivier : jamais redistribuees */
+  const b=shuf(POOL_BAD.slice()).slice(0,decoys(QUOTA[turn]));
+  wave=shuf(g.map(t=>({t,ok:1,lives:1})).concat(b.map(t=>({t,ok:0,lives:0}))));
+}
+
+/* ---------- tokens ---------- */
+function measure(t){
+  let f=Math.max(11,Math.min(19,W/26));cx.font='800 '+f+'px '+FONT;
+  let w=cx.measureText(t).width+30;
+  while(w>W*.8&&f>10){f-=1;cx.font='800 '+f+'px '+FONT;w=cx.measureText(t).width+30;}
+  return{f,w,h:f*2.3};
+}
+function spawn(){
+  const q=wave.shift();if(!q)return;
+  const m=measure(q.t),free=Math.max(1,W-m.w-16),x=m.w/2+8+Math.random()*free,
+    vy=-Math.sqrt(2*G()*H*(.5+Math.random()*.24)),
+    T=2*Math.abs(vy)/G(),marge=Math.min(x-m.w/2-4,W-4-(x+m.w/2));
+  tok.push({...q,...m,x,y:H+m.h,vx:(Math.random()*2-1)*Math.min(Math.max(marge,0)/T,W*.12),vy,
+    rot:(Math.random()-.5)*.3,vr:(Math.random()-.5)*.85,alive:1,
+    c:q.ok?PAL[Math.random()*PAL.length|0]:C_TINT_BAD});
+}
+
+/* ---------- feedback ---------- */
+function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=60+Math.random()*300;
+  par.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,r:2+Math.random()*4,c,l:1})}}
+function flash(col,o){flashEl.style.background=col;flashEl.style.opacity=o;setTimeout(()=>flashEl.style.opacity=0,60);}
+function halves(t,ang){for(const s of[-1,1])deb.push({...t,side:s,cut:ang-t.rot,
+  vx:t.vx+s*Math.cos(ang+1.57)*190,vy:t.vy+s*Math.sin(ang+1.57)*190-30,vr:t.vr+s*3,l:1});}
+
+/* ---------- lame ---------- */
+let blade=[],down=false;
+function pt(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()}}
+cv.addEventListener('pointerdown',e=>{if(!running)return;down=true;strokeHits=0;blade=[pt(e)];
+  try{cv.setPointerCapture(e.pointerId)}catch(_){}sSwipe();e.preventDefault();});
+cv.addEventListener('pointermove',e=>{if(!running||!down)return;const p=pt(e),q=blade[blade.length-1];
+  if(q){cut(q,p);if(Math.hypot(p.x-q.x,p.y-q.y)>46)sSwipe();}
+  blade.push(p);if(blade.length>18)blade.shift();e.preventDefault();});
+const up=()=>{down=false;};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',up);
+
+function segRect(x0,y0,x1,y1,hw,hh){let t0=0,t1=1;const dx=x1-x0,dy=y1-y0,
+  T=[[-dx,x0+hw],[dx,hw-x0],[-dy,y0+hh],[dy,hh-y0]];
+  for(const[p,q]of T){if(p===0){if(q<0)return false;continue}const r=q/p;
+    if(p<0){if(r>t1)return false;if(r>t0)t0=r}else{if(r<t0)return false;if(r<t1)t1=r}}
+  return true;}
+/* Un seul segment de geste peut trancher PLUSIEURS jetons : c'est ce qui rend le combo
+   atteignable au doigt sans dependre de la cadence des evenements pointeur. Aucun risque
+   de balayage opportuniste, puisque le geste ramasse aussi les mauvaises reponses. */
+function cut(a,b){
+  const ang=Math.atan2(b.y-a.y,b.x-a.x),me=players[turn];let hits=0;
+  for(const t of tok){
+    if(!t.alive)continue;
+    const c=Math.cos(-t.rot),s=Math.sin(-t.rot),
+      lx0=(a.x-t.x)*c-(a.y-t.y)*s,ly0=(a.x-t.x)*s+(a.y-t.y)*c,
+      lx1=(b.x-t.x)*c-(b.y-t.y)*s,ly1=(b.x-t.x)*s+(b.y-t.y)*c;
+    if(!segRect(lx0,ly0,lx1,ly1,t.w/2+7,t.h/2+7))continue;
+    t.alive=0;halves(t,ang);
+    const now=performance.now();
+    if(t.ok){
+      serie=now-lastHit<1500?serie+1:1;lastHit=now;bestSerie=Math.max(bestSerie,serie);
+      strokeHits++;hits++;
+      const p0=gained(foundAll);
+      found.add(t.t);foundAll++;
+      const d=gained(foundAll)-p0;me.pts+=d;me.hit++;refreshHud();
+      burst(t.x,t.y,C_GOOD,14+strokeHits*8);flash(C_GOOD,.28);sGood(serie);
+      pop.push({x:t.x,y:t.y,txt:'+'+d,c:C_GOOD,l:1,s:1+strokeHits*.16});
+    }else{
+      serie=0;strokeHits=0;cboEl.hidden=true;shake=16;wrong++;
+      me.pts-=GG_MALUS;me.err++;refreshHud();
+      scEl.classList.remove('ko');void scEl.offsetWidth;scEl.classList.add('ko');
+      burst(t.x,t.y,C_BAD,14);flash(C_BAD,.3);sLoseR();
+      pop.push({x:t.x,y:t.y,txt:'-'+GG_MALUS,c:C_BAD,l:1,s:1.25});
+    }
+  }
+  /* une seule annonce par segment, meme si le geste a ramasse trois jetons d'un coup */
+  if(hits){if(strokeHits>1)onCombo(strokeHits);showSerie();}
+}
+
+/* ---------- rendu ---------- */
+function pill(w,h){const r=h/2,a=Math.PI/2;cx.beginPath();cx.moveTo(-w/2+r,-h/2);cx.lineTo(w/2-r,-h/2);
+  cx.arc(w/2-r,0,r,-a,a);cx.lineTo(-w/2+r,h/2);cx.arc(-w/2+r,0,r,a,-a);cx.closePath();}
+function face(t){
+  const g=cx.createLinearGradient(0,-t.h/2,0,t.h/2);
+  g.addColorStop(0,'#ffffff');g.addColorStop(1,t.c);
+  pill(t.w,t.h);cx.fillStyle=g;cx.fill();
+  cx.lineWidth=2.5;cx.strokeStyle='#ffffffcc';cx.stroke();
+  cx.font='800 '+t.f+'px '+FONT;cx.textAlign='center';cx.textBaseline='middle';
+  cx.fillStyle=C_TINK;cx.fillText(t.t,0,1);
+}
+function loop(ts){
+  requestAnimationFrame(loop);
+  const rdt=Math.min(.034,(ts-last)/1000||0);last=ts;
+  slow=Math.min(1,slow+rdt*2.4);
+  const dt=rdt*slow;
+  cx.clearRect(0,0,W,H);
+  if(!running)return;
+  cx.save();
+  if(shake>0){shake=Math.max(0,shake-rdt*60);cx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);}
+
+  if((spawnT-=dt)<=0){const n=tok.length,max=W<420?4:6;
+    if(n<max){spawn();spawnT=(n?.95:.6)/GG_SPEED}else spawnT=.3/GG_SPEED;}
+
+  for(const t of tok){if(!t.alive)continue;
+    t.vy+=G()*dt;t.x+=t.vx*dt;t.y+=t.vy*dt;t.rot+=t.vr*dt;
+    /* une bonne reponse retombee est relancee UNE fois, puis definitivement perdue */
+    if(t.y-t.h>H+40){t.alive=0;
+      if(t.ok&&!found.has(t.t)&&t.lives>0)wave.push({t:t.t,ok:1,lives:t.lives-1});
+      continue}
+    cx.save();cx.translate(t.x,t.y);cx.rotate(t.rot);
+    cx.shadowColor='#0009';cx.shadowBlur=14;cx.shadowOffsetY=5;face(t);cx.restore();}
+  tok=tok.filter(t=>t.alive);
+
+  for(const d of deb){d.vy+=G()*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.rot+=d.vr*dt;d.l-=dt*.85;
+    if(d.l<=0)continue;
+    cx.save();cx.globalAlpha=Math.max(0,d.l);cx.translate(d.x,d.y);cx.rotate(d.rot);
+    cx.save();cx.rotate(d.cut);cx.rect(-400,d.side>0?0:-400,800,400);cx.restore();cx.clip();
+    face(d);cx.restore();}
+  deb=deb.filter(d=>d.l>0);
+
+  for(const p of par){p.vy+=G()*dt*.6;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt*1.5;if(p.l<=0)continue;
+    cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r*p.l,0,6.28);cx.fill();}
+  cx.globalAlpha=1;par=par.filter(p=>p.l>0);
+
+  for(const p of pop){p.y-=dt*70;p.l-=dt*1.1;if(p.l<=0)continue;
+    cx.globalAlpha=Math.max(0,p.l);cx.font='900 '+(20*p.s)+'px '+FONT;
+    cx.textAlign='center';cx.textBaseline='middle';cx.lineWidth=4;cx.strokeStyle='#0b0f1eaa';
+    cx.strokeText(p.txt,p.x,p.y);cx.fillStyle=p.c;cx.fillText(p.txt,p.x,p.y);}
+  cx.globalAlpha=1;pop=pop.filter(p=>p.l>0);
+
+  if(blade.length>1&&ts-blade[blade.length-1].t<170){
+    const n=blade.length,hot=serie>=3,col=hot?C_HOT:C_BLADE,gro=hot?1.4:1;
+    cx.lineCap='round';cx.lineJoin='round';
+    for(let pass=0;pass<2;pass++){
+      cx.strokeStyle=pass?'#ffffff':col;cx.shadowColor=col;cx.shadowBlur=pass?0:(hot?28:18);
+      for(let i=1;i<n;i++){const k=i/n;cx.globalAlpha=k*(pass?.95:.55);cx.lineWidth=(pass?7:15)*k*gro;
+        cx.beginPath();cx.moveTo(blade[i-1].x,blade[i-1].y);cx.lineTo(blade[i].x,blade[i].y);cx.stroke();}
+    }
+    cx.shadowBlur=0;cx.globalAlpha=1;
+  }
+  cx.restore();
+  /* volee epuisee : plus rien a lancer ni en vol, le tour est fini */
+  if(!endT&&!wave.length&&!tok.length)endT=ts+750/GG_SPEED;
+  if(endT&&ts>endT){endT=0;endTurn();}
+}
+requestAnimationFrame(loop);
+
+/* ---------- pages de texte ----------
+   Rendu commun a tous les jeux : premier paragraphe = titre, le reste = corps.
+   culture() ouvre le jeu, bravo() se glisse entre le resultat et l'envoi des points. */
+function pageHTML(kick,txt,btn){
+  const parts=txt.split('\n\n').map(s=>s.trim()).filter(Boolean),titre=parts.shift()||'';
+  return '<div class=page><span class=kicker>'+kick+'</span><div class=body>'+(/saviez/i.test(kick)?'<img src="https://edit.geo-gaming.com/images/dc796c2d5710b43a8fb949ba7c95889b.jpg" alt="" style="display:block;margin:0 auto 12px;width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #ffc21f;background:#eef6ff">':'')+'<h2>'+titre+'</h2>'+
+    parts.map(s=>'<p>'+s.replace(/\n/g,'<br>')+'</p>').join('')+
+    '</div></div><button class=go id=go>'+btn+'</button>';
+}
+function culture(){
+  if(!GG_CULTURE){intro();return}
+  ov.className='';stopEl.hidden=true;
+  panel.innerHTML=pageHTML('💡 Le saviez-vous ? 💡',GG_CULTURE,'Poursuivre');
+  document.getElementById('go').onclick=()=>{try{ac().resume()}catch(_){}intro()};
+}
+function bravo(pts){
+  if(!GG_BRAVO){send(pts);return}
+  ov.className='';stopEl.hidden=true;
+  panel.innerHTML=pageHTML('Épreuve terminée',GG_BRAVO,'Continuer');
+  document.getElementById('go').onclick=()=>send(pts);
+}
+
+/* ---------- ecrans ---------- */
+function intro(){
+  ov.className='';stopEl.hidden=true;plEl.hidden=true;
+  panel.innerHTML='<h1>'+GG_TITLE+'</h1><div class=swipe></div><p class=lead>'+GG_INTRO+'</p>'+
+    (GG_MALUS>0?'<div class=warn>Attention : chaque erreur coûte '+GG_MALUS+' points</div>':'')+
+    '<button class=go id=go>Jouer seul</button><button class=go id=go2 style="margin-top:10px;background:none;border:2px solid var(--gg-accent2);color:var(--gg-ink)">Jouer à plusieurs</button>';
+  document.getElementById('go').onclick=()=>{noms=['Vous'];startGame()};
+  document.getElementById('go2').onclick=setupScreen;
+}
+/* saisie des prenoms, rendue dans l'overlay : les elements sont donc recrees a chaque passage */
+function setupScreen(){
+  ov.className='';stopEl.hidden=true;plEl.hidden=true;
+  noms=[];
+  panel.innerHTML='<h1>Qui joue ?</h1>'+
+    '<p class=lead>Chacun sa volée, dans l\'ordre d\'inscription. Les '+GG_TOTAL+
+    ' bonnes réponses se partagent entre les joueurs, donc '+MAXJ+' au maximum.</p>'+
+    '<div class=row><input id=nom type=text placeholder="Ajouter un prénom" autocomplete=off maxlength=14>'+
+    '<button id=add type=button>Ajouter</button></div><div id=tags></div><div id=hint></div>'+
+    '<button class="go off" id=go>Commencer</button>';
+  const nomEl=document.getElementById('nom'),tagsEl=document.getElementById('tags'),
+        hintEl=document.getElementById('hint'),goEl=document.getElementById('go');
+  const setHint=()=>{hintEl.className=noms.length>=2?'go2':'';
+    hintEl.textContent=noms.length<2?'Ajoutez au moins deux prénoms'
+      :noms.length+' joueur'+(noms.length>1?'s':'')+' · '+quotas(noms.length).join(' + ')+
+       ' bonne'+(GG_TOTAL>1?'s':'')+' réponse'+(GG_TOTAL>1?'s':'')+' à trouver';
+    goEl.classList.toggle('off',noms.length<2);};
+  const no=m=>{hintEl.textContent=m;hintEl.className='';void hintEl.offsetWidth;hintEl.className='no';
+    sTap();setTimeout(setHint,1500/GG_SPEED);};
+  const render=()=>{
+    tagsEl.innerHTML='';
+    noms.forEach(n=>{
+      const d=document.createElement('span');d.className='tg';
+      const s=document.createElement('span');s.textContent=n;d.appendChild(s);
+      const b=document.createElement('button');b.type='button';b.textContent='×';
+      b.setAttribute('aria-label','Retirer '+n);
+      b.onclick=()=>{noms=noms.filter(x=>x!==n);render();setHint();sTap()};
+      d.appendChild(b);tagsEl.appendChild(d);
+    });
+  };
+  const add=()=>{
+    const v=nomEl.value.trim();if(!v)return;
+    if(noms.some(n=>n.toLowerCase()===v.toLowerCase()))return no('Ce prénom est déjà dans la liste');
+    if(noms.length>=MAXJ)return no(MAXJ+' joueurs au maximum pour cette épreuve');
+    noms.push(v);nomEl.value='';render();setHint();sPlace();
+  };
+  document.getElementById('add').onclick=add;
+  nomEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add()}});
+  goEl.onclick=()=>{if(noms.length>=2)startGame()};
+  render();setHint();
+  try{ac().resume()}catch(_){}
+}
+function startGame(){
+  players=noms.map(n=>({n,pts:0,hit:0,err:0,done:0}));
+  QUOTA=quotas(players.length);rest=POOL_GOOD.slice();
+  found=new Set();foundAll=0;wrong=0;turn=0;
+  bestStroke=0;bestSerie=0;lastHit=0;
+  ntEl.textContent=GG_TOTAL;refreshHud();
+  turnCard('');
+}
+/* carte de passation : qui joue, ce que contient sa volee, ou en est l'equipe */
+function turnCard(prev){
+  if(players.length<2){refreshHud();beginTurn();return}
+  running=false;down=false;stopEl.hidden=true;ov.className='';
+  const p=players[turn],q=QUOTA[turn],n=q+decoys(q);
+  refreshHud();sTurn();
+  panel.innerHTML=
+    '<span class=kick>Tour '+(turn+1)+' sur '+players.length+'</span>'+
+    (prev?'<div class=prev>'+prev+'</div>':'')+
+    '<div class=big>À toi, <i>'+esc(p.n)+'</i></div>'+
+    '<p class=lead>'+q+' bonne'+(q>1?'s':'')+' réponse'+(q>1?'s':'')+' cachée'+(q>1?'s':'')+
+      ' dans une volée de '+n+' propositions</p>'+
+    '<div class=queue>'+players.map((x,i)=>'<span class="'+(i===turn?'me':x.done?'ok':'')+'">'+
+      esc(x.n)+(x.done?' · '+x.pts:'')+'</span>').join('')+'</div>'+
+    '<button class=go id=go>'+(turn?'Téléphone passé · c\'est parti':'C\'est parti')+'</button>';
+  document.getElementById('go').onclick=beginTurn;
+}
+function beginTurn(){
+  ov.className='hide';stopEl.hidden=false;
+  tok=[];deb=[];par=[];pop=[];blade=[];serie=0;strokeHits=0;slow=1;shake=0;
+  cboEl.hidden=true;scEl.classList.remove('ko');spawnT=.3;endT=0;
+  dealTurn();fit();refreshHud();running=true;
+  try{ac().resume()}catch(_){}
+}
+function endTurn(){
+  running=false;down=false;
+  const p=players[turn];p.done=1;
+  const line=esc(p.n)+' : '+(p.hit?p.hit+' trouvée'+(p.hit>1?'s':''):'aucune trouvée')+
+    (p.err?' · '+p.err+' erreur'+(p.err>1?'s':''):'')+' · <b>'+p.pts+' pts</b>';
+  turn++;
+  if(turn>=players.length){finish();return}
+  turnCard(line);
+}
+function finish(){
+  running=false;down=false;stopEl.hidden=true;ov.className='';plEl.hidden=true;
+  /* Terminer en pleine volee : le tour compte des qu'il a produit quelque chose */
+  const cur=players[turn];if(cur&&(cur.hit||cur.err))cur.done=1;
+  const miss=POOL_GOOD.filter(g=>!found.has(g)),pts=score(),perfect=!miss.length&&!wrong,ex=[];
+  if(bestStroke>1)ex.push('Meilleur combo : '+(CNAME[bestStroke]||'x'+bestStroke).replace(' !',''));
+  if(bestSerie>2)ex.push('Plus longue série : x'+bestSerie);
+  const cls=players.slice().sort((a,b)=>b.pts-a.pts||b.hit-a.hit);
+  const top=cls.length?cls[0].pts:0,champs=cls.length>1?cls.filter(p=>p.pts===top&&top>0):[];
+  if(perfect)sWin();
+  panel.innerHTML=
+    '<h1>'+(champs.length>1?'Ex æquo !':champs.length?'Bravo '+esc(champs[0].n)+' !':'Épreuve terminée')+'</h1>'+
+    '<div class=big><i>'+foundAll+'</i> / '+GG_TOTAL+'</div>'+
+    '<div class=lead>bonnes réponses tranchées</div>'+
+    '<div class=pts>'+pts+' points</div>'+
+    (ex.length?'<div class=lead style="margin:10px 0 0">'+ex.join(' · ')+'</div>':'')+
+    (cls.length<2?'':'<div class=rank>'+cls.map((p,i)=>'<div><span>'+(i+1)+'. '+esc(p.n)+'<em>'+
+      (p.done?(p.hit?p.hit+' trouvée'+(p.hit>1?'s':''):'aucune trouvée')+
+              (p.err?' · '+p.err+' erreur'+(p.err>1?'s':''):'')
+            :'tour non joué')+'</em></span><i>'+p.pts+' pts</i></div>').join('')+'</div>')+
+    sumHTML()+
+    (miss.length?'<div class=miss>'+miss.map(m=>'<span>'+m+'</span>').join('')+'</div>':'')+
+    '<button class=go id=cont>Continuer</button>';
+  document.getElementById('cont').onclick=()=>bravo(pts);
+}
+/* Terminer : on encaisse ce que l'equipe a deja trouve, jamais sans effet */
+stopEl.onclick=()=>{if(running)finish()};
+function send(p){
+  const m={completed:true,activityKey:GG_TITLE.toLowerCase().replace(/[^a-z0-9]+/g,'-'),points:p};
+  try{window.postMessage(m,'*')}catch(_){}
+  try{if(window.parent&&window.parent!==window)window.parent.postMessage(m,'*')}catch(_){}
+}
+ntEl.textContent=GG_TOTAL;nfEl.textContent=0;npEl.textContent=0;qEl.textContent=GG_ITEMS[0].label;fit();culture();
+</script>

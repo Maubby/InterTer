@@ -1,0 +1,1130 @@
+[
+  {
+    "theme": "quotidien",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux couteaux célèbres se cachent derrière ces indices.",
+      "explanation": "Le Laguiole vient de l’Aubrac, en Aveyron, et l’Opinel de Savoie : deux couteaux pliants devenus des symboles du savoir-faire français.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Les couteaux",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux couteaux de poche nés en France se cachent ici. Devine-les avec le moins d’indices possible !",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-couteaux-laguiole-opinel",
+        "GG_ROUNDS": [
+          {
+            "categorie": "un couteau",
+            "reponse": "Le Laguiole",
+            "leurres": ["L’Opinel", "Le Thiers", "Le Nontron"],
+            "indices": [
+              "Je me plie et j’accompagne souvent les repas.",
+              "Je suis né au XIXe siècle sur le plateau de l’Aubrac.",
+              "Une petite abeille, ou mouche, décore souvent mon ressort.",
+              "Je porte le nom d’un village de l’Aveyron."
+            ],
+            "why": "Le Laguiole est né vers 1829 dans le village de Laguiole, en Aveyron. On le reconnaît à sa forme fine et à l’insecte qui orne son ressort.",
+            "retenir": "Le Laguiole vient d’un village de l’Aveyron, sur l’Aubrac.",
+            "image": ""
+          },
+          {
+            "categorie": "un couteau",
+            "reponse": "L’Opinel",
+            "leurres": ["Le Laguiole", "Le Thiers", "Le Nontron"],
+            "indices": [
+              "Je me plie et je tiens dans une poche.",
+              "Je suis né en Savoie à la fin du XIXe siècle.",
+              "Une bague de métal qui tourne verrouille ma lame.",
+              "Mon emblème est une main couronnée, et je porte le nom de mon créateur."
+            ],
+            "why": "Joseph Opinel a créé son couteau en Savoie en 1890. Son manche en bois et sa bague de sécurité en ont fait un objet connu dans le monde entier.",
+            "retenir": "L’Opinel est un couteau savoyard créé par Joseph Opinel.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "quotidien",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux produits du quotidien nés dans une ville de France.",
+      "explanation": "La porcelaine de Limoges doit tout au kaolin du Limousin, et le savon de Marseille à l’huile d’olive et au port de Provence.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Made in France",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux produits célèbres portent le nom de leur ville. Retrouve-les au fil des indices !",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-limoges-marseille-produits",
+        "GG_ROUNDS": [
+          {
+            "categorie": "un art de la table",
+            "reponse": "La porcelaine de Limoges",
+            "leurres": ["La faïence de Quimper", "Le cristal de Baccarat", "La faïence de Moustiers"],
+            "indices": [
+              "Je décore les tables de fête.",
+              "Je suis blanche, fine et presque transparente.",
+              "Je suis faite de kaolin, trouvé près de Saint-Yrieix au XVIIIe siècle.",
+              "Ma ville est la capitale du Limousin."
+            ],
+            "why": "La découverte du kaolin à Saint-Yrieix-la-Perche, vers 1768, a permis de fabriquer de la porcelaine dure à Limoges. La ville en est devenue la capitale.",
+            "retenir": "Limoges est la capitale française de la porcelaine.",
+            "image": ""
+          },
+          {
+            "categorie": "un savon",
+            "reponse": "Le savon de Marseille",
+            "leurres": ["Le savon d’Alep", "Le savon noir", "Le savon de Castille"],
+            "indices": [
+              "On m’utilise pour se laver ou laver le linge.",
+              "Je suis souvent vendu en forme de cube.",
+              "Un édit de Colbert a fixé ma recette en 1688.",
+              "Je viens du grand port de Provence."
+            ],
+            "why": "En 1688, un édit de Colbert impose de fabriquer le savon de Marseille avec de l’huile d’olive pure. Il est devenu un symbole de la ville.",
+            "retenir": "Le savon de Marseille a sa recette fixée depuis 1688.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "histoire",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux grands noms de l’histoire de France se cachent ici.",
+      "explanation": "Jeanne d’Arc a délivré Orléans en 1429, et Vercingétorix a tenu tête à Jules César avant de se rendre à Alésia.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Héros",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux héros de l’histoire de France se cachent derrière les indices. Qui sont-ils ?",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-jeanne-vercingetorix",
+        "GG_ROUNDS": [
+          {
+            "categorie": "un personnage",
+            "reponse": "Jeanne d’Arc",
+            "leurres": ["Jeanne Hachette", "Aliénor d’Aquitaine", "Catherine de Médicis"],
+            "indices": [
+              "J’ai vécu pendant la guerre de Cent Ans.",
+              "Je suis née à Domrémy, dans une famille de paysans.",
+              "En 1429, j’ai délivré Orléans, assiégée par les Anglais.",
+              "On m’appelle la Pucelle d’Orléans."
+            ],
+            "why": "Jeanne d’Arc fait lever le siège d’Orléans le 8 mai 1429, puis conduit Charles VII à Reims pour son sacre. Orléans la fête chaque année en mai.",
+            "retenir": "8 mai 1429 : Jeanne d’Arc délivre Orléans.",
+            "image": ""
+          },
+          {
+            "categorie": "un personnage",
+            "reponse": "Vercingétorix",
+            "leurres": ["Ambiorix", "Brennus", "Clovis"],
+            "indices": [
+              "J’étais un chef de guerre de l’Antiquité.",
+              "Je suis né chez les Arvernes, en Auvergne.",
+              "J’ai battu Jules César à Gergovie, en 52 av. J.-C.",
+              "J’ai dû me rendre à César après le siège d’Alésia."
+            ],
+            "why": "Chef arverne, Vercingétorix unit les Gaulois contre Rome. Vainqueur à Gergovie, il se rend à César après le siège d’Alésia, en 52 av. J.-C.",
+            "retenir": "Vercingétorix a battu César à Gergovie, puis perdu à Alésia.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "histoire",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux souverains nés loin de Paris : à toi de les trouver.",
+      "explanation": "Henri IV est né au château de Pau en 1553, et Napoléon Bonaparte à Ajaccio, en Corse, en 1769.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Souverains",
+        "GG_LIEU": "",
+        "GG_INTRO": "Un roi et un empereur se cachent derrière ces indices. Reconnais-les le plus vite possible !",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-henri-iv-napoleon",
+        "GG_ROUNDS": [
+          {
+            "categorie": "un personnage",
+            "reponse": "Henri IV",
+            "leurres": ["Louis XIV", "François Ier", "Henri III"],
+            "indices": [
+              "J’ai été roi de France.",
+              "Je suis né au château de Pau, en Béarn, en 1553.",
+              "On m’appelle le bon roi Henri.",
+              "J’ai signé l’édit de Nantes en 1598."
+            ],
+            "why": "Né à Pau, Henri IV devient roi de France en 1589. L’édit de Nantes, en 1598, met fin aux guerres de Religion. Le château de Pau garde son souvenir.",
+            "retenir": "Henri IV, né à Pau, a signé l’édit de Nantes en 1598.",
+            "image": ""
+          },
+          {
+            "categorie": "un personnage",
+            "reponse": "Napoléon Bonaparte",
+            "leurres": ["Napoléon III", "Pascal Paoli", "Charlemagne"],
+            "indices": [
+              "J’ai marqué l’histoire de la France.",
+              "Je suis né sur une île, en 1769.",
+              "J’ai été sacré empereur à Notre-Dame, en 1804.",
+              "Ma ville natale est Ajaccio, en Corse."
+            ],
+            "why": "Napoléon Bonaparte naît à Ajaccio le 15 août 1769. Général puis Premier consul, il est sacré empereur des Français à Notre-Dame de Paris en 1804.",
+            "retenir": "Napoléon est né à Ajaccio, en Corse, en 1769.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "legendes",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux monstres de légende hantent ces indices.",
+      "explanation": "Selon les légendes, sainte Marthe a dompté la Tarasque à Tarascon et saint Clément a chassé le Graoully de Metz.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Monstres",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux créatures légendaires se cachent ici. Démasque-les au fil des indices !",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-tarasque-graoully",
+        "GG_ROUNDS": [
+          {
+            "categorie": "une créature",
+            "reponse": "La Tarasque",
+            "leurres": ["Le Graoully", "La Bête du Gévaudan", "La Vouivre"],
+            "indices": [
+              "Selon la légende, je terrorisais les bords d’un fleuve.",
+              "J’ai une carapace hérissée de pointes et une tête de lion.",
+              "Sainte Marthe m’a domptée, dit la légende.",
+              "Une ville du bord du Rhône porte presque mon nom."
+            ],
+            "why": "Selon la légende, la Tarasque dévorait les voyageurs près du Rhône jusqu’à ce que sainte Marthe la dompte. Tarascon la fait encore défiler en juin.",
+            "retenir": "La Tarasque est le monstre légendaire de Tarascon.",
+            "image": ""
+          },
+          {
+            "categorie": "une créature",
+            "reponse": "Le Graoully",
+            "leurres": ["La Tarasque", "La Gargouille", "Le Drac"],
+            "indices": [
+              "Selon la légende, je suis un dragon.",
+              "Je vivais dans les ruines d’un amphithéâtre romain.",
+              "Saint Clément m’a chassé, dit la légende.",
+              "Je suis l’emblème de Metz."
+            ],
+            "why": "Selon la légende, saint Clément, premier évêque de Metz, chassa le Graoully qui empestait la ville. Le dragon est devenu un symbole de Metz.",
+            "retenir": "Le Graoully est le dragon légendaire de Metz.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "legendes",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Une fée et une bête mystérieuse : qui sont-elles ?",
+      "explanation": "Mélusine est la fée légendaire de Lusignan, en Poitou. La Bête du Gévaudan a terrorisé la Lozère de 1764 à 1767.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Mystères",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux figures mystérieuses des régions de France se cachent derrière ces indices.",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-melusine-gevaudan",
+        "GG_ROUNDS": [
+          {
+            "categorie": "une créature",
+            "reponse": "Mélusine",
+            "leurres": ["La Vouivre", "La fée Viviane", "La fée Morgane"],
+            "indices": [
+              "Selon la légende, je cache un secret chaque samedi.",
+              "Ce jour-là, le bas de mon corps devient une queue de serpent.",
+              "J’aurais bâti le château de Lusignan, en Poitou.",
+              "Je suis la fée ancêtre de la famille de Lusignan."
+            ],
+            "why": "Selon la légende, la fée Mélusine épouse Raymondin à condition qu’il ne la voie jamais le samedi. Il trahit sa promesse et elle s’envole.",
+            "retenir": "Mélusine est la fée légendaire de Lusignan, en Poitou.",
+            "image": ""
+          },
+          {
+            "categorie": "une créature",
+            "reponse": "La Bête du Gévaudan",
+            "leurres": ["Le loup-garou", "La Tarasque", "Le Graoully"],
+            "indices": [
+              "J’ai semé la terreur au XVIIIe siècle.",
+              "Entre 1764 et 1767, j’ai attaqué des dizaines de personnes.",
+              "On me décrit comme un énorme loup.",
+              "Je rôdais dans l’ancienne province du Gévaudan, en Lozère."
+            ],
+            "why": "De 1764 à 1767, une bête tue de nombreuses personnes en Gévaudan. Un grand loup abattu en 1767 met fin aux attaques, mais le mystère nourrit la légende.",
+            "retenir": "La Bête du Gévaudan a terrorisé la Lozère de 1764 à 1767.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "armes",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux forteresses du Moyen Âge se cachent derrière ces indices.",
+      "explanation": "La cité de Carcassonne, restaurée par Viollet-le-Duc, et Château-Gaillard, bâti par Richard Cœur de Lion, gardent la mémoire des chevaliers.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Forteresses",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux forteresses médiévales se cachent ici. Reconnais-les au fil des indices !",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-carcassonne-chateau-gaillard",
+        "GG_ROUNDS": [
+          {
+            "categorie": "une forteresse",
+            "reponse": "La cité de Carcassonne",
+            "leurres": ["Aigues-Mortes", "Provins", "Saint-Malo"],
+            "indices": [
+              "Je suis une ville fortifiée du Moyen Âge.",
+              "J’ai une double enceinte et des dizaines de tours.",
+              "Viollet-le-Duc m’a restaurée au XIXe siècle.",
+              "Je domine l’Aude, en Occitanie."
+            ],
+            "why": "La cité de Carcassonne compte deux enceintes et 52 tours. Restaurée par Viollet-le-Duc, elle est inscrite au patrimoine mondial de l’Unesco depuis 1997.",
+            "retenir": "Carcassonne est une cité médiévale à double enceinte.",
+            "image": ""
+          },
+          {
+            "categorie": "une forteresse",
+            "reponse": "Château-Gaillard",
+            "leurres": ["Le château de Falaise", "Le château de Montségur", "Le château de Pierrefonds"],
+            "indices": [
+              "Je suis un château fort aujourd’hui en ruines.",
+              "Je domine une boucle de la Seine.",
+              "Richard Cœur de Lion m’a fait bâtir à la fin du XIIe siècle.",
+              "On me voit au-dessus des Andelys, en Normandie."
+            ],
+            "why": "Richard Cœur de Lion fait bâtir Château-Gaillard vers 1196-1198 pour défendre la Normandie. Philippe Auguste le prend pourtant en 1204.",
+            "retenir": "Château-Gaillard, aux Andelys, fut bâti par Richard Cœur de Lion.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "armes",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Blasons et devises : retrouve les deux villes.",
+      "explanation": "Le navire et la devise Fluctuat nec mergitur sont ceux de Paris. Le chardon et Qui s’y frotte s’y pique sont ceux de Nancy.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Blasons",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux villes se cachent derrière leur blason et leur devise. Lesquelles ?",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-blasons-paris-nancy",
+        "GG_ROUNDS": [
+          {
+            "categorie": "une ville",
+            "reponse": "Paris",
+            "leurres": ["Nantes", "Rouen", "Bordeaux"],
+            "indices": [
+              "Je suis une grande ville au bord d’un fleuve.",
+              "Un navire figure sur mon blason.",
+              "Ma devise : « Fluctuat nec mergitur », battu par les flots mais jamais coulé.",
+              "Je suis la capitale de la France."
+            ],
+            "why": "Le navire du blason de Paris rappelle les marchands de l’eau, puissants au Moyen Âge. Sa devise signifie : il est battu par les flots, mais ne sombre pas.",
+            "retenir": "Paris a un navire sur son blason : Fluctuat nec mergitur.",
+            "image": ""
+          },
+          {
+            "categorie": "une ville",
+            "reponse": "Nancy",
+            "leurres": ["Metz", "Épinal", "Strasbourg"],
+            "indices": [
+              "Je suis une ville de l’Est de la France.",
+              "Un chardon figure dans mes armes.",
+              "Ma devise se traduit par « Qui s’y frotte s’y pique ».",
+              "J’ai été la capitale des ducs de Lorraine."
+            ],
+            "why": "Le chardon est l’emblème de Nancy, ancienne capitale des ducs de Lorraine. Sa devise latine, Non inultus premor, se traduit par Qui s’y frotte s’y pique.",
+            "retenir": "Le chardon est l’emblème de Nancy.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "cuisine",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux fromages célèbres se cachent derrière ces indices.",
+      "explanation": "Le roquefort mûrit dans les caves de Roquefort-sur-Soulzon, en Aveyron. Le camembert porte le nom d’un village de l’Orne, en Normandie.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Fromages",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux fromages de France se cachent ici. Devine-les avant le dernier indice !",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-roquefort-camembert",
+        "GG_ROUNDS": [
+          {
+            "categorie": "un fromage",
+            "reponse": "Le roquefort",
+            "leurres": ["La fourme d’Ambert", "Le bleu d’Auvergne", "Le bleu des Causses"],
+            "indices": [
+              "Je suis un fromage à pâte persillée.",
+              "Je suis fait de lait de brebis.",
+              "J’affine dans des caves creusées sous le rocher du Combalou.",
+              "Je viens d’un village de l’Aveyron qui porte mon nom."
+            ],
+            "why": "Le roquefort, au lait de brebis, mûrit dans les caves de Roquefort-sur-Soulzon. En 1925, il devient la première appellation d’origine fromagère de France.",
+            "retenir": "Le roquefort, au lait de brebis, vient de l’Aveyron.",
+            "image": ""
+          },
+          {
+            "categorie": "un fromage",
+            "reponse": "Le camembert",
+            "leurres": ["Le brie de Meaux", "Le pont-l’évêque", "Le neufchâtel"],
+            "indices": [
+              "Je suis un fromage au lait de vache.",
+              "Ma croûte est blanche et fleurie.",
+              "On me vend souvent dans une boîte ronde en bois.",
+              "Je porte le nom d’un village de l’Orne, en Normandie."
+            ],
+            "why": "Le camembert porte le nom d’un village de l’Orne. Sa boîte ronde en bois, adoptée à la fin du XIXe siècle, lui a permis de voyager dans toute la France.",
+            "retenir": "Le camembert porte le nom d’un village normand de l’Orne.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "cuisine",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux grands plats du Sud se cachent derrière ces indices.",
+      "explanation": "Le cassoulet doit son nom à la cassole, son plat en terre, et Castelnaudary s’en dit la capitale. La bouillabaisse est la fierté de Marseille.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Plats du Sud",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux plats généreux du Sud de la France se cachent ici. Les reconnais-tu ?",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-cassoulet-bouillabaisse",
+        "GG_ROUNDS": [
+          {
+            "categorie": "un plat",
+            "reponse": "Le cassoulet",
+            "leurres": ["La garbure", "La choucroute", "La potée auvergnate"],
+            "indices": [
+              "Je suis un plat mijoté qu’on partage en hiver.",
+              "On me prépare avec des haricots blancs et de la viande.",
+              "Je cuis dans un plat en terre, la cassole, d’où mon nom.",
+              "Castelnaudary se dit ma capitale."
+            ],
+            "why": "Le cassoulet tient son nom de la cassole, le plat en terre où il cuit. Castelnaudary, Carcassonne et Toulouse en défendent chacune leur recette.",
+            "retenir": "Le cassoulet doit son nom à la cassole, son plat en terre.",
+            "image": ""
+          },
+          {
+            "categorie": "un plat",
+            "reponse": "La bouillabaisse",
+            "leurres": ["La bourride", "La cotriade", "La chaudrée"],
+            "indices": [
+              "Je suis un plat du bord de mer.",
+              "Je suis une soupe faite avec des poissons de roche.",
+              "On me sert avec de la rouille et des croûtons.",
+              "Je suis la grande fierté de Marseille."
+            ],
+            "why": "La bouillabaisse est née chez les pêcheurs marseillais, qui cuisaient les poissons de roche invendus. Elle est servie avec une sauce rouille.",
+            "retenir": "La bouillabaisse est la soupe de poissons de Marseille.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "chroniques",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux ouvrages records, inaugurés à dix ans d’écart.",
+      "explanation": "Le tunnel sous la Manche a été inauguré en 1994 et le viaduc de Millau en 2004 : deux records de l’ingénierie française.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Records",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux ouvrages hors normes se cachent derrière ces indices. Lesquels ?",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-millau-tunnel-manche",
+        "GG_ROUNDS": [
+          {
+            "categorie": "un ouvrage",
+            "reponse": "Le viaduc de Millau",
+            "leurres": ["Le pont de Normandie", "Le pont de Saint-Nazaire", "Le viaduc de Garabit"],
+            "indices": [
+              "Je suis un ouvrage d’art récent.",
+              "J’ai été inauguré en décembre 2004.",
+              "Je franchis la vallée du Tarn, en Aveyron.",
+              "Avec mes 343 mètres de haut, je dépasse la tour Eiffel."
+            ],
+            "why": "Inauguré en décembre 2004, le viaduc de Millau franchit la vallée du Tarn. Avec 343 mètres au sommet de ses mâts, c’est le pont le plus haut du monde.",
+            "retenir": "Le viaduc de Millau, inauguré en 2004, mesure 343 mètres.",
+            "image": ""
+          },
+          {
+            "categorie": "un ouvrage",
+            "reponse": "Le tunnel sous la Manche",
+            "leurres": ["Le tunnel du Mont-Blanc", "Le tunnel du Fréjus", "Le tunnel du Somport"],
+            "indices": [
+              "Je relie deux pays.",
+              "J’ai été inauguré en 1994.",
+              "Je passe sous la mer sur près de 38 kilomètres.",
+              "Je relie Coquelles, près de Calais, à Folkestone, en Angleterre."
+            ],
+            "why": "Inauguré le 6 mai 1994, le tunnel sous la Manche relie la France à l’Angleterre. Sa partie sous la mer, longue d’environ 38 km, est un record mondial.",
+            "retenir": "Le tunnel sous la Manche relie la France et l’Angleterre depuis 1994.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "chroniques",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux villes à l’acte de naissance très ancien.",
+      "explanation": "Marseille a été fondée par des Grecs de Phocée vers 600 av. J.-C., et Lyon par les Romains en 43 av. J.-C.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Fondations",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux villes très anciennes se cachent derrière leur date de fondation. Lesquelles ?",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-fondation-marseille-lyon",
+        "GG_ROUNDS": [
+          {
+            "categorie": "une ville",
+            "reponse": "Marseille",
+            "leurres": ["Nice", "Antibes", "Agde"],
+            "indices": [
+              "Je suis l’une des plus vieilles villes de France.",
+              "Des marins grecs m’ont fondée vers 600 av. J.-C.",
+              "Ils venaient de Phocée et m’ont appelée Massalia.",
+              "Je suis le plus grand port de France, sur la Méditerranée."
+            ],
+            "why": "Vers 600 av. J.-C., des Grecs venus de Phocée fondent Massalia. Selon la légende, le chef Protis épouse alors Gyptis, la fille du roi local.",
+            "retenir": "Marseille, l’ancienne Massalia, a été fondée vers 600 av. J.-C.",
+            "image": ""
+          },
+          {
+            "categorie": "une ville",
+            "reponse": "Lyon",
+            "leurres": ["Vienne", "Nîmes", "Arles"],
+            "indices": [
+              "J’ai été fondée par les Romains.",
+              "Ma date de naissance : 43 av. J.-C.",
+              "On m’appelait Lugdunum, capitale des Gaules.",
+              "Je suis au confluent du Rhône et de la Saône."
+            ],
+            "why": "Lugdunum est fondée en 43 av. J.-C. sur la colline de Fourvière. Elle devient la capitale des Gaules romaines.",
+            "retenir": "Lyon, l’ancienne Lugdunum, a été fondée en 43 av. J.-C.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "geographie",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux grands cours d’eau de France se cachent ici.",
+      "explanation": "La Loire est le plus long fleuve de France. La Garonne naît en Espagne et forme avec la Dordogne l’estuaire de la Gironde.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Fleuves",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux grands fleuves de France se cachent derrière ces indices. Suis leur cours !",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-loire-garonne",
+        "GG_ROUNDS": [
+          {
+            "categorie": "un fleuve",
+            "reponse": "La Loire",
+            "leurres": ["La Seine", "Le Rhône", "La Garonne"],
+            "indices": [
+              "Je suis un fleuve français.",
+              "Je prends ma source au mont Gerbier-de-Jonc.",
+              "Je suis le plus long fleuve de France.",
+              "Je passe à Orléans, à Tours et à Nantes."
+            ],
+            "why": "La Loire naît au mont Gerbier-de-Jonc, en Ardèche, et se jette dans l’Atlantique après environ 1 000 km. Son val est classé à l’Unesco.",
+            "retenir": "La Loire est le plus long fleuve de France.",
+            "image": ""
+          },
+          {
+            "categorie": "un fleuve",
+            "reponse": "La Garonne",
+            "leurres": ["La Dordogne", "L’Adour", "La Charente"],
+            "indices": [
+              "Je suis un fleuve du Sud-Ouest.",
+              "Je prends ma source en Espagne, dans le val d’Aran.",
+              "Je traverse Toulouse puis Bordeaux.",
+              "Avec la Dordogne, je forme l’estuaire de la Gironde."
+            ],
+            "why": "La Garonne naît dans les Pyrénées espagnoles, traverse Toulouse et Bordeaux, puis rejoint la Dordogne pour former l’estuaire de la Gironde.",
+            "retenir": "La Garonne relie Toulouse et Bordeaux.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "geographie",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux sommets célèbres se cachent derrière ces indices.",
+      "explanation": "Le mont Blanc est le plus haut sommet des Alpes. Le puy de Dôme, ancien volcan, domine Clermont-Ferrand et a donné son nom à son département.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Sommets",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux sommets de France se cachent ici. Grimpe d’indice en indice !",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-mont-blanc-puy-de-dome",
+        "GG_ROUNDS": [
+          {
+            "categorie": "un sommet",
+            "reponse": "Le mont Blanc",
+            "leurres": ["La Meije", "La barre des Écrins", "Le mont Cervin"],
+            "indices": [
+              "Je suis un sommet des Alpes.",
+              "Je dépasse 4 800 mètres d’altitude.",
+              "Ma première ascension date de 1786.",
+              "Je suis le plus haut sommet des Alpes, près de Chamonix."
+            ],
+            "why": "Jacques Balmat et Michel Paccard atteignent le sommet du mont Blanc le 8 août 1786. Haut d’environ 4 805 m, il domine la vallée de Chamonix.",
+            "retenir": "Le mont Blanc, plus de 4 800 m, est le toit des Alpes.",
+            "image": ""
+          },
+          {
+            "categorie": "un sommet",
+            "reponse": "Le puy de Dôme",
+            "leurres": ["Le puy de Sancy", "Le plomb du Cantal", "Le puy Mary"],
+            "indices": [
+              "Je suis un ancien volcan d’Auvergne.",
+              "En 1648, on y mesura la pression de l’air à la demande de Pascal.",
+              "Un train à crémaillère grimpe jusqu’à mon sommet.",
+              "Je domine Clermont-Ferrand et j’ai donné mon nom à un département."
+            ],
+            "why": "En 1648, Florin Périer gravit le puy de Dôme à la demande de Blaise Pascal pour prouver que la pression de l’air baisse avec l’altitude.",
+            "retenir": "Le puy de Dôme domine Clermont-Ferrand.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "fetes",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux grandes fêtes de ville se cachent derrière ces indices.",
+      "explanation": "Le carnaval de Nice fait défiler chars et batailles de fleurs en février. La fête des Lumières illumine Lyon autour du 8 décembre.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Grandes fêtes",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux fêtes célèbres se cachent ici. Reconnais-les au fil des indices !",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-carnaval-nice-lumieres-lyon",
+        "GG_ROUNDS": [
+          {
+            "categorie": "une fête",
+            "reponse": "Le carnaval de Nice",
+            "leurres": ["Le carnaval de Dunkerque", "Le carnaval de Granville", "Le carnaval d’Albi"],
+            "indices": [
+              "Je suis une grande fête d’hiver.",
+              "Des chars et des grosses têtes défilent dans mes rues.",
+              "On s’y lance des fleurs lors de célèbres batailles.",
+              "Je me déroule sur la Côte d’Azur, au bord de la baie des Anges."
+            ],
+            "why": "Le carnaval de Nice anime la ville chaque février avec ses chars et ses batailles de fleurs. À la fin, le roi du carnaval est brûlé au bord de la mer.",
+            "retenir": "Le carnaval de Nice est célèbre pour ses batailles de fleurs.",
+            "image": ""
+          },
+          {
+            "categorie": "une fête",
+            "reponse": "La fête des Lumières",
+            "leurres": ["La fête de la Saint-Nicolas", "Les fêtes de Bayonne", "Le carnaval de Nice"],
+            "indices": [
+              "Je suis une fête de décembre.",
+              "Ce soir-là, des lumignons brillent aux fenêtres.",
+              "Je suis née le 8 décembre 1852, en l’honneur de la Vierge Marie.",
+              "La colline de Fourvière s’illumine pour moi, à Lyon."
+            ],
+            "why": "Le 8 décembre 1852, les Lyonnais illuminent leurs fenêtres pour la nouvelle statue de la Vierge à Fourvière. La tradition est devenue la fête des Lumières.",
+            "retenir": "La fête des Lumières illumine Lyon autour du 8 décembre.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "fetes",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux grands rendez-vous de l’été se cachent ici.",
+      "explanation": "Le Festival interceltique réunit les pays celtes à Lorient chaque août. Les fêtes de Bayonne s’ouvrent par la remise des clés au roi Léon.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Fêtes d’été",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux grandes fêtes d’été se cachent derrière ces indices. Lesquelles ?",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-lorient-bayonne",
+        "GG_ROUNDS": [
+          {
+            "categorie": "un festival",
+            "reponse": "Le Festival interceltique",
+            "leurres": ["Les Vieilles Charrues", "Le festival de Cornouaille", "Les Francofolies"],
+            "indices": [
+              "Je suis un grand festival d’été.",
+              "On y entend des cornemuses, des bombardes et des binious.",
+              "Je réunis les pays et les régions celtes depuis 1971.",
+              "Je me tiens chaque mois d’août à Lorient, en Bretagne."
+            ],
+            "why": "Créé en 1971, le Festival interceltique de Lorient accueille chaque août des musiciens et danseurs de Bretagne, d’Écosse, d’Irlande ou de Galice.",
+            "retenir": "Le Festival interceltique se tient à Lorient chaque août.",
+            "image": ""
+          },
+          {
+            "categorie": "une fête",
+            "reponse": "Les fêtes de Bayonne",
+            "leurres": ["La feria de Dax", "La feria de Nîmes", "Les fêtes de la Madeleine"],
+            "indices": [
+              "Je suis une grande fête d’été.",
+              "On s’y habille en blanc avec un foulard rouge.",
+              "Je commence quand on remet les clés de la ville au roi Léon.",
+              "Je me déroule au Pays basque, sur les bords de l’Adour et de la Nive."
+            ],
+            "why": "Créées en 1932, les fêtes de Bayonne réunissent chaque été une foule en blanc et rouge. Le roi Léon, un géant, est réveillé chaque midi.",
+            "retenir": "Les fêtes de Bayonne : tout en blanc et rouge, au Pays basque.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "nature",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux animaux emblématiques de nos régions se cachent ici.",
+      "explanation": "Le flamant rose niche dans les étangs de Camargue. La marmotte siffle dans les Alpes et dort tout l’hiver.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Animaux",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux animaux de France se cachent derrière ces indices. Les reconnais-tu ?",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-flamant-marmotte",
+        "GG_ROUNDS": [
+          {
+            "categorie": "un oiseau",
+            "reponse": "Le flamant rose",
+            "leurres": ["La cigogne blanche", "Le héron cendré", "L’aigrette garzette"],
+            "indices": [
+              "Je suis un grand oiseau aux longues pattes.",
+              "Je me repose souvent sur une seule patte.",
+              "Ma couleur rose vient de ce que je mange.",
+              "Je niche en Camargue, dans les étangs salés."
+            ],
+            "why": "Le flamant rose doit sa couleur aux petits crustacés qu’il filtre dans l’eau. La Camargue est l’un de ses grands lieux de nidification en Europe.",
+            "retenir": "Le flamant rose est l’oiseau emblème de la Camargue.",
+            "image": ""
+          },
+          {
+            "categorie": "un animal",
+            "reponse": "La marmotte",
+            "leurres": ["Le chamois", "Le bouquetin", "Le lièvre variable"],
+            "indices": [
+              "Je vis en montagne.",
+              "Je siffle pour prévenir les autres d’un danger.",
+              "Je dors tout l’hiver au fond de mon terrier.",
+              "On me croise l’été dans les prairies de la Vanoise."
+            ],
+            "why": "La marmotte des Alpes hiberne environ six mois dans son terrier. Quand un danger approche, elle pousse un sifflement aigu pour alerter sa colonie.",
+            "retenir": "La marmotte siffle pour alerter et hiberne tout l’hiver.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "nature",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux paysages spectaculaires se cachent derrière ces indices.",
+      "explanation": "La dune du Pilat, au bord du bassin d’Arcachon, est la plus haute d’Europe. Les gorges du Verdon forment un immense canyon en Provence.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Paysages",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux merveilles naturelles de France se cachent ici. Lesquelles ?",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-pilat-verdon",
+        "GG_ROUNDS": [
+          {
+            "categorie": "un site naturel",
+            "reponse": "La dune du Pilat",
+            "leurres": ["Les falaises d’Étretat", "La pointe du Raz", "La baie de Somme"],
+            "indices": [
+              "Je suis un paysage du littoral.",
+              "Je borde l’océan Atlantique.",
+              "Je suis la plus haute dune de sable d’Europe.",
+              "On me trouve à l’entrée du bassin d’Arcachon."
+            ],
+            "why": "Haute de plus de 100 mètres, la dune du Pilat est la plus haute d’Europe. Elle avance chaque année de quelques mètres vers la forêt.",
+            "retenir": "La dune du Pilat est la plus haute dune d’Europe.",
+            "image": ""
+          },
+          {
+            "categorie": "un site naturel",
+            "reponse": "Les gorges du Verdon",
+            "leurres": ["Les gorges du Tarn", "Les gorges de l’Ardèche", "Le cirque de Gavarnie"],
+            "indices": [
+              "Je suis un paysage creusé par l’eau.",
+              "Ma rivière a une couleur vert émeraude.",
+              "Je suis l’un des plus grands canyons d’Europe.",
+              "On me trouve en Provence, près de Moustiers-Sainte-Marie."
+            ],
+            "why": "La rivière Verdon a creusé un canyon profond de plusieurs centaines de mètres. Ses eaux vertes finissent dans le lac de Sainte-Croix.",
+            "retenir": "Les gorges du Verdon forment un grand canyon en Provence.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "sciences",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux grands savants français se cachent derrière ces indices.",
+      "explanation": "Louis Pasteur, né à Dole, a créé le vaccin contre la rage. Blaise Pascal, né à Clermont, a inventé une machine à calculer.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Savants",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux savants célèbres se cachent ici. Trouve-les avec le moins d’indices possible !",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-pasteur-pascal",
+        "GG_ROUNDS": [
+          {
+            "categorie": "un savant",
+            "reponse": "Louis Pasteur",
+            "leurres": ["Claude Bernard", "Émile Roux", "Robert Koch"],
+            "indices": [
+              "Je suis un savant du XIXe siècle.",
+              "Je suis né à Dole, dans le Jura, en 1822.",
+              "En 1885, j’ai sauvé un enfant avec un vaccin contre la rage.",
+              "Un procédé pour conserver le lait porte mon nom."
+            ],
+            "why": "Né à Dole en 1822, Louis Pasteur met au point la pasteurisation, puis le vaccin contre la rage, testé avec succès sur le jeune Joseph Meister en 1885.",
+            "retenir": "Pasteur, né à Dole, a créé le vaccin contre la rage.",
+            "image": ""
+          },
+          {
+            "categorie": "un savant",
+            "reponse": "Blaise Pascal",
+            "leurres": ["René Descartes", "Pierre de Fermat", "Denis Papin"],
+            "indices": [
+              "Je suis un savant du XVIIe siècle.",
+              "Je suis né à Clermont, en Auvergne, en 1623.",
+              "J’ai inventé une machine à calculer, la pascaline.",
+              "Une unité de mesure de la pression porte mon nom."
+            ],
+            "why": "Né à Clermont en 1623, Blaise Pascal invente à 19 ans une machine à calculer. Ses travaux sur la pression de l’air lui valent une unité à son nom.",
+            "retenir": "Pascal, né à Clermont, a inventé la pascaline.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "sciences",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux inventeurs qui ont changé notre quotidien.",
+      "explanation": "Louis Braille, né à Coupvray, a inventé l’écriture pour les aveugles. Nicéphore Niépce, né à Chalon-sur-Saône, a inventé la photographie.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Inventeurs",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux inventeurs français se cachent derrière ces indices. Qui sont-ils ?",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-braille-niepce",
+        "GG_ROUNDS": [
+          {
+            "categorie": "un inventeur",
+            "reponse": "Louis Braille",
+            "leurres": ["Valentin Haüy", "Charles Barbier", "Louis Lumière"],
+            "indices": [
+              "Je suis un inventeur du XIXe siècle.",
+              "Je suis né en 1809 à Coupvray, en Seine-et-Marne.",
+              "Devenu aveugle enfant, j’ai inventé une écriture.",
+              "Mon alphabet se lit du bout des doigts, grâce à des points en relief."
+            ],
+            "why": "Aveugle depuis l’enfance, Louis Braille invente à 15 ans un alphabet de points en relief. Il est aujourd’hui utilisé dans le monde entier.",
+            "retenir": "Louis Braille a inventé l’écriture en points pour les aveugles.",
+            "image": ""
+          },
+          {
+            "categorie": "un inventeur",
+            "reponse": "Nicéphore Niépce",
+            "leurres": ["Louis Daguerre", "Louis Lumière", "Nadar"],
+            "indices": [
+              "Je suis un inventeur du XIXe siècle.",
+              "Je suis né à Chalon-sur-Saône, en 1765.",
+              "Dans les années 1820, j’ai fixé une image vue depuis ma fenêtre.",
+              "On me considère comme l’inventeur de la photographie."
+            ],
+            "why": "Vers 1826-1827, Nicéphore Niépce fixe la vue depuis sa fenêtre, près de Chalon-sur-Saône : c’est la plus ancienne photographie conservée.",
+            "retenir": "Niépce, de Chalon-sur-Saône, a inventé la photographie.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "legendes",
+    "collection": "noel",
+    "difficulty": 1,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux personnages de décembre se cachent derrière ces indices.",
+      "explanation": "Dans l’Est de la France, saint Nicolas passe le 6 décembre, accompagné du Père Fouettard qui gronde les enfants pas sages.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Saint Nicolas",
+        "GG_LIEU": "Lorraine",
+        "GG_INTRO": "Deux personnages de la tradition de décembre se cachent ici. Qui sont-ils ?",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-noel-saint-nicolas-fouettard",
+        "GG_ROUNDS": [
+          {
+            "categorie": "un personnage",
+            "reponse": "Saint Nicolas",
+            "leurres": ["Le Père Noël", "Le Père Fouettard", "Saint Martin"],
+            "indices": [
+              "Je rends visite aux enfants en décembre.",
+              "Je porte une mitre et une crosse d’évêque.",
+              "Selon la légende, j’ai ramené à la vie trois petits enfants.",
+              "On me fête le 6 décembre, surtout en Lorraine, dont je suis le patron."
+            ],
+            "why": "Saint Nicolas est le saint patron de la Lorraine. Selon la légende, il ressuscita trois enfants. Le 6 décembre, il apporte des friandises aux enfants sages.",
+            "retenir": "Saint Nicolas, patron de la Lorraine, est fêté le 6 décembre.",
+            "image": ""
+          },
+          {
+            "categorie": "un personnage",
+            "reponse": "Le Père Fouettard",
+            "leurres": ["Hans Trapp", "Le Krampus", "Le Père Noël"],
+            "indices": [
+              "J’accompagne un grand saint au mois de décembre.",
+              "Je suis vêtu de noir et je porte un fouet.",
+              "Je gronde les enfants qui n’ont pas été sages.",
+              "Je suis le compagnon de saint Nicolas."
+            ],
+            "why": "Le Père Fouettard accompagne saint Nicolas dans l’Est de la France. Pendant que le saint récompense les enfants sages, lui menace les autres.",
+            "retenir": "Le Père Fouettard est le compagnon sévère de saint Nicolas.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "cuisine",
+    "collection": "noel",
+    "difficulty": 1,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux douceurs de Noël des régions de France se cachent ici.",
+      "explanation": "En Provence, on sert les treize desserts après le gros souper du 24 décembre. En Alsace, on prépare des bredele pendant l’Avent.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Douceurs",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux traditions gourmandes de Noël se cachent derrière ces indices. Lesquelles ?",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-noel-treize-desserts-bredele",
+        "GG_ROUNDS": [
+          {
+            "categorie": "une tradition",
+            "reponse": "Les treize desserts",
+            "leurres": ["La bûche de Noël", "Le gros souper", "Les bredele"],
+            "indices": [
+              "Je suis une tradition gourmande de Noël.",
+              "On me sert après le gros souper du 24 décembre.",
+              "Je compte des mendiants, de la pompe à l’huile et du nougat.",
+              "Je viens de Provence et mon nom dit combien je compte de douceurs."
+            ],
+            "why": "En Provence, les treize desserts suivent le gros souper du 24 décembre. Le chiffre 13 rappellerait le Christ et les douze apôtres.",
+            "retenir": "En Provence, Noël se termine par treize desserts.",
+            "image": ""
+          },
+          {
+            "categorie": "une gourmandise",
+            "reponse": "Les bredele",
+            "leurres": ["Le pain d’épices", "Le mannele", "Les calissons"],
+            "indices": [
+              "Je suis une gourmandise de Noël.",
+              "On me prépare en grande quantité pendant l’Avent.",
+              "Je suis un petit biscuit sec, découpé en mille formes.",
+              "Mon nom vient de l’alsacien."
+            ],
+            "why": "En Alsace, chaque famille prépare des bredele pendant l’Avent : petits biscuits à l’anis, à la cannelle ou au beurre, partagés jusqu’à Noël.",
+            "retenir": "Les bredele sont les petits biscuits de Noël alsaciens.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "fetes",
+    "collection": "noel",
+    "difficulty": 2,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux traditions de Noël des régions se cachent ici.",
+      "explanation": "Le marché de Noël de Strasbourg existe depuis 1570. En Provence, les santons d’argile peuplent la crèche chaque décembre.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Noël en région",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux traditions de Noël, de l’Alsace à la Provence, se cachent derrière ces indices.",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-noel-strasbourg-santons",
+        "GG_ROUNDS": [
+          {
+            "categorie": "un marché de Noël",
+            "reponse": "Le marché de Strasbourg",
+            "leurres": ["Le marché de Colmar", "Le marché d’Amiens", "Le marché de Kaysersberg"],
+            "indices": [
+              "Je suis un grand rendez-vous de fin d’année.",
+              "Mes chalets s’installent au pied d’une immense cathédrale.",
+              "J’existe depuis 1570 et je suis l’un des plus anciens d’Europe.",
+              "Je fais de la capitale de l’Alsace la « capitale de Noël »."
+            ],
+            "why": "Né en 1570, le Christkindelsmärik de Strasbourg est l’un des plus anciens marchés de Noël d’Europe. Ses chalets entourent la cathédrale.",
+            "retenir": "Le marché de Noël de Strasbourg existe depuis 1570.",
+            "image": ""
+          },
+          {
+            "categorie": "un objet de Noël",
+            "reponse": "Le santon de Provence",
+            "leurres": ["La boule de Meisenthal", "La couronne de l’Avent", "Le calendrier de l’Avent"],
+            "indices": [
+              "On me sort chaque année pour Noël.",
+              "Je suis une petite figurine en argile peinte.",
+              "Je peuple la crèche avec le meunier, le berger et la poissonnière.",
+              "Mon nom vient du provençal « santoun », qui veut dire petit saint."
+            ],
+            "why": "Le santon, petit saint en provençal, est une figurine d’argile. La crèche provençale réunit autour de l’Enfant Jésus tous les métiers du village.",
+            "retenir": "Santon veut dire « petit saint » en provençal.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "nature",
+    "collection": "noel",
+    "difficulty": 1,
+    "payload": {
+      "jeu": "qui-suis-je",
+      "question": "Deux plantes de Noël se cachent derrière ces indices.",
+      "explanation": "Un registre de Sélestat, en Alsace, cite les arbres de Noël dès 1521. Le gui, que cueillaient les druides, porte bonheur au Nouvel An.",
+      "config": {
+        "GG_TITLE": "Qui suis-je ? Plantes",
+        "GG_LIEU": "",
+        "GG_INTRO": "Deux plantes qui décorent nos fêtes de fin d’année se cachent ici. Lesquelles ?",
+        "GG_TEAM": "",
+        "GG_KEY": "qsj-noel-sapin-gui",
+        "GG_ROUNDS": [
+          {
+            "categorie": "une plante",
+            "reponse": "Le sapin",
+            "leurres": ["Le houx", "Le gui", "Le pin parasol"],
+            "indices": [
+              "Je reste vert tout l’hiver.",
+              "J’ai des aiguilles et je pousse souvent en montagne.",
+              "Un registre de Sélestat, en Alsace, me cite pour Noël dès 1521.",
+              "On me décore de boules et de guirlandes au salon."
+            ],
+            "why": "En 1521, un registre de Sélestat note une dépense pour garder les arbres de la forêt avant Noël : c’est l’une des plus anciennes mentions du sapin de Noël.",
+            "retenir": "Le sapin de Noël est cité à Sélestat dès 1521.",
+            "image": ""
+          },
+          {
+            "categorie": "une plante",
+            "reponse": "Le gui",
+            "leurres": ["Le houx", "Le lierre", "Le fragon"],
+            "indices": [
+              "Je reste vert tout l’hiver.",
+              "Je pousse perché sur les branches des arbres.",
+              "Mes petites baies sont blanches.",
+              "On s’embrasse sous moi au Nouvel An, pour le bonheur."
+            ],
+            "why": "Selon Pline l’Ancien, les druides cueillaient le gui avec une serpe d’or. On s’embrasse encore dessous au Nouvel An pour s’attirer le bonheur.",
+            "retenir": "Le gui aux baies blanches porte bonheur au Nouvel An.",
+            "image": ""
+          }
+        ]
+      }
+    }
+  }
+]

@@ -15,7 +15,7 @@ import { GUILDE } from "@/lib/guilde";
 
 const FORMATS: Record<string, string> = {
   qcm: "QCM", true_false: "Vrai ou faux", riddle: "Devinette", emoji_riddle: "Rébus d'emojis",
-  intruder: "Intrus", order_dates: "Chronologie", carte: "Carte",
+  intruder: "Intrus", order_dates: "Chronologie", carte: "Carte", mini_jeu: "Mini-jeu GeoGaming",
 };
 
 export default function Atelier() {
@@ -56,6 +56,7 @@ export default function Atelier() {
     if (i.game_type === "order_dates") return `Chronologie : ${(p.events ?? []).join(" · ")}`;
     if (i.game_type === "true_false") return p.statement ?? (p.statements ?? []).join(" · ");
     if (i.game_type === "emoji_riddle") return `${p.emojis} ${p.question ?? ""}`;
+    if (i.game_type === "mini_jeu") return `${p.config?.GG_TITLE ?? p.jeu} : ${p.question ?? ""}`;
     return p.question ?? p.riddle ?? i.game_type;
   };
 

@@ -16,7 +16,7 @@ import { versCarte, versCoordonnees } from "@/lib/projection";
 
 // ---------- Types ----------
 export type GameType =
-  "qcm" | "true_false" | "riddle" | "emoji_riddle" | "intruder" | "order_dates" | "carte";
+  "qcm" | "true_false" | "riddle" | "emoji_riddle" | "intruder" | "order_dates" | "carte" | "mini_jeu";
 export type Item = {
   id: string;
   game_type: GameType;
@@ -156,6 +156,7 @@ export function Epreuve({
       {item.game_type === "intruder" && <Intrus {...props} />}
       {item.game_type === "order_dates" && <OrdreDates {...props} />}
       {item.game_type === "carte" && <CarteFrance {...props} />}
+      {item.game_type === "mini_jeu" && <MiniJeu {...props} />}
     </>
   );
 }
@@ -548,4 +549,79 @@ function empreinte(texte: string): number {
   let h = 7;
   for (const c of texte) h = (h * 31 + c.charCodeAt(0)) | 0;
   return h;
+}
+
+// ---------- Mini-jeu du catalogue GeoGaming ----------
+// Le code du jeu (public/mini-jeux/<jeu>.html) garde ses réglages GG_ par
+// défaut ; on les remplace par ceux du défi (payload.config), puis le jeu
+// annonce ses points à la fin. Juste à partir de la moitié des points.
+const POINTS_MINI_JEU = 2000;
+
+export function preparerMiniJeu(code: string, config: Record<string, unknown>): string {
+  const fin = "/* ==== /GG_CONFIG ==== */";
+  const debut = code.indexOf("/* ==== GG_CONFIG ==== */");
+  const arret = code.indexOf(fin);
+  if (debut < 0 || arret < 0) throw new Error("Mini-jeu sans bloc GG_CONFIG");
+  // const → var : les réglages du défi peuvent ensuite redéfinir chaque constante
+  const bloc = code.slice(debut, arret).replace(/\bconst (GG_\w+)/g, "var $1");
+  const reglages = Object.entries({ ...config, GG_POINTS: POINTS_MINI_JEU })
+    .filter(([cle]) => /^GG_\w+$/.test(cle))
+    .map(([cle, valeur]) => `var ${cle} = ${JSON.stringify(valeur).replace(/</g, "\\u003c")};`)
+    .join("\n");
+  // Relais : le jeu s'adresse à sa propre fenêtre, on fait suivre à InterTer
+  const relais =
+    '<script>addEventListener("message",function(e){var d=e.data;' +
+    'if(e.source===window&&d&&d.completed)parent.postMessage({miniJeu:d},"*")})</script>';
+  const avecReglages = code.slice(0, debut) + bloc + fin + "\n" + reglages + code.slice(arret + fin.length);
+  return /<head[^>]*>/i.test(avecReglages)
+    ? avecReglages.replace(/<head[^>]*>/i, (h) => h + relais)
+    : relais + avecReglages;
+}
+
+function MiniJeu({ p, onValider, desactive }: Props) {
+  const cadre = useRef<HTMLIFrameElement>(null);
+  const [page, setPage] = useState<string | null>(null);
+  const [erreur, setErreur] = useState(false);
+  const fini = useRef(false);
+
+  useEffect(() => {
+    let actif = true;
+    fetch(`/mini-jeux/${p.jeu}.html`)
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
+      .then((code) => actif && setPage(preparerMiniJeu(code, p.config ?? {})))
+      .catch(() => actif && setErreur(true));
+    return () => {
+      actif = false;
+    };
+  }, [p.jeu, p.config]);
+
+  useEffect(() => {
+    function ecouter(e: MessageEvent) {
+      if (e.source !== cadre.current?.contentWindow || fini.current || desactive) return;
+      const d = e.data?.miniJeu ?? e.data;
+      if (!d?.completed) return;
+      fini.current = true;
+      const ratio = Math.max(0, Math.min(1, Number(d.points) / POINTS_MINI_JEU || 0));
+      onValider({ ratio });
+    }
+    window.addEventListener("message", ecouter);
+    return () => window.removeEventListener("message", ecouter);
+  }, [onValider, desactive]);
+
+  return (
+    <div className="space-y-3">
+      {p.question && <p className="text-xl font-bold font-cinzel">{p.question}</p>}
+      {erreur && <p className="text-gueules font-bold">Ce jeu n&apos;a pas pu se charger. Recharge la page.</p>}
+      {page && (
+        <iframe
+          ref={cadre}
+          title={p.config?.GG_TITLE ?? "Mini-jeu"}
+          srcDoc={page}
+          sandbox="allow-scripts"
+          className="w-full rounded-lg border-4 border-sable bg-white"
+          style={{ height: "min(78vh, 720px)" }}
+        />
+      )}
+    </div>
+  );
 }

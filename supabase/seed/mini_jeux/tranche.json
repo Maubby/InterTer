@@ -1,0 +1,866 @@
+[
+  {
+    "theme": "geographie",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les préfectures d’Occitanie, laisse tomber les autres.",
+      "explanation": "L’Occitanie compte 13 départements, de Toulouse à Perpignan en passant par Albi et Rodez.",
+      "config": {
+        "GG_TITLE": "Préfectures d’Occitanie",
+        "GG_INTRO": "Des villes traversent l’écran. Tranche celles qui sont préfectures en Occitanie.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nToulouse, Montpellier, Perpignan, Albi et Rodez sont des préfectures d’Occitanie. Pau et Agen sont en Nouvelle-Aquitaine.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquelles sont des préfectures d’Occitanie ?",
+            "good": [
+              "Toulouse",
+              "Montpellier",
+              "Perpignan",
+              "Albi",
+              "Rodez"
+            ],
+            "bad": [
+              "Bordeaux",
+              "Marseille",
+              "Pau",
+              "Agen",
+              "Limoges"
+            ],
+            "note": "Albi est la préfecture du Tarn, Rodez celle de l’Aveyron."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "geographie",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les rivières qui se jettent dans la Loire.",
+      "explanation": "L’Allier, le Cher, l’Indre, la Vienne et la Maine se jettent dans la Loire. La Marne et l’Yonne rejoignent la Seine.",
+      "config": {
+        "GG_TITLE": "Les affluents de la Loire",
+        "GG_INTRO": "Des rivières filent sous tes yeux. Tranche celles qui se jettent dans la Loire.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nL’Allier, le Cher, l’Indre, la Vienne et la Maine sont des affluents de la Loire, le plus long fleuve de France.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquelles sont des affluents de la Loire ?",
+            "good": [
+              "Allier",
+              "Cher",
+              "Indre",
+              "Vienne",
+              "Maine"
+            ],
+            "bad": [
+              "Yonne",
+              "Marne",
+              "Oise",
+              "Dordogne",
+              "Saône"
+            ],
+            "note": "La Maine, près d’Angers, naît de la rencontre de la Mayenne et de la Sarthe."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "cuisine",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les fromages normands.",
+      "explanation": "Camembert, livarot, pont-l’évêque et neufchâtel sont les quatre fromages AOP de Normandie.",
+      "config": {
+        "GG_TITLE": "Fromages de Normandie",
+        "GG_INTRO": "Des fromages volent à travers l’écran. Tranche ceux qui viennent de Normandie.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLa Normandie a quatre fromages AOP : le camembert, le livarot, le pont-l’évêque et le neufchâtel, en forme de cœur.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquels sont des fromages normands ?",
+            "good": [
+              "Camembert",
+              "Livarot",
+              "Pont-l’Évêque",
+              "Neufchâtel",
+              "Pavé d’Auge"
+            ],
+            "bad": [
+              "Comté",
+              "Roquefort",
+              "Munster",
+              "Reblochon",
+              "Cantal"
+            ],
+            "note": "Le neufchâtel se moule souvent en forme de cœur."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "cuisine",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les spécialités bretonnes.",
+      "explanation": "Le kouign-amann vient de Douarnenez, dans le Finistère.",
+      "config": {
+        "GG_TITLE": "À la table bretonne",
+        "GG_INTRO": "Des plats traversent l’écran. Tranche ceux qui viennent de Bretagne.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLe kouign-amann, « gâteau au beurre » en breton, est né à Douarnenez. La galette de blé noir est un autre emblème.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquelles sont des spécialités bretonnes ?",
+            "good": [
+              "Kouign-amann",
+              "Far breton",
+              "Cotriade",
+              "Gâteau breton",
+              "Galette"
+            ],
+            "bad": [
+              "Cassoulet",
+              "Bouillabaisse",
+              "Tartiflette",
+              "Choucroute",
+              "Aligot"
+            ],
+            "note": "La cotriade est une soupe de poissons de Bretagne."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "quotidien",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les couteaux nés en France.",
+      "explanation": "Laguiole et Sauveterre viennent de l’Aveyron, l’Opinel de Savoie, le Nontron du Périgord et le Douk-Douk de Thiers.",
+      "config": {
+        "GG_TITLE": "Couteaux de France",
+        "GG_INTRO": "Des couteaux filent sous tes yeux. Tranche ceux qui sont nés en France.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nChaque région a son couteau : le Laguiole en Aveyron, l’Opinel en Savoie, le Nontron en Dordogne, le Douk-Douk à Thiers.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquels sont des couteaux français ?",
+            "good": [
+              "Laguiole",
+              "Opinel",
+              "Nontron",
+              "Douk-Douk",
+              "Sauveterre"
+            ],
+            "bad": [
+              "Couteau suisse",
+              "Santoku",
+              "Kukri",
+              "Bowie",
+              "Navaja"
+            ],
+            "note": "Le Santoku est japonais, le kukri népalais et la navaja espagnole."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "quotidien",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les marques nées en France.",
+      "explanation": "Michelin est né à Clermont-Ferrand, Peugeot dans le Doubs, Bic à Clichy. Lego est danois et Nivea allemand.",
+      "config": {
+        "GG_TITLE": "Marques de chez nous",
+        "GG_INTRO": "Des marques traversent l’écran. Tranche celles qui sont nées en France.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nMichelin vient de Clermont-Ferrand et Peugeot du pays de Montbéliard. Le stylo Bic a été lancé à Clichy en 1950.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquelles de ces marques sont nées en France ?",
+            "good": [
+              "Michelin",
+              "Peugeot",
+              "Bic",
+              "Lacoste",
+              "Moulinex"
+            ],
+            "bad": [
+              "Nivea",
+              "Lego",
+              "Nutella",
+              "Ikea",
+              "Gillette"
+            ],
+            "note": "Nutella est italien, Ikea suédois et Gillette américain."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "histoire",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les rois de France, laisse tomber les autres.",
+      "explanation": "Richelieu et Colbert étaient ministres, Du Guesclin et Turenne des chefs de guerre, Vercingétorix un chef gaulois.",
+      "config": {
+        "GG_TITLE": "Qui a porté la couronne ?",
+        "GG_INTRO": "Des grands noms traversent l’écran. Tranche ceux qui ont été rois de France.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nSaint Louis, c’est Louis IX. Charles VII a été sacré à Reims en 1429 grâce à Jeanne d’Arc.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquels ont été rois de France ?",
+            "good": [
+              "Louis XIV",
+              "Henri IV",
+              "François Ier",
+              "Charles VII",
+              "Saint Louis"
+            ],
+            "bad": [
+              "Richelieu",
+              "Colbert",
+              "Du Guesclin",
+              "Vercingétorix",
+              "Turenne"
+            ],
+            "note": "Richelieu fut le ministre de Louis XIII, Colbert celui de Louis XIV."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "histoire",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les batailles livrées sur le sol français.",
+      "explanation": "Waterloo est en Belgique, Austerlitz en Tchéquie, Marignan et Pavie en Italie, Trafalgar au large de l’Espagne.",
+      "config": {
+        "GG_TITLE": "Batailles en France",
+        "GG_INTRO": "Des batailles filent sous tes yeux. Tranche celles qui ont eu lieu en France.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nAlésia, Bouvines, Castillon, Valmy et Verdun se trouvent en France. Castillon, en 1453, met fin à la guerre de Cent Ans.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquelles sont des batailles livrées en France ?",
+            "good": [
+              "Alésia",
+              "Bouvines",
+              "Castillon",
+              "Valmy",
+              "Verdun"
+            ],
+            "bad": [
+              "Waterloo",
+              "Austerlitz",
+              "Marignan",
+              "Trafalgar",
+              "Pavie"
+            ],
+            "note": "Bouvines est dans le Nord, Valmy dans la Marne, Castillon en Gironde."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "legendes",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les créatures des légendes françaises.",
+      "explanation": "Selon les légendes, la Tarasque hantait Tarascon, le Graoully Metz, Mélusine le Poitou et les korrigans la Bretagne.",
+      "config": {
+        "GG_TITLE": "Bestiaire de France",
+        "GG_INTRO": "Des créatures traversent l’écran. Tranche celles qui viennent des légendes françaises.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nSelon la légende, sainte Marthe dompta la Tarasque à Tarascon et saint Clément chassa le Graoully de Metz.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquelles sont des créatures de légendes françaises ?",
+            "good": [
+              "Tarasque",
+              "Graoully",
+              "Mélusine",
+              "Korrigan",
+              "Dahu"
+            ],
+            "bad": [
+              "Yéti",
+              "Kraken",
+              "Minotaure",
+              "Golem",
+              "Wendigo"
+            ],
+            "note": "Le dahu, animal imaginaire des montagnes, aurait les pattes plus courtes d’un côté."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "legendes",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les personnages des légendes bretonnes.",
+      "explanation": "Selon la légende, Dahut, fille du roi Gradlon, causa la perte de la ville d’Ys. L’Ankou annonce la mort.",
+      "config": {
+        "GG_TITLE": "Légendes de Bretagne",
+        "GG_INTRO": "Des personnages filent sous tes yeux. Tranche ceux des légendes bretonnes.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nSelon la légende, la ville d’Ys fut engloutie par la mer. Merlin et la fée Viviane hantent la forêt de Brocéliande.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquels sont des personnages des légendes bretonnes ?",
+            "good": [
+              "Merlin",
+              "Viviane",
+              "Ankou",
+              "Dahut",
+              "Gradlon"
+            ],
+            "bad": [
+              "Tarasque",
+              "Graoully",
+              "Peter Pan",
+              "Pinocchio",
+              "Loki"
+            ],
+            "note": "La Tarasque est provençale et le Graoully vient de Metz."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "armes",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les châteaux forts, laisse tomber les châteaux de plaisance.",
+      "explanation": "Fougères, Bonaguil, Najac, Pierrefonds et Foix sont des forteresses. Chambord ou Versailles sont des palais.",
+      "config": {
+        "GG_TITLE": "Châteaux forts",
+        "GG_INTRO": "Des châteaux traversent l’écran. Tranche ceux qui sont de vrais châteaux forts.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nUn château fort est bâti pour se défendre. Chambord, Chenonceau ou Versailles ont été construits pour le prestige.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquels sont des châteaux forts ?",
+            "good": [
+              "Fougères",
+              "Bonaguil",
+              "Najac",
+              "Pierrefonds",
+              "Foix"
+            ],
+            "bad": [
+              "Chambord",
+              "Versailles",
+              "Chenonceau",
+              "Fontainebleau",
+              "Cheverny"
+            ],
+            "note": "Pierrefonds, dans l’Oise, a été restauré par Viollet-le-Duc au XIXe siècle."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "armes",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche ce qu’on trouve dans un château fort.",
+      "explanation": "Douves, pont-levis, créneaux, mâchicoulis et donjon servaient à défendre le château.",
+      "config": {
+        "GG_TITLE": "Défendre le château",
+        "GG_INTRO": "Des mots traversent l’écran. Tranche ceux qui désignent une partie d’un château fort.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLes mâchicoulis permettaient de lâcher des projectiles sur les assaillants. Le donjon était le dernier refuge.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquels sont des éléments d’un château fort ?",
+            "good": [
+              "Donjon",
+              "Pont-levis",
+              "Créneau",
+              "Douves",
+              "Mâchicoulis"
+            ],
+            "bad": [
+              "Véranda",
+              "Garage",
+              "Ascenseur",
+              "Mezzanine",
+              "Piscine"
+            ],
+            "note": "Le pont-levis se relevait au-dessus des douves pour bloquer l’entrée."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "chroniques",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les lieux ouverts au XXIe siècle.",
+      "explanation": "Viaduc de Millau en 2004, Pompidou-Metz en 2010, Louvre-Lens en 2012, MuCEM en 2013, musée des Confluences en 2014.",
+      "config": {
+        "GG_TITLE": "Tout neufs !",
+        "GG_INTRO": "Des monuments filent sous tes yeux. Tranche ceux qui ont ouvert depuis l’an 2000.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLe viaduc de Millau a été inauguré en 2004. Le MuCEM a ouvert à Marseille en 2013 et le musée des Confluences à Lyon en 2014.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquels ont ouvert au XXIe siècle ?",
+            "good": [
+              "Viaduc Millau",
+              "MuCEM",
+              "Louvre-Lens",
+              "Pompidou-Metz",
+              "Confluences"
+            ],
+            "bad": [
+              "Tour Eiffel",
+              "Futuroscope",
+              "Opéra Garnier",
+              "Panthéon",
+              "Disneyland"
+            ],
+            "note": "Le Futuroscope, près de Poitiers, a ouvert en 1987."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "chroniques",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les monuments bâtis par les Romains.",
+      "explanation": "Le pont du Gard, la Maison carrée de Nîmes, les arènes d’Arles, l’arc d’Orange et la porte Noire de Besançon sont romains.",
+      "config": {
+        "GG_TITLE": "Héritage romain",
+        "GG_INTRO": "Des monuments traversent l’écran. Tranche ceux qui datent de l’époque romaine.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLe sud de la France garde de grands monuments romains : le pont du Gard, la Maison carrée de Nîmes, les arènes d’Arles.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquels datent de l’époque romaine ?",
+            "good": [
+              "Alyscamps",
+              "Maison carrée",
+              "Arènes d’Arles",
+              "Arc d’Orange",
+              "Porte Noire"
+            ],
+            "bad": [
+              "Chambord",
+              "Tour Eiffel",
+              "Versailles",
+              "Sacré-Cœur",
+              "Mont-St-Michel"
+            ],
+            "note": "La porte Noire est un arc romain au cœur de Besançon."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "fetes",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les danses traditionnelles françaises.",
+      "explanation": "La bourrée vient d’Auvergne et du Berry, la farandole de Provence, la gavotte et l’an dro de Bretagne.",
+      "config": {
+        "GG_TITLE": "Ça danse en France",
+        "GG_INTRO": "Des danses filent sous tes yeux. Tranche celles qui sont traditionnelles en France.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nChaque région a ses danses : la bourrée en Auvergne, la farandole en Provence, la gavotte et l’an dro en Bretagne.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquelles sont des danses traditionnelles françaises ?",
+            "good": [
+              "Bourrée",
+              "Farandole",
+              "Gavotte",
+              "Rigodon",
+              "An dro"
+            ],
+            "bad": [
+              "Tango",
+              "Flamenco",
+              "Sirtaki",
+              "Samba",
+              "Charleston"
+            ],
+            "note": "Dans la farandole, les danseurs se tiennent la main en longue chaîne."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "fetes",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les instruments traditionnels des régions.",
+      "explanation": "Biniou et bombarde jouent en Bretagne, la cabrette en Auvergne, le galoubet en Provence.",
+      "config": {
+        "GG_TITLE": "Musiques de pays",
+        "GG_INTRO": "Des instruments traversent l’écran. Tranche ceux des musiques traditionnelles françaises.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nEn Bretagne, le biniou et la bombarde jouent en couple. En Provence, le galoubet s’accompagne du tambourin.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquels sont des instruments traditionnels français ?",
+            "good": [
+              "Biniou",
+              "Bombarde",
+              "Cabrette",
+              "Galoubet",
+              "Vielle"
+            ],
+            "bad": [
+              "Banjo",
+              "Ukulélé",
+              "Sitar",
+              "Didgeridoo",
+              "Balalaïka"
+            ],
+            "note": "La cabrette est la cornemuse auvergnate."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "nature",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les parcs nationaux français.",
+      "explanation": "La France compte 11 parcs nationaux, dont la Vanoise, le premier, créé en 1963, et ceux de Guadeloupe et de La Réunion.",
+      "config": {
+        "GG_TITLE": "Parcs nationaux",
+        "GG_INTRO": "Des parcs filent sous tes yeux. Tranche ceux qui sont des parcs nationaux français.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLa Vanoise, en Savoie, est le premier parc national français, créé en 1963. Il y en a aussi en outre-mer.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquels sont des parcs nationaux français ?",
+            "good": [
+              "Vanoise",
+              "Écrins",
+              "Cévennes",
+              "Guadeloupe",
+              "La Réunion"
+            ],
+            "bad": [
+              "Yellowstone",
+              "Serengeti",
+              "Banff",
+              "Yosemite",
+              "Kruger"
+            ],
+            "note": "Yellowstone, aux États-Unis, est le plus ancien parc national du monde."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "nature",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les animaux qui vivent en liberté en France.",
+      "explanation": "Bouquetins, marmottes et chamois peuplent les Alpes. Le loup et le lynx sont revenus dans nos montagnes.",
+      "config": {
+        "GG_TITLE": "Faune sauvage",
+        "GG_INTRO": "Des animaux traversent l’écran. Tranche ceux qui vivent à l’état sauvage en France.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLe loup est revenu dans les Alpes au début des années 1990. Le lynx vit dans le Jura et les Vosges.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquels vivent à l’état sauvage en France ?",
+            "good": [
+              "Bouquetin",
+              "Marmotte",
+              "Chamois",
+              "Loup",
+              "Lynx"
+            ],
+            "bad": [
+              "Koala",
+              "Panda",
+              "Girafe",
+              "Zèbre",
+              "Hippopotame"
+            ],
+            "note": "La marmotte hiberne plusieurs mois dans son terrier."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "sciences",
+    "collection": null,
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les inventions françaises.",
+      "explanation": "Laennec a inventé le stéthoscope, les frères Montgolfier le ballon, les frères Lumière le cinématographe.",
+      "config": {
+        "GG_TITLE": "Made in France",
+        "GG_INTRO": "Des inventions filent sous tes yeux. Tranche celles qui sont françaises.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLes frères Montgolfier venaient d’Annonay, les frères Lumière de Lyon. Louis Braille est né à Coupvray.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquelles sont des inventions françaises ?",
+            "good": [
+              "Stéthoscope",
+              "Montgolfière",
+              "Cinématographe",
+              "Braille",
+              "Pasteurisation"
+            ],
+            "bad": [
+              "Téléphone",
+              "Dynamite",
+              "Paratonnerre",
+              "Pénicilline",
+              "Lave-vaisselle"
+            ],
+            "note": "La dynamite est due au Suédois Alfred Nobel."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "sciences",
+    "collection": null,
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les savants français.",
+      "explanation": "Pasteur est né à Dole, Ampère à Lyon, Pascal à Clermont, Descartes en Touraine, Lavoisier à Paris.",
+      "config": {
+        "GG_TITLE": "Savants de France",
+        "GG_INTRO": "Des savants traversent l’écran. Tranche ceux qui sont français.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLouis Pasteur est né à Dole, dans le Jura. André-Marie Ampère, né à Lyon, a donné son nom à l’unité du courant.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquels sont des savants français ?",
+            "good": [
+              "Pasteur",
+              "Lavoisier",
+              "Ampère",
+              "Pascal",
+              "Descartes"
+            ],
+            "bad": [
+              "Newton",
+              "Einstein",
+              "Darwin",
+              "Galilée",
+              "Edison"
+            ],
+            "note": "Newton et Darwin étaient anglais, Galilée italien, Edison américain."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "cuisine",
+    "collection": "noel",
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les treize desserts de Noël provençaux.",
+      "explanation": "En Provence, on sert treize desserts après le gros souper. La liste varie selon les familles.",
+      "config": {
+        "GG_TITLE": "Les treize desserts",
+        "GG_INTRO": "Des douceurs filent sous tes yeux. Tranche celles des treize desserts de Provence.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLes treize desserts de Provence comptent la pompe à huile, les nougats, les mendiants, les dattes et la pâte de coing.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquels font partie des treize desserts provençaux ?",
+            "good": [
+              "Nougat blanc",
+              "Nougat noir",
+              "Pompe",
+              "Mendiants",
+              "Dattes"
+            ],
+            "bad": [
+              "Bûche",
+              "Bredele",
+              "Panettone",
+              "Stollen",
+              "Pudding"
+            ],
+            "note": "Les mendiants sont des fruits secs : figues, amandes, noisettes et raisins."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "legendes",
+    "collection": "noel",
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les personnages de Noël en France.",
+      "explanation": "En Alsace et en Lorraine, saint Nicolas, le Père Fouettard, Hans Trapp et le Christkindel accompagnent les fêtes.",
+      "config": {
+        "GG_TITLE": "Visiteurs de Noël",
+        "GG_INTRO": "Des personnages traversent l’écran. Tranche ceux qui viennent à Noël en France.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nEn Lorraine, saint Nicolas passe le 6 décembre avec le Père Fouettard. En Alsace, le Christkindel apporte les cadeaux.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquels sont des personnages de Noël en France ?",
+            "good": [
+              "Saint Nicolas",
+              "Père Fouettard",
+              "Père Noël",
+              "Hans Trapp",
+              "Christkindel"
+            ],
+            "bad": [
+              "Befana",
+              "Ded Moroz",
+              "Joulupukki",
+              "Krampus",
+              "Babbo Natale"
+            ],
+            "note": "La Befana est italienne, Ded Moroz russe et Joulupukki finlandais."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "fetes",
+    "collection": "noel",
+    "difficulty": 2,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les traditions de Noël alsaciennes.",
+      "explanation": "Le gros souper, la pastorale et le cacho-fio sont des traditions de Noël provençales, pas alsaciennes.",
+      "config": {
+        "GG_TITLE": "Noël en Alsace",
+        "GG_INTRO": "Des traditions filent sous tes yeux. Tranche celles du Noël alsacien.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nUn sapin de Noël est mentionné à Sélestat dès 1521. Le marché de Noël de Strasbourg existe depuis 1570.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquelles sont des traditions de Noël en Alsace ?",
+            "good": [
+              "Bredele",
+              "Manala",
+              "Sapin décoré",
+              "Saint Nicolas",
+              "Vin chaud"
+            ],
+            "bad": [
+              "Calisson",
+              "Gros souper",
+              "Cacho-fio",
+              "13 desserts",
+              "Pastorale"
+            ],
+            "note": "Les bredele sont de petits biscuits, le manala une brioche en forme de bonhomme."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "theme": "nature",
+    "collection": "noel",
+    "difficulty": 1,
+    "payload": {
+      "jeu": "tranche",
+      "question": "Tranche les conifères, de la famille du sapin.",
+      "explanation": "Épicéa, pin, mélèze, cèdre et if sont des conifères. Parmi eux, seul le mélèze perd ses aiguilles en hiver.",
+      "config": {
+        "GG_TITLE": "Cousins du sapin",
+        "GG_INTRO": "Des arbres traversent l’écran. Tranche ceux qui sont des conifères, comme le sapin de Noël.",
+        "GG_CULTURE": "",
+        "GG_BRAVO": "À retenir\n\nLe Morvan, en Bourgogne, est la première région française de production de sapins de Noël.",
+        "GG_ITEMS": [
+          {
+            "label": "Lesquels sont des conifères ?",
+            "good": [
+              "Épicéa",
+              "Pin",
+              "Mélèze",
+              "Cèdre",
+              "If"
+            ],
+            "bad": [
+              "Chêne",
+              "Hêtre",
+              "Bouleau",
+              "Platane",
+              "Châtaignier"
+            ],
+            "note": "Le mélèze est un conifère qui perd ses aiguilles chaque automne."
+          }
+        ]
+      }
+    }
+  }
+]
