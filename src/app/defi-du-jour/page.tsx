@@ -305,9 +305,9 @@ export default function PageDefiDuJour() {
                 rang={index}
                 recompense={hote ? `${hote.nom} te confie ${hote.objet}` : undefined}
               />
-              {item.payload?.explanation && (
+              {correction.explication && (
                 <div className="chronique glose">
-                  <strong className="font-cinzel not-italic"><span className="rubrique" aria-hidden="true">¶ </span>Selon la Chronique…</strong> {item.payload.explanation}
+                  <strong className="font-cinzel not-italic"><span className="rubrique" aria-hidden="true">¶ </span>Selon la Chronique…</strong> {correction.explication}
                 </div>
               )}
               {erreur && <p className="text-gueules font-bold text-center">{erreur}</p>}

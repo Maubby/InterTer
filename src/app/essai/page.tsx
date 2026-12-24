@@ -18,6 +18,7 @@ export default function PageEssai() {
   const [enCours, setEnCours] = useState(false);
   const [reponseDonnee, setReponseDonnee] = useState(false);
   const [bonneReponse, setBonneReponse] = useState<boolean | null>(null);
+  const [explication, setExplication] = useState<string | null>(null);
   const [fini, setFini] = useState(false);
   const [chargement, setChargement] = useState(true);
 
@@ -54,6 +55,7 @@ export default function PageEssai() {
       const { data, error } = await supabase.rpc("check_practice_item", {
         p_item_id: items[index]?.id,
         p_answer: answer,
+        p_dernier: true, // une seule réponse par épreuve, ici
       });
       if (error) {
         alert("Erreur de validation : " + error.message);
@@ -62,6 +64,7 @@ export default function PageEssai() {
       }
       const ok = (data as any)?.is_correct === true;
       setBonneReponse(ok);
+      setExplication((data as any)?.explanation ?? null);
       setReponseDonnee(true);
       if (ok) setScore((s) => s + 10);
       setEnCours(false);
@@ -172,9 +175,9 @@ export default function PageEssai() {
           <>
             <Verdict juste={bonneReponse === true} rang={index} />
             {/* Explication pédagogique : on apprend toujours quelque chose */}
-            {item.payload?.explanation && (
+            {explication && (
               <div className="chronique glose">
-                <strong className="font-cinzel"><span className="rubrique" aria-hidden="true">¶ </span>Selon la Chronique…</strong> {item.payload.explanation}
+                <strong className="font-cinzel"><span className="rubrique" aria-hidden="true">¶ </span>Selon la Chronique…</strong> {explication}
               </div>
             )}
           </>

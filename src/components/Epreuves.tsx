@@ -27,11 +27,13 @@ export type Item = {
 // Réponse telle qu'envoyée au serveur en fin de partie (essai 2 = demi-points)
 export type ReponseEnvoyee = { item_id: string; answer: any; essai?: 2 };
 
-// Correction d'une épreuve, partagée par la Quête et le duel. Le serveur dit
-// si la réponse est juste (check_practice_item) ; un QCM raté au premier essai
-// laisse un second essai, à demi-points. Un joker 50/50 par partie.
+// Correction d'une épreuve, partagée par la Quête et les épreuves de ville. Le
+// serveur dit si la réponse est juste (check_practice_item) ; un QCM raté au
+// premier essai laisse un second essai, à demi-points. L'explication n'arrive
+// qu'avec le verdict. Un joker 50/50 par partie.
 export function useCorrection(supabase: SupabaseClient) {
   const [verdict, setVerdict] = useState<VerdictReponse>(null);
+  const [explication, setExplication] = useState<string | null>(null);
   const [rate, setRate] = useState<number | null>(null); // choix raté au 1er essai
   const [eliminees, setEliminees] = useState<number[]>([]); // retirées par le joker
   const [jokerPris, setJokerPris] = useState(false);
@@ -39,15 +41,21 @@ export function useCorrection(supabase: SupabaseClient) {
 
   // Renvoie la réponse à envoyer en fin de partie, ou null s'il reste un essai
   async function noter(item: Item, answer: any): Promise<{ envoi: ReponseEnvoyee; juste: boolean } | null> {
-    setEnCours(true);
-    const { data } = await supabase.rpc("check_practice_item", { p_item_id: item.id, p_answer: answer });
-    setEnCours(false);
-    const juste = (data as { is_correct?: boolean } | null)?.is_correct === true;
     const secondEssai = rate !== null;
+    setEnCours(true);
+    const { data } = await supabase.rpc("check_practice_item", {
+      p_item_id: item.id,
+      p_answer: answer,
+      p_dernier: secondEssai,
+    });
+    setEnCours(false);
+    const corrige = data as { is_correct: boolean; explanation: string | null } | null;
+    const juste = corrige?.is_correct === true;
     if (!juste && !secondEssai && item.game_type === "qcm") {
       setRate(answer.choice);
       return null;
     }
+    setExplication(corrige?.explanation ?? null);
     setVerdict(juste);
     return { envoi: { item_id: item.id, answer, ...(secondEssai ? { essai: 2 as const } : {}) }, juste };
   }
@@ -61,12 +69,14 @@ export function useCorrection(supabase: SupabaseClient) {
 
   function suivante() {
     setVerdict(null);
+    setExplication(null);
     setRate(null);
     setEliminees([]);
   }
 
   return {
     verdict,
+    explication,
     rate,
     eliminees,
     enCours,

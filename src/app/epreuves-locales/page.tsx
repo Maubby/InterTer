@@ -173,12 +173,12 @@ export default function PageEpreuvesLocales() {
           {repondu && (
             <>
               <Verdict juste={correction.verdict === true} points={correction.points} rang={jouees + index} />
-              {item.payload.explanation && (
+              {correction.explication && (
                 <div className="chronique glose">
                   <strong className="font-cinzel not-italic">
                     <span className="rubrique" aria-hidden="true">¶ </span>Selon la Chronique…
                   </strong>{" "}
-                  {item.payload.explanation}
+                  {correction.explication}
                 </div>
               )}
               {erreur && <p className="text-gueules font-bold">{erreur}</p>}
