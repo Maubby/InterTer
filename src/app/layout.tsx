@@ -24,14 +24,28 @@ const texturina = Texturina({
   variable: "--texturina-font",
 });
 
+const titre = "Interter : fais gagner ta ville !";
+const description =
+  "5 questions par jour, gratuit. Chaque bonne réponse fait grimper ta ville au classement des villes de France. Tu viens la défendre ?";
+
 export const metadata: Metadata = {
+  // shortcut: adresse du site de test, à changer quand InterTer aura son domaine
+  metadataBase: new URL("https://integration.geo-gaming.com"),
   title: {
-    default: "Interter — Fais briller ton terter",
+    default: titre,
     template: "%s — Interter",
   },
-  description:
-    "Chaque jour, une Quête du Jour pour défendre ta ville face à toute la France. Quiz, devinettes et énigmes : fais briller ton terroir !",
+  description,
   applicationName: "Interter",
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    siteName: "Interter",
+    title: titre,
+    description,
+    images: [{ url: "/logo/partage.jpg", width: 1200, height: 630, alt: "Une grenouille joue du luth devant la carte de France, avec des chevaliers, un escargot, un camembert et une baguette : fais gagner ta ville !" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
