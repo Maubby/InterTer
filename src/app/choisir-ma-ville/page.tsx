@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
-import { pseudoAleatoire, pseudoPropose } from "@/lib/pseudo";
+import { pseudoAleatoire } from "@/lib/pseudo";
 import { reprendreRetour } from "@/lib/duel";
 import { Bouton } from "@/components/Bouton";
 import { Carte, Titre } from "@/components/Carte";
@@ -26,7 +26,7 @@ export default function PageChoisirMaVille() {
   const [chargement, setChargement] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
-  // Pseudo pré-rempli : partie locale de l'email (récupéré à l'affichage)
+  // Pseudo proposé, tiré au hasard : enregistré si le joueur n'en tape pas
   const [pseudoDefaut, setPseudoDefaut] = useState("");
   // Pseudo déjà enregistré : il prime sur le pseudo proposé
   const [pseudoActuel, setPseudoActuel] = useState("");
@@ -53,7 +53,7 @@ export default function PageChoisirMaVille() {
           return;
         }
         if (profil?.pseudo) setPseudoActuel(profil.pseudo);
-        setPseudoDefaut(pseudoPropose());
+        setPseudoDefaut(pseudoAleatoire());
       }
       setVerification(false);
     }
@@ -114,17 +114,28 @@ export default function PageChoisirMaVille() {
     }
 
     // Pseudo : celui choisi par le joueur, sinon celui qu'il a déjà, sinon le pseudo proposé
-    const pseudoFinal =
-      pseudo.trim() || pseudoActuel || pseudoDefaut || pseudoAleatoire();
+    const pseudoChoisi = pseudo.trim() || pseudoActuel;
 
     // Crée le profil (1re connexion) ou le met à jour
-    const { error: errProfil } = await supabase.from("profiles").upsert({
-      id: user.id,
-      pseudo: pseudoFinal,
-      city_id: choisie.id,
-    });
+    const enregistrer = (p: string) =>
+      supabase.from("profiles").upsert({ id: user.id, pseudo: p, city_id: choisie.id });
+    // 23505 : la base refuse un pseudo déjà porté par un autre joueur
+    const PSEUDO_PRIS = "23505";
+
+    let { error: errProfil } = await enregistrer(
+      pseudoChoisi || pseudoDefaut || pseudoAleatoire()
+    );
+    // Pseudo proposé déjà pris : on en tire un autre, avec un numéro
+    for (let essai = 0; !pseudoChoisi && errProfil?.code === PSEUDO_PRIS && essai < 5; essai++) {
+      const numero = 2 + Math.floor(Math.random() * 998);
+      ({ error: errProfil } = await enregistrer(`${pseudoAleatoire()} ${numero}`));
+    }
     if (errProfil) {
-      setErreur(errProfil.message);
+      setErreur(
+        errProfil.code === PSEUDO_PRIS
+          ? "Ce pseudo est déjà pris, choisis-en un autre !"
+          : errProfil.message
+      );
       setChargement(false);
       return;
     }

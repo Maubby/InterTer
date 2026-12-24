@@ -24,13 +24,3 @@ export function pseudoAleatoire(): string {
   const n = NOMS[Math.floor(Math.random() * NOMS.length)];
   return `${p} ${n}`;
 }
-
-/**
- * Pseudo proposé par défaut à tous les nouveaux joueurs :
- * « Jacques Beauregard » — clin d'œil au sketch des Inconnus
- * sur les publicitaires (le nom de candidat « qui sonne bien »).
- * Le joueur peut bien sûr le modifier librement.
- */
-export function pseudoPropose(): string {
-  return "Jacques Beauregard";
-}
