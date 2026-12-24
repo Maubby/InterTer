@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     siteName: "Interter",
     title: titre,
     description,
-    images: [{ url: "/logo/partage.jpg", width: 1200, height: 630, alt: "Une grenouille joue du luth devant la carte de France, avec des chevaliers, un escargot, un camembert et une baguette : fais gagner ta ville !" }],
+    images: [{ url: "/logo/partage.jpg", width: 1200, height: 630, alt: "Une grenouille joue du luth devant la carte de France, avec des chevaliers, un camembert et une baguette : fais gagner ta ville !" }],
   },
   twitter: { card: "summary_large_image" },
 };
