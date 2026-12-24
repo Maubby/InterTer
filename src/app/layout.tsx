@@ -49,8 +49,9 @@ export default function RootLayout({
           modifient le <body> avant React ; on ignore ces différences cosmétiques. */}
       <body className="font-sans antialiased min-h-dvh" suppressHydrationWarning>
         <Header />
-        {/* pt-10 : place pour la frise enluminée qui borde l'en-tête */}
-        <div className="pt-10">{children}</div>
+        {/* pt-10 : place pour la frise enluminée qui borde l'en-tête.
+            overflow-x-clip : les éclats d'une victoire ne doivent pas élargir la page. */}
+        <div className="pt-10 overflow-x-clip">{children}</div>
       </body>
     </html>
   );

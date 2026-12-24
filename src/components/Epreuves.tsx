@@ -351,40 +351,32 @@ function Devinette({ p, onValider, desactive }: Props) {
   );
 }
 
-function EmojiRiddle({ p, onValider, desactive }: Props) {
-  const [texte, setTexte] = useState("");
+// Rébus : on choisit parmi les villes proposées. La base attend le rang de la
+// ville choisie, sous le nom city_id.
+function EmojiRiddle({ p, onValider, desactive, verdict = null }: Props) {
+  const [choix, setChoix] = useState<number | null>(null);
   return (
     <div className="space-y-3">
       <p className="text-4xl text-center py-2">{p.emojis}</p>
       <p className="text-lg font-bold text-center">
         Quelle ville se cache derrière ces emojis ?
       </p>
-      <input
-        type="text"
-        disabled={desactive}
-        value={texte}
-        onChange={(e) => setTexte(e.target.value)}
-        placeholder="Le nom de la ville…"
-        className="w-full min-h-[56px] px-4 border-2 border-sable rounded-[4px] bg-parchemin-2 text-lg"
-      />
-      <Bouton
-        variante="enigme"
-        pleineLargeur
-        disabled={desactive || texte.trim().length === 0}
-        onClick={() => onValider({ text: texte })}
-      >
-        Valider ma réponse
-      </Bouton>
-      {p.hints && (
-        <details className="text-sable/70">
-          <summary className="cursor-pointer font-bold">Un indice ?</summary>
-          <ul>
-            {p.hints.map((h: string, i: number) => (
-              <li key={i}>— {h}</li>
-            ))}
-          </ul>
-        </details>
-      )}
+      {p.choices?.map((c: string, i: number) => (
+        <Choix
+          key={i}
+          lettre={LETTRES[i]}
+          rang={i}
+          choisi={choix === i}
+          verdict={verdict}
+          desactive={desactive}
+          onClick={() => {
+            setChoix(i);
+            onValider({ city_id: i });
+          }}
+        >
+          {c}
+        </Choix>
+      ))}
     </div>
   );
 }

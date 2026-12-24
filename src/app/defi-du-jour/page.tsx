@@ -14,16 +14,21 @@ import { Etoile, Flamme, Trophee } from "@/components/Icons";
 // ---------- Types ----------
 type Resultat = { score: number; total: number; correct_count: number; streak: number };
 
+// Le jour de la Quête, compté en UTC comme dans play_daily_challenge
+const jourDeQuete = () => new Date().toISOString().slice(0, 10);
+
 export default function PageDefiDuJour() {
   const supabase = getSupabaseBrowserClient();
 
   const [phase, setPhase] = useState<
-    "chargement" | "connecte-toi" | "pas-encore" | "accueil" | "question" | "resultat"
+    "chargement" | "connecte-toi" | "pas-encore" | "deja-jouee" | "accueil" | "question" | "resultat"
   >("chargement");
   const [items, setItems] = useState<Item[]>([]);
   const [index, setIndex] = useState(0);
   const [reponses, setReponses] = useState<ReponseEnvoyee[]>([]);
   const [resultat, setResultat] = useState<Resultat | null>(null);
+  // La partie du jour, si elle est déjà jouée
+  const [dejaJouee, setDejaJouee] = useState({ score: 0, streak: 0 });
   const [enCours, setEnCours] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   // Les objets confiés par les personnages : le trésor de la Quête
@@ -32,7 +37,7 @@ export default function PageDefiDuJour() {
   const reponseDonnee = correction.verdict !== null;
   const bonneReponse = correction.verdict;
 
-  // Au chargement : connecté ? ville choisie ?
+  // Au chargement : connecté ? ville choisie ? Quête déjà jouée ?
   useEffect(() => {
     (async () => {
       const {
@@ -44,11 +49,22 @@ export default function PageDefiDuJour() {
       }
       const { data: profil } = await supabase
         .from("profiles")
-        .select("city_id")
+        .select("city_id, streak")
         .eq("id", user.id)
         .single();
       if (!profil?.city_id) {
         setPhase("pas-encore");
+        return;
+      }
+      const { data: partie } = await supabase
+        .from("daily_plays")
+        .select("score")
+        .eq("user_id", user.id)
+        .eq("challenge_date", jourDeQuete())
+        .maybeSingle();
+      if (partie) {
+        setDejaJouee({ score: partie.score, streak: profil.streak });
+        setPhase("deja-jouee");
         return;
       }
       setPhase("accueil");
@@ -62,7 +78,7 @@ export default function PageDefiDuJour() {
     const { data, error } = await supabase
       .from("daily_challenges")
       .select("item_ids")
-      .eq("challenge_date", new Date().toISOString().slice(0, 10))
+      .eq("challenge_date", jourDeQuete())
       .eq("is_published", true)
       .single();
     if (error || !data) {
@@ -113,6 +129,7 @@ export default function PageDefiDuJour() {
       return;
     }
     setEnCours(true);
+    setErreur(null);
     const { data, error } = await supabase.rpc("play_daily_challenge", {
       p_answers: reponses,
     });
@@ -168,6 +185,34 @@ export default function PageDefiDuJour() {
           </Bouton>
         </Carte>
         <Chevalier nom="carte-a-l-envers" place="pied" />
+      </main>
+    );
+  }
+
+  // ---------- Écran : Quête déjà jouée aujourd'hui ----------
+  if (phase === "deja-jouee") {
+    return (
+      <main className="mx-auto max-w-lg px-4 py-8 space-y-6 text-center">
+        <Titre>Tu as déjà joué la Quête du Jour</Titre>
+        <Carte className="space-y-4">
+          <p className="text-xl">
+            Elle a rapporté{" "}
+            <strong className="text-sinople text-3xl font-cinzel">{dejaJouee.score * 5} points</strong>{" "}
+            à ta ville.
+          </p>
+          <p className="flex items-center justify-center gap-2 text-lg">
+            <Flamme className="w-6 h-6 text-gueules" />
+            Série : <strong>{dejaJouee.streak} jour{dejaJouee.streak > 1 ? "s" : ""}</strong>
+          </p>
+          <p className="text-lg">Reviens demain pour la prochaine !</p>
+          <Bouton
+            variante="secondaire"
+            pleineLargeur
+            onClick={() => (window.location.href = "/")}
+          >
+            Retour à l&apos;accueil
+          </Bouton>
+        </Carte>
       </main>
     );
   }
@@ -265,6 +310,7 @@ export default function PageDefiDuJour() {
                   <strong className="font-cinzel not-italic"><span className="rubrique" aria-hidden="true">¶ </span>Selon la Chronique…</strong> {item.payload.explanation}
                 </div>
               )}
+              {erreur && <p className="text-gueules font-bold text-center">{erreur}</p>}
               <Bouton variante="primaire" pleineLargeur onClick={suivant} disabled={enCours}>
                 {index + 1 >= items.length ? "Envoyer mes réponses !" : "Tourner la page"}
               </Bouton>
@@ -284,8 +330,8 @@ export default function PageDefiDuJour() {
         <p className="text-lg text-left">
           <Lettrine lettre="C" couleur="azur" />
           haque jour, <strong>une nouvelle Quête t&apos;attend</strong> : 5
-          défis inédits concoctés par la guilde du village — jamais vus,
-          jamais revus !
+          défis concoctés par la guilde du village, les mêmes pour toute la
+          France !
         </p>
         <p className="text-base">
           Tes points comptent <strong>×5</strong> pour ta ville, et

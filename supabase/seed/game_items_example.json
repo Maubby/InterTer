@@ -28,7 +28,7 @@
     "payload": {
       "riddle": "Je suis une ville fortifiée par Vauban, surnommée « la citadelle du Nord ». Mon beffroi carillonne chaque heure.",
       "hints": [
-        "Mes remparts sont classés à l'UNESCO.",
+        "Mon beffroi est classé à l'UNESCO.",
         "Je suis dans le département du Nord."
       ],
       "answer": "Lille"

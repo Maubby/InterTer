@@ -5,15 +5,10 @@ import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { Bouton } from "@/components/Bouton";
 import { Carte, Titre } from "@/components/Carte";
 import { Chevalier } from "@/components/Chevalier";
-import { Choix, LETTRES, Verdict, type VerdictReponse } from "@/components/Jeu";
+import { Epreuve, type Item } from "@/components/Epreuves";
+import { Verdict } from "@/components/Jeu";
 import { Compteur, Eclats, Feuillets, Sceau } from "@/components/Fioritures";
 import { Etoile, Trophee } from "@/components/Icons";
-
-// ---------- Types ----------
-type GameType = "qcm" | "true_false" | "riddle" | "emoji_riddle" | "intruder" | "order_dates";
-type Item = { id: string; game_type: GameType; payload: any };
-
-const TYPES_ESSAI: GameType[] = ["qcm", "riddle", "intruder"];
 
 export default function PageEssai() {
   const supabase = getSupabaseBrowserClient();
@@ -28,19 +23,22 @@ export default function PageEssai() {
 
   useEffect(() => {
     (async () => {
-      const res = await Promise.all(
-        TYPES_ESSAI.map((t) =>
-          supabase
-            .from("game_items_public")
-            .select("id, game_type, payload")
-            .eq("game_type", t)
-            .is("department_code", null)
-            .limit(1)
-        )
-      );
-      const liste: Item[] = [];
-      for (const r of res) {
-        if (r.data && r.data.length > 0) liste.push(r.data[0] as Item);
+      // Un QCM, une devinette et un intrus, tirés au hasard par la base
+      const { data } = await supabase.rpc("tirage_essai");
+      let liste = (data as Item[] | null) ?? [];
+      if (liste.length === 0) {
+        // Base sans la migration 0033 : la première épreuve de chaque format
+        const res = await Promise.all(
+          ["qcm", "riddle", "intruder"].map((format) =>
+            supabase
+              .from("game_items_public")
+              .select("id, game_type, theme, payload")
+              .eq("game_type", format)
+              .is("department_code", null)
+              .limit(1)
+          )
+        );
+        liste = res.flatMap((r) => (r.data as Item[] | null) ?? []);
       }
       setItems(liste);
       setChargement(false);
@@ -163,15 +161,12 @@ export default function PageEssai() {
             : ""
         }`}
       >
-        {item.game_type === "qcm" && (
-          <Qcm onValider={valider} desactive={reponseDonnee || enCours} p={item.payload} verdict={reponseDonnee ? bonneReponse : null} />
-        )}
-        {item.game_type === "riddle" && (
-          <Devinette onValider={valider} desactive={reponseDonnee || enCours} p={item.payload} />
-        )}
-        {item.game_type === "intruder" && (
-          <Intrus onValider={valider} desactive={reponseDonnee || enCours} p={item.payload} verdict={reponseDonnee ? bonneReponse : null} />
-        )}
+        <Epreuve
+          item={item}
+          onValider={valider}
+          desactive={reponseDonnee || enCours}
+          verdict={reponseDonnee ? bonneReponse : null}
+        />
 
         {reponseDonnee && (
           <>
@@ -193,118 +188,5 @@ export default function PageEssai() {
       </Carte>
       </div>
     </main>
-  );
-}
-
-// ============================================================
-// Formats — ils envoient juste le choix au serveur, qui valide.
-// ============================================================
-
-function Qcm({
-  onValider,
-  desactive,
-  p,
-  verdict,
-}: {
-  onValider: (answer: any) => void;
-  desactive: boolean;
-  p: any;
-  verdict: VerdictReponse;
-}) {
-  const [choix, setChoix] = useState<number | null>(null);
-  return (
-    <div className="space-y-3">
-      <p className="text-xl font-bold">{p.question}</p>
-      {p.choices?.map((c: string, i: number) => (
-        <Choix
-          key={i}
-          lettre={LETTRES[i]}
-          rang={i}
-          choisi={choix === i}
-          verdict={verdict}
-          desactive={desactive}
-          onClick={() => { setChoix(i); onValider({ choice: i }); }}
-        >
-          {c}
-        </Choix>
-      ))}
-    </div>
-  );
-}
-
-function Devinette({
-  onValider,
-  desactive,
-  p,
-}: {
-  onValider: (answer: any) => void;
-  desactive: boolean;
-  p: any;
-}) {
-  const [texte, setTexte] = useState("");
-  return (
-    <div className="space-y-3">
-      <p className="text-xl font-bold">{p.riddle}</p>
-      <input
-        type="text"
-        disabled={desactive}
-        value={texte}
-        onChange={(e) => setTexte(e.target.value)}
-        placeholder="Ta réponse…"
-        className="w-full min-h-[56px] px-4 border-2 border-sable rounded-[4px] bg-parchemin-2 text-lg"
-      />
-      <Bouton
-        variante="enigme"
-        pleineLargeur
-        disabled={desactive || texte.trim().length === 0}
-        onClick={() => onValider({ text: texte })}
-      >
-        Valider ma réponse
-      </Bouton>
-      {p.hints && (
-        <details className="text-sable/70">
-          <summary className="cursor-pointer font-bold">Un indice ?</summary>
-          <ul>
-            {p.hints.map((h: string, i: number) => (
-              <li key={i}>— {h}</li>
-            ))}
-          </ul>
-        </details>
-      )}
-    </div>
-  );
-}
-
-function Intrus({
-  onValider,
-  desactive,
-  p,
-  verdict,
-}: {
-  onValider: (answer: any) => void;
-  desactive: boolean;
-  p: any;
-  verdict: VerdictReponse;
-}) {
-  const [choix, setChoix] = useState<number | null>(null);
-  return (
-    <div className="space-y-3">
-      <p className="text-xl font-bold">Trouve l&apos;intrus :</p>
-      <div className="grid grid-cols-2 gap-3">
-        {p.items?.map((c: string, i: number) => (
-          <Choix
-            key={i}
-            lettre={LETTRES[i]}
-            rang={i}
-            choisi={choix === i}
-            verdict={verdict}
-            desactive={desactive}
-            onClick={() => { setChoix(i); onValider({ intruder_index: i }); }}
-          >
-            {c}
-          </Choix>
-        ))}
-      </div>
-    </div>
   );
 }
