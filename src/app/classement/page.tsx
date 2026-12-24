@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { Carte, Titre } from "@/components/Carte";
+import CarteTerters, { medaille } from "@/components/CarteTerters";
 import { RoseDesVents, Separateur } from "@/components/Fioritures";
-import { Trophee, Bouclier } from "@/components/Icons";
+import { Bouclier } from "@/components/Icons";
 
 // ---------- Types ----------
 type LigneVille = {
@@ -16,9 +17,35 @@ type LigneVille = {
   region_name: string;
 };
 
+type Portee = "national" | "departement" | "region";
+type LigneScore = Pick<LigneVille, "city_id" | "total_points" | "play_count"> & {
+  cities: Pick<LigneVille, "name" | "department_name" | "region_name">;
+};
+
+// Liste ou carte : le choix s'écrit dans l'adresse (/classement#carte), pour
+// qu'on puisse partager la carte ou la retrouver en rechargeant la page.
+const CHANGEMENT = "changement-de-vue";
+function suivreAdresse(prevenir: () => void) {
+  window.addEventListener("hashchange", prevenir);
+  window.addEventListener(CHANGEMENT, prevenir);
+  return () => {
+    window.removeEventListener("hashchange", prevenir);
+    window.removeEventListener(CHANGEMENT, prevenir);
+  };
+}
+function montrer(carte: boolean) {
+  window.history.replaceState(null, "", carte ? "#carte" : window.location.pathname);
+  window.dispatchEvent(new Event(CHANGEMENT));
+}
+
 export default function PageClassement() {
   const supabase = getSupabaseBrowserClient();
-  const [vue, setVue] = useState<"national" | "departement" | "region">("national");
+  const surCarte = useSyncExternalStore(
+    suivreAdresse,
+    () => window.location.hash === "#carte",
+    () => false
+  );
+  const [vue, setVue] = useState<Portee>("national");
   const [lignes, setLignes] = useState<LigneVille[]>([]);
   const [chargement, setChargement] = useState(true);
   const [maVille, setMaVille] = useState<string | null>(null);
@@ -37,7 +64,7 @@ export default function PageClassement() {
         .single();
       if (profil?.city_id) setMaVille(profil.city_id);
     })();
-  }, []);
+  }, [supabase]);
 
   // Chargement du classement selon la vue
   useEffect(() => {
@@ -52,6 +79,7 @@ export default function PageClassement() {
           "city_id, total_points, play_count, cities!inner(name, department_name, region_name)"
         )
         .order("total_points", { ascending: false })
+        .order("city_id") // à égalité, le même rang que sur la carte
         .limit(50);
 
       // Filtre département / région : selon la ville du joueur
@@ -63,11 +91,7 @@ export default function PageClassement() {
           .single();
         if (maVilleData) {
           const champ = vue === "departement" ? "department_name" : "region_name";
-          const valeur =
-            vue === "departement"
-              ? (maVilleData as any).department_name
-              : (maVilleData as any).region_name;
-          requete = requete.filter(`cities.${champ}`, "eq", valeur);
+          requete = requete.filter(`cities.${champ}`, "eq", maVilleData[champ]);
         }
       }
 
@@ -78,7 +102,7 @@ export default function PageClassement() {
         return;
       }
       // Aplatir les données des villes
-      const resultat = (data ?? []).map((r: any) => ({
+      const resultat = ((data ?? []) as unknown as LigneScore[]).map((r) => ({
         city_id: r.city_id,
         total_points: r.total_points,
         play_count: r.play_count,
@@ -89,14 +113,37 @@ export default function PageClassement() {
       setLignes(resultat);
       setChargement(false);
     })();
-  }, [vue, maVille]);
+  }, [vue, maVille, supabase]);
 
-  // Médailles pour le podium : or/argent/bronze en pastilles (pas d'emoji)
-  function medaille(i: number): { txt: string; coul: string } {
-    if (i === 0) return { txt: "1er", coul: "bg-or text-sable" };
-    if (i === 1) return { txt: "2e", coul: "bg-sable/70 text-parchemin" };
-    if (i === 2) return { txt: "3e", coul: "bg-gueules/60 text-white" };
-    return { txt: `${i + 1}e`, coul: "bg-parchemin-2 text-sable" };
+  const onglets = (
+    <div className="flex justify-center gap-2" role="group" aria-label="Affichage du classement">
+      {[false, true].map((carte) => (
+        <button
+          key={String(carte)}
+          onClick={() => montrer(carte)}
+          aria-pressed={carte === surCarte}
+          className={`min-h-[48px] px-6 font-cinzel font-bold text-lg border-b-4 ${
+            carte === surCarte
+              ? "border-gueules text-gueules"
+              : "border-transparent text-sable/70 hover:text-gueules"
+          }`}
+        >
+          {carte ? "Carte" : "Liste"}
+        </button>
+      ))}
+    </div>
+  );
+
+  if (surCarte) {
+    return (
+      <main className="mx-auto max-w-2xl px-4 py-6 space-y-3">
+        <Titre className="text-center">La Carte des Terters</Titre>
+        {onglets}
+        <Carte className="p-3">
+          <CarteTerters maVille={maVille} />
+        </Carte>
+      </main>
+    );
   }
 
   return (
@@ -109,16 +156,20 @@ export default function PageClassement() {
         </p>
       </header>
 
+      {onglets}
+
       {/* Sélecteur de vue */}
       <div className="grid grid-cols-3 gap-2">
-        {[
-          ["national", "Toute la France"],
-          ["departement", "Mon département"],
-          ["region", "Ma région"],
-        ].map(([val, label]) => (
+        {(
+          [
+            ["national", "Toute la France"],
+            ["departement", "Mon département"],
+            ["region", "Ma région"],
+          ] as [Portee, string][]
+        ).map(([val, label]) => (
           <button
             key={val}
-            onClick={() => setVue(val as any)}
+            onClick={() => setVue(val)}
             className={`min-h-[48px] rounded-lg border-4 text-sm font-bold transition-colors ${
               vue === val
                 ? "bg-or border-sable"
@@ -155,9 +206,9 @@ export default function PageClassement() {
                 }`}
               >
                 <span
-                  className={`font-cinzel font-black text-sm w-12 h-9 flex items-center justify-center rounded-md shrink-0 ${medaille(i).coul}`}
+                  className={`font-cinzel font-black text-sm w-12 h-9 flex items-center justify-center rounded-md shrink-0 ${medaille(i + 1).coul}`}
                 >
-                  {medaille(i).txt}
+                  {medaille(i + 1).txt}
                 </span>
                 <div className="flex-1 min-w-0">
                   <p className="font-bold text-lg truncate">{l.name}</p>
