@@ -8,14 +8,29 @@ import { Carte, Lettrine, Titre } from "@/components/Carte";
 import { Chevalier } from "@/components/Chevalier";
 import { Epees } from "@/components/Icons";
 
-// Défi reçu d'un ami, pas encore relevé (list_my_duels)
-type DefiRecu = { code: string; createur: string };
+// Un défi où c'est à moi de jouer (list_my_duels). Un même lien peut opposer son
+// créateur à plusieurs amis : une ligne par rival.
+type DefiOuvert = {
+  code: string;
+  createur: string;
+  je_suis_createur: boolean;
+  adversaire?: string;
+  a_toi: boolean;
+};
+
+// Ce que dit l'accueil, pour toutes les lignes d'un même lien
+function appel(lignes: DefiOuvert[]): string {
+  const { createur, je_suis_createur, adversaire } = lignes[0];
+  if (!je_suis_createur) return `${createur} te défie\u00a0!`;
+  if (lignes.length > 1) return `${lignes.length} rivaux t'attendent\u00a0!`;
+  return adversaire ? `À toi de jouer contre ${adversaire}\u00a0!` : "Ton défi t'attend\u00a0!";
+}
 
 export default function Accueil() {
   const supabase = getSupabaseBrowserClient();
-  const [defis, setDefis] = useState<DefiRecu[]>([]);
+  const [defis, setDefis] = useState<DefiOuvert[][]>([]);
 
-  // Les défis que les amis m'ont lancés et que je n'ai pas encore joués
+  // Les défis où c'est à moi de jouer, un paquet par lien
   useEffect(() => {
     (async () => {
       const {
@@ -23,14 +38,11 @@ export default function Accueil() {
       } = await supabase.auth.getUser();
       if (!user) return;
       const { data } = await supabase.rpc("list_my_duels");
-      const duels = (data ?? []) as {
-        code: string;
-        createur: string;
-        je_suis_createur: boolean;
-        expire: boolean;
-        mon_score: number | null;
-      }[];
-      setDefis(duels.filter((d) => !d.je_suis_createur && !d.expire && d.mon_score === null));
+      const parLien = new Map<string, DefiOuvert[]>();
+      for (const d of (data ?? []) as DefiOuvert[]) {
+        if (d.a_toi) parLien.set(d.code, [...(parLien.get(d.code) ?? []), d]);
+      }
+      setDefis([...parLien.values()]);
     })();
   }, [supabase]);
 
@@ -77,17 +89,17 @@ export default function Accueil() {
         <div className="clear-both" />
       </section>
 
-      {/* Un ami m'a défié : à relever en premier */}
-      {defis.map((d) => (
-        <Carte key={d.code} className="flex items-center gap-3 border-gueules anim-reverence">
+      {/* C'est à moi de jouer : avant tout le reste */}
+      {defis.map((lignes) => (
+        <Carte key={lignes[0].code} className="flex items-center gap-3 border-gueules anim-reverence">
           <Epees className="w-9 h-9 shrink-0 text-gueules" />
-          <p className="flex-1 text-lg font-bold">{d.createur} te défie&nbsp;!</p>
+          <p className="flex-1 text-lg font-bold">{appel(lignes)}</p>
           <Bouton
             variante="primaire"
             className="!min-h-[48px] !px-4 shrink-0"
-            onClick={() => (window.location.href = `/duel/${d.code}`)}
+            onClick={() => (window.location.href = `/duel/${lignes[0].code}`)}
           >
-            Relever
+            {lignes[0].je_suis_createur ? "Jouer" : "Relever"}
           </Bouton>
         </Carte>
       ))}
