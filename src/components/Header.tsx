@@ -4,9 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
+import { MonEcu } from "@/components/Icons";
 
 // En-tête commun : logo + navigation + état de connexion.
-// Affiche le pseudo du joueur connecté, ou un bouton Connexion.
+// Le joueur connecté a un bouton à son nom, qui ouvre son profil (la déconnexion
+// est en bas de cette page) ; un visiteur a le bouton Connexion.
 export default function Header() {
   const supabase = getSupabaseBrowserClient();
   const [pseudo, setPseudo] = useState<string | null>(null);
@@ -39,11 +41,6 @@ export default function Header() {
     return () => listener.subscription.unsubscribe();
   }, []);
 
-  async function deconnexion() {
-    await supabase.auth.signOut();
-    window.location.href = "/";
-  }
-
   return (
     <header className="bg-parchemin relative z-40">
       {/* Filtres « trait de plume » : la frise, les bannières et les drôleries semblent tracées à la main */}
@@ -70,7 +67,7 @@ export default function Header() {
       </div>
       {/* Téléphone : logo et compte sur une ligne, menu en dessous sur toute la
           largeur. À partir de md : tout sur une ligne. */}
-      <div className="mx-auto max-w-5xl px-4 py-2 flex flex-wrap md:flex-nowrap items-center gap-x-4 gap-y-1 font-bold font-cinzel text-base">
+      <div className="mx-auto max-w-5xl px-4 py-2 flex flex-wrap md:flex-nowrap items-center gap-x-2 md:gap-x-4 gap-y-1 font-bold font-cinzel text-base">
         <Link href="/" aria-label="Interter — retour à l'accueil" className="shrink-0">
           <Image
             src="/logo/logo-officiel.webp"
@@ -81,7 +78,7 @@ export default function Header() {
             priority
           />
         </Link>
-        <nav className="order-last md:order-none w-full md:w-auto md:ml-auto flex items-center justify-between sm:justify-around md:justify-end gap-1 md:gap-4 text-[15px] md:text-base whitespace-nowrap">
+        <nav className="order-last md:order-none w-full md:w-auto md:ml-auto flex items-center justify-around md:justify-end gap-1 md:gap-4 text-[15px] md:text-base whitespace-nowrap">
           <Link href="/defi-du-jour" className="px-1.5 py-2 hover:text-gueules transition-colors">
             Quête du Jour
           </Link>
@@ -95,9 +92,6 @@ export default function Header() {
               Essai
             </Link>
           )}
-          <Link href="/mon-profil" className="px-1.5 py-2 hover:text-gueules transition-colors">
-            Mon profil
-          </Link>
           {admin && (
             <Link href="/atelier" className="px-1.5 py-2 text-gueules hover:underline">
               Atelier
@@ -107,15 +101,14 @@ export default function Header() {
 
         {/* État de connexion */}
         {!chargement && pseudo && (
-          <span className="ml-auto md:ml-0 flex items-center gap-2 md:border-l-2 md:border-sable/30 md:pl-4">
-            <span className="text-sable/80 hidden md:inline">{pseudo}</span>
-            <button
-              onClick={deconnexion}
-              className="text-sable/70 hover:text-gueules underline transition-colors"
-            >
-              Déconnexion
-            </button>
-          </span>
+          <Link
+            href="/mon-profil"
+            className="ml-auto md:ml-0 min-w-0 max-w-[calc(100%-13rem)] md:max-w-64 flex items-center gap-1.5 text-[15px] md:text-base bg-parchemin-2 px-2 md:px-3 py-1.5 rounded-lg border-2 border-sable shadow-enchere active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-transform"
+          >
+            <MonEcu taille={22} className="shrink-0 max-[359px]:hidden" />
+            <span className="sr-only">Mon profil :</span>
+            <span className="truncate">{pseudo}</span>
+          </Link>
         )}
         {!chargement && !pseudo && (
           <Link

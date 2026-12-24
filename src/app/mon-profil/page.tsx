@@ -99,6 +99,11 @@ export default function PageMonProfil() {
     })();
   }, []);
 
+  async function deconnexion() {
+    await supabase.auth.signOut();
+    window.location.href = "/";
+  }
+
   // ---------- Pas connecté ----------
   if (!connecte && !chargement) {
     return (
@@ -220,6 +225,14 @@ export default function PageMonProfil() {
       >
         <Flamme className="w-6 h-6" /> La Quête du Jour
       </Bouton>
+
+      <button
+        type="button"
+        onClick={deconnexion}
+        className="block mx-auto px-4 py-3 font-cinzel font-bold text-sable/70 hover:text-gueules underline transition-colors"
+      >
+        Déconnexion
+      </button>
 
       <Chevalier nom="bain-au-canard" place="pied" />
     </main>

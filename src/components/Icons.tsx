@@ -21,6 +21,20 @@ export function Bouclier({ taille = 24, className }: IconProps) {
   );
 }
 
+// L'écu d'un terter sur la carte
+export const ECU = "M-9 -11H9V1C9 7 4.5 10.5 0 12C-4.5 10.5 -9 7 -9 1Z"; // 24 unités de haut
+export const ETOILE = "M0 -7L1.9 -2.4L6.7 -2.1L3 1L4.2 5.7L0 3.1L-4.2 5.7L-3 1L-6.7 -2.1L-1.9 -2.4Z";
+
+// Celui du joueur : bleu, à l'étoile d'or
+export function MonEcu({ taille = 24, className }: IconProps) {
+  return (
+    <svg width={taille} height={taille} viewBox="-13 -12.5 26 26" className={className} aria-hidden="true">
+      <path d={ECU} fill="#1d4e89" stroke="#2b2118" strokeWidth="2.4" />
+      <path d={ETOILE} fill="#e8b33d" />
+    </svg>
+  );
+}
+
 // Deux épées croisées : le duel entre amis
 export function Epees({ taille = 24, className }: IconProps) {
   return (

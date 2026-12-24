@@ -4,7 +4,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { HAUTEUR, LARGEUR, METROPOLE, OUTRE_MER, TRACES, placer } from "@/lib/territoires";
 import { Bouton } from "@/components/Bouton";
-import { Bouclier } from "@/components/Icons";
+import { Bouclier, ECU, ETOILE } from "@/components/Icons";
 
 // ---------- Types ----------
 type Terter = {
@@ -69,9 +69,6 @@ export function medaille(rang: number): { txt: string; coul: string } {
 }
 
 // ---------- Écus ----------
-const ECU = "M-9 -11H9V1C9 7 4.5 10.5 0 12C-4.5 10.5 -9 7 -9 1Z"; // 24 unités de haut
-const ETOILE = "M0 -7L1.9 -2.4L6.7 -2.1L3 1L4.2 5.7L0 3.1L-4.2 5.7L-3 1L-6.7 -2.1L-1.9 -2.4Z";
-
 // Hauteur d'un écu à l'écran, en pixels : elle suit la racine des points. En
 // foule, tous rapetissent pour ne couvrir qu'un tiers des terres ; ils
 // regrossissent quand on s'approche, puisque la place revient.
