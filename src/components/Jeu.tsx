@@ -1,5 +1,6 @@
 // Éléments partagés des épreuves (Quête du Jour, essai).
 
+import { Chevalier, type NomChevalier } from "@/components/Chevalier";
 import { Eclats } from "@/components/Fioritures";
 
 // Verdict du serveur sur la réponse : null tant qu'il n'a pas répondu.
@@ -91,15 +92,22 @@ export function Tresor({ objets }: { objets: string[] }) {
 // Le verdict se déroule sur une banderole : de sinople et en gerbe d'éclats
 // pour une bonne réponse, de gueules pour une erreur. Une bonne réponse
 // rapporte aussi l'objet que confie le personnage (recompense).
+// Avec le rang de l'épreuve, un chevalier l'accompagne, différent à chaque fois.
+const FETARDS: NomChevalier[] = ["duo-qui-chante", "ivre-epee-molle", "marmite-sur-la-tete"];
+const MALADROITS: NomChevalier[] = ["tonneau-tete-en-bas", "duel-contre-une-oie", "peur-de-la-souris"];
+
 export function Verdict({
   juste,
   points = 10,
   recompense,
+  rang,
 }: {
   juste: boolean;
   points?: number;
   recompense?: string;
+  rang?: number;
 }) {
+  const troupe = juste ? FETARDS : MALADROITS;
   return (
     <div className="relative text-center space-y-3" role="status">
       {juste && (
@@ -110,9 +118,14 @@ export function Verdict({
           </span>
         </>
       )}
-      <span className={`banderole font-cinzel font-bold text-2xl ${juste ? "banderole-sinople" : ""}`}>
-        {juste ? "Bravo !" : "Dommage !"}
-      </span>
+      <div className="flex flex-wrap items-end justify-center gap-1">
+        {rang !== undefined && (
+          <Chevalier nom={troupe[rang % troupe.length]} className="h-16 min-[375px]:h-20 w-auto" />
+        )}
+        <span className={`banderole font-cinzel font-bold text-2xl ${juste ? "banderole-sinople" : ""}`}>
+          {juste ? "Bravo !" : "Dommage !"}
+        </span>
+      </div>
       {juste && recompense && (
         <p className="anim-reverence font-cinzel font-bold text-lg text-sable">
           <span className="rubrique" aria-hidden="true">✦ </span>

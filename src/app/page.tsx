@@ -5,6 +5,7 @@ import Image from "next/image";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { Bouton } from "@/components/Bouton";
 import { Carte, Lettrine, Titre } from "@/components/Carte";
+import { Chevalier } from "@/components/Chevalier";
 import { Epees } from "@/components/Icons";
 
 // Défi reçu d'un ami, pas encore relevé (list_my_duels)
@@ -36,7 +37,9 @@ export default function Accueil() {
   return (
     <main className="mx-auto max-w-lg px-4 pt-4 pb-10 space-y-6">
       {/* Bannière peinte, puis la miniature d'ouverture : la berge */}
-      <header className="text-center space-y-4">
+      <header className="relative text-center space-y-4">
+        <Chevalier nom="trompette-a-la-poule" place="marge" className="right-full mr-6 top-20" />
+        <Chevalier nom="duel-contre-une-oie" place="marge" className="left-full ml-6 top-20 -scale-x-100" />
         <Titre>Le Tournoi des Villes de France</Titre>
         <figure className="mq-miniature">
           <Image
@@ -102,7 +105,9 @@ export default function Accueil() {
       </div>
 
       {/* Les appels : le lièvre sonne celui de la Quête du Jour */}
-      <nav className="grid gap-4" aria-label="Que veux-tu faire ?">
+      <nav className="relative grid gap-4" aria-label="Que veux-tu faire ?">
+        <Chevalier nom="pousse-le-mur" place="marge" className="right-full bottom-0" />
+        <Chevalier nom="charge-au-poireau" place="marge" className="left-full ml-6 bottom-0 -scale-x-100" />
         <div className="relative">
           <Image
             src="/drolleries/lievre.webp"
@@ -115,9 +120,13 @@ export default function Accueil() {
             La Quête du Jour
           </Bouton>
         </div>
-        <Bouton variante="enigme" pleineLargeur onClick={() => (window.location.href = "/duel")}>
-          Défie tes amis
-        </Bouton>
+        {/* Un adversaire se cache derrière le bouton du défi */}
+        <div className="relative mt-6">
+          <Chevalier nom="guette-par-dessus" className="absolute left-5 -top-[2.1rem] w-20 h-auto z-10" />
+          <Bouton variante="enigme" pleineLargeur onClick={() => (window.location.href = "/duel")}>
+            Défie tes amis
+          </Bouton>
+        </div>
         <Bouton variante="ocre" pleineLargeur onClick={() => (window.location.href = "/classement")}>
           Voir le classement
         </Bouton>
@@ -132,6 +141,8 @@ export default function Accueil() {
           classement.
         </p>
       </aside>
+
+      <Chevalier nom="duo-qui-chante" place="pied" />
     </main>
   );
 }

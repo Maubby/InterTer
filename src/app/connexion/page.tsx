@@ -4,6 +4,7 @@ import { useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { Bouton } from "@/components/Bouton";
 import { Carte, Titre } from "@/components/Carte";
+import { Chevalier } from "@/components/Chevalier";
 import { Bouclier } from "@/components/Icons";
 import Image from "next/image";
 
@@ -185,6 +186,8 @@ export default function PageConnexion() {
           part nulle part.
         </p>
       </Carte>
+
+      <Chevalier nom="cheval-a-l-envers" place="pied" />
     </main>
   );
 }

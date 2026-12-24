@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { Bouton } from "@/components/Bouton";
 import { Carte, Lettrine, Titre } from "@/components/Carte";
+import { Chevalier } from "@/components/Chevalier";
 import { Tresor, Verdict } from "@/components/Jeu";
 import { Epreuve, HoteEpreuve, useCorrection, type Item, type ReponseEnvoyee } from "@/components/Epreuves";
 import { GUILDE } from "@/lib/guilde";
@@ -143,6 +144,7 @@ export default function PageDefiDuJour() {
             <Etoile className="w-6 h-6" /> Connecte-toi pour jouer
           </Bouton>
         </Carte>
+        <Chevalier nom="nid-sur-le-casque" place="pied" />
       </main>
     );
   }
@@ -165,6 +167,7 @@ export default function PageDefiDuJour() {
             Choisir ma ville
           </Bouton>
         </Carte>
+        <Chevalier nom="carte-a-l-envers" place="pied" />
       </main>
     );
   }
@@ -207,6 +210,8 @@ export default function PageDefiDuJour() {
             Retour à l&apos;accueil
           </Bouton>
         </Carte>
+        {/* Une bonne réponse suffit pour fêter ça ; sinon, l'âne ramène son chevalier */}
+        <Chevalier nom={resultat.correct_count > 0 ? "marmite-sur-la-tete" : "ane-epuise"} place="pied" />
       </main>
     );
   }
@@ -225,7 +230,8 @@ export default function PageDefiDuJour() {
         </Titre>
 
         {/* Chaque épreuve arrive comme une page qu'on tourne */}
-        <div key={item.id} className="anim-page">
+        <div key={item.id} className="anim-page relative">
+        <Chevalier nom="nid-sur-le-casque" place="marge" className="left-full ml-8 top-24 !w-32" />
         <Carte
           className={`space-y-4 ${
             reponseDonnee
@@ -251,6 +257,7 @@ export default function PageDefiDuJour() {
               <Verdict
                 juste={bonneReponse === true}
                 points={correction.points}
+                rang={index}
                 recompense={hote ? `${hote.nom} te confie ${hote.objet}` : undefined}
               />
               {item.payload?.explanation && (
@@ -295,6 +302,12 @@ export default function PageDefiDuJour() {
           </Bouton>
         )}
       </Carte>
+      {/* Il charge, sauf si la Quête n'est pas prête : alors il dort */}
+      {erreur ? (
+        <Chevalier nom="vautre-avec-chat" className="mx-auto w-60 h-auto" />
+      ) : (
+        <Chevalier nom="charge-au-poireau" place="pied" />
+      )}
     </main>
   );
 }

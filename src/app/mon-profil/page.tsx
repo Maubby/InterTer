@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { Bouton } from "@/components/Bouton";
 import { Carte, Titre } from "@/components/Carte";
+import { Chevalier } from "@/components/Chevalier";
 import { Separateur } from "@/components/Fioritures";
 import { Flamme, Trophee, Etoile } from "@/components/Icons";
 
@@ -115,6 +116,7 @@ export default function PageMonProfil() {
             <Etoile className="w-6 h-6" /> Se connecter
           </Bouton>
         </Carte>
+        <Chevalier nom="poule-sur-armure" place="pied" />
       </main>
     );
   }
@@ -218,6 +220,8 @@ export default function PageMonProfil() {
       >
         <Flamme className="w-6 h-6" /> La Quête du Jour
       </Bouton>
+
+      <Chevalier nom="bain-au-canard" place="pied" />
     </main>
   );
 }

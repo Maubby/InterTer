@@ -6,6 +6,7 @@ import { pseudoAleatoire } from "@/lib/pseudo";
 import { reprendreRetour } from "@/lib/duel";
 import { Bouton } from "@/components/Bouton";
 import { Carte, Titre } from "@/components/Carte";
+import { Chevalier } from "@/components/Chevalier";
 
 type Ville = {
   id: string;
@@ -169,6 +170,7 @@ export default function PageChoisirMaVille() {
             Retour à l&apos;accueil
           </Bouton>
         </Carte>
+        <Chevalier nom="trompette-a-la-poule" place="pied" />
       </main>
     );
   }
@@ -275,6 +277,8 @@ export default function PageChoisirMaVille() {
           </Bouton>
         </Carte>
       )}
+
+      {!choisie && <Chevalier nom="carte-a-l-envers" place="pied" />}
     </main>
   );
 }

@@ -712,6 +712,14 @@ body {
   50% { translate: 0 -3px; }
 }
 
+/* Chevaliers loufoques (composant Chevalier) : même encre, mais immobiles,
+   pour ne pas danser à côté d'une question */
+.mq-chevalier {
+  filter: url(#mq-tremble) saturate(0.85) sepia(0.12);
+  pointer-events: none;
+  user-select: none;
+}
+
 /* Filet de séparation : trait d'or tremblé, point de vermillon au centre */
 .mq-filet {
   height: 10px;

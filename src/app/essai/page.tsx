@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { Bouton } from "@/components/Bouton";
 import { Carte, Titre } from "@/components/Carte";
+import { Chevalier } from "@/components/Chevalier";
 import { Choix, LETTRES, Verdict, type VerdictReponse } from "@/components/Jeu";
 import { Compteur, Eclats, Feuillets, Sceau } from "@/components/Fioritures";
 import { Etoile, Trophee } from "@/components/Icons";
@@ -113,6 +114,7 @@ export default function PageEssai() {
             Retour à l&apos;accueil
           </button>
         </Carte>
+        <Chevalier nom="boueux-et-digne" place="pied" />
       </main>
     );
   }
@@ -129,6 +131,7 @@ export default function PageEssai() {
     return (
       <main className="mx-auto max-w-lg px-4 py-8 text-center space-y-4">
         <p>Aucun mini-jeu disponible pour le moment.</p>
+        <Chevalier nom="vautre-avec-chat" className="mx-auto w-60 h-auto" />
       </main>
     );
   }
@@ -148,7 +151,8 @@ export default function PageEssai() {
       </Titre>
 
       {/* Chaque épreuve arrive comme une page qu'on tourne */}
-      <div key={item.id} className="anim-page">
+      <div key={item.id} className="anim-page relative">
+      <Chevalier nom="nid-sur-le-casque" place="marge" className="left-full ml-8 top-24 !w-32" />
       <Carte
         className={`space-y-4 ${
           reponseDonnee
@@ -170,7 +174,7 @@ export default function PageEssai() {
 
         {reponseDonnee && (
           <>
-            <Verdict juste={bonneReponse === true} />
+            <Verdict juste={bonneReponse === true} rang={index} />
             {/* Explication pédagogique : on apprend toujours quelque chose */}
             {item.payload?.explanation && (
               <div className="chronique glose">
