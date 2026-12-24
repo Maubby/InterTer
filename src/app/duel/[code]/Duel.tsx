@@ -77,7 +77,9 @@ export default function Duel() {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) {
+    // Il faut un vrai compte pour relever un défi (le joueur devient l'ami du
+    // créateur) ; les invités sans compte ne restent admis que sur les anciennes veillées
+    if (!user || (user.is_anonymous && infos.genre !== "veillee")) {
       setPhase("invite");
       return;
     }
@@ -149,7 +151,7 @@ export default function Duel() {
 
   // Tableau en direct pendant la veillée : chacun joue à son rythme autour
   // de la table, les scores arrivent au fil de l'eau
-  const veilleeEnCours = duel?.genre === "veillee" && !duel.expire && phase === "scores";
+  const veilleeEnCours = !!duel && !duel.expire && phase === "scores";
   useEffect(() => {
     if (!veilleeEnCours) return;
     const t = setInterval(() => {
@@ -163,19 +165,19 @@ export default function Duel() {
     const surVeillee = chemin?.startsWith("/veillee");
     return (
       <main className="mx-auto max-w-lg px-4 py-8 space-y-6 text-center">
-        <Titre>{surVeillee ? "Veillée introuvable" : "Duel introuvable"}</Titre>
+        <Titre>{surVeillee ? "Veillée introuvable" : "Défi introuvable"}</Titre>
         <Carte className="space-y-4">
           <p className="text-lg">
             {surVeillee
               ? "Ce lien ne mène à aucune veillée. Vérifie le message reçu, ou lance ta propre veillée !"
-              : "Ce lien ne mène à aucun duel. Vérifie le message de ton ami, ou lance ton propre duel !"}
+              : "Ce lien ne mène à aucun défi. Vérifie le message de ton ami, ou lance ton propre défi !"}
           </p>
           <Bouton
             variante="primaire"
             pleineLargeur
-            onClick={() => (window.location.href = surVeillee ? "/veillee" : "/duel")}
+            onClick={() => (window.location.href = "/duel")}
           >
-            <Epees className="w-6 h-6" /> {surVeillee ? "Lancer une veillée" : "Lancer un duel"}
+            <Epees className="w-6 h-6" /> Défie tes amis
           </Bouton>
         </Carte>
       </main>
@@ -183,7 +185,7 @@ export default function Duel() {
   }
 
   if (phase === "chargement" || !duel) {
-    return <main className="mx-auto max-w-lg px-4 py-8 text-center">Chargement du duel…</main>;
+    return <main className="mx-auto max-w-lg px-4 py-8 text-center">Chargement du défi…</main>;
   }
 
   const veillee = duel.genre === "veillee";
@@ -192,7 +194,7 @@ export default function Duel() {
     : `${duel.createur} te défie !`;
   const finie = veillee
     ? "Cette veillée est terminée."
-    : "Ce duel est terminé : il durait 7 jours.";
+    : "Ce défi est terminé : il durait 7 jours.";
 
   // ---------- Invitation (pas de compte, ou pas de ville) ----------
   // Un prénom et une ville suffisent : pas besoin de créer de compte
@@ -205,13 +207,25 @@ export default function Duel() {
           <p className="text-lg font-bold text-gueules">{finie}</p>
         ) : (
           <>
+            {phase === "invite" && !veillee ? (
+              <>
+                <p className="text-lg">
+                  Crée ton compte en un instant pour relever le défi. Une seule chance&nbsp;!
+                  Une fois ta partie jouée, {duel.createur} rejoint tes amis.
+                </p>
+                <Bouton variante="primaire" pleineLargeur onClick={() => seConnecter("/connexion")}>
+                  <Epees className="w-6 h-6" /> Je crée mon compte et je joue
+                </Bouton>
+              </>
+            ) : (
             <RejoindreInvite
               avecPrenom={phase === "invite" || !aUnProfil}
               libelle="À moi de jouer !"
               // Rechargement complet : l'en-tête affiche aussitôt le prénom
               onRejoint={() => window.location.reload()}
             />
-            {phase === "invite" && (
+            )}
+            {phase === "invite" && veillee && (
               <p className="text-base text-sable/70">
                 Tu as déjà un compte ?{" "}
                 <button className="font-bold underline" onClick={() => seConnecter("/connexion")}>
@@ -284,7 +298,7 @@ export default function Duel() {
       <main className="mx-auto max-w-lg px-4 py-8 space-y-6">
         <Feuillets total={duel.items.length} courant={index} />
         <Titre niveau={2}>
-          {veillee ? "Veillée" : "Duel"} · feuillet {index + 1} sur {duel.items.length}
+          {veillee ? "Veillée" : "Défi"} · feuillet {index + 1} sur {duel.items.length}
         </Titre>
         <div key={item.id} className="anim-page">
           <Carte
@@ -386,17 +400,17 @@ function Partage({ code, score, contexte = {} }: { code: string; score: ScoreInv
             r === "copie"
               ? "Lien copié ! Colle-le dans un message, ou choisis :"
               : r === "echec"
-                ? "Envoie le duel par :"
+                ? "Envoie le défi par :"
                 : null
           );
         }}
       >
-        <Epees className="w-6 h-6" /> {veillee ? "Inviter la famille" : "Défier un ami"}
+        <Epees className="w-6 h-6" /> {veillee ? "Inviter la famille" : "Défier mes amis"}
       </Bouton>
       <p className="text-base text-sable/70">
         {veillee
           ? "Envoie le lien sur le groupe WhatsApp de la famille, ou à chacun par SMS."
-          : "Il recevra un lien pour jouer les mêmes questions."}
+          : "Ils recevront un lien pour jouer les mêmes défis, une seule fois chacun."}
       </p>
       {message && (
         <p className="font-bold text-sinople" role="status">
@@ -423,7 +437,7 @@ function TableauDuel({ duel, vientDeJouer, tresor }: { duel: InfosDuel; vientDeJ
   const veillee = duel.genre === "veillee";
   const meilleurAutre = Math.max(-1, ...duel.joueurs.filter((j) => !j.moi).map((j) => j.score ?? -1));
   const verdict = !moi
-    ? { texte: "Duel terminé", classe: "" }
+    ? { texte: "Défi terminé", classe: "" }
     : meilleurAutre < 0
       ? { texte: veillee ? "En attente de la famille" : "En attente de tes amis", classe: "banderole-azur" }
       : (moi.score ?? 0) > meilleurAutre
@@ -452,9 +466,14 @@ function TableauDuel({ duel, vientDeJouer, tresor }: { duel: InfosDuel; vientDeJ
         </p>
       )}
       {vientDeJouer && <Tresor objets={tresor} />}
+      {vientDeJouer && !duel.je_suis_createur && (
+        <p className="text-lg">
+          <strong>{duel.createur}</strong> fait maintenant partie de tes amis.
+        </p>
+      )}
       {!moi && duel.expire && (
         <p className="text-lg text-gueules font-bold">
-          {veillee ? "Cette veillée est terminée." : "Ce duel est terminé : il durait 7 jours."}
+          {veillee ? "Cette veillée est terminée." : "Ce défi est terminé : il durait 7 jours."}
         </p>
       )}
 
@@ -467,8 +486,8 @@ function TableauDuel({ duel, vientDeJouer, tresor }: { duel: InfosDuel; vientDeJ
               ? "Ta veillée"
               : `La veillée de ${duel.createur}`
             : duel.je_suis_createur
-              ? "Ton duel"
-              : `Le duel de ${duel.createur}`}
+              ? "Ton défi"
+              : `Le défi de ${duel.createur}`}
         </p>
         <ol className="space-y-2">
           {duel.joueurs.map((j, i) => (
@@ -503,7 +522,7 @@ function TableauDuel({ duel, vientDeJouer, tresor }: { duel: InfosDuel; vientDeJ
           <p className="text-base text-sable/70">
             {veillee
               ? "Personne d'autre n'a encore joué : invite la famille, les scores arriveront ici tout seuls."
-              : "Personne d'autre n'a encore joué : défie un ami, son score apparaîtra ici."}
+              : "Personne d'autre n'a encore joué : envoie le lien à tes amis, leurs scores arriveront ici tout seuls."}
           </p>
         )}
       </Carte>
@@ -522,9 +541,9 @@ function TableauDuel({ duel, vientDeJouer, tresor }: { duel: InfosDuel; vientDeJ
       <Bouton
         variante="secondaire"
         pleineLargeur
-        onClick={() => (window.location.href = veillee ? "/veillee" : "/duel")}
+        onClick={() => (window.location.href = "/duel")}
       >
-        {veillee ? "Lancer une autre veillée" : "Mes duels"}
+        Mes défis
       </Bouton>
     </main>
   );

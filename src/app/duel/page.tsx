@@ -10,7 +10,6 @@ import { Carte, Lettrine, Titre } from "@/components/Carte";
 import { Separateur } from "@/components/Fioritures";
 import { Epees } from "@/components/Icons";
 import { MesAmis } from "@/components/MesAmis";
-import { RejoindreInvite } from "@/components/RejoindreInvite";
 
 // Un duel dans la liste « Mes duels » (list_my_duels)
 type DuelResume = {
@@ -25,7 +24,10 @@ type DuelResume = {
   adresse_a: string[] | null;
 };
 
-// Où en est le duel, du point de vue du joueur
+// Le contenu de Noël est proposé jusqu'au 4 janvier inclus
+const FIN_NOEL = new Date("2027-01-05T00:00:00+01:00").getTime();
+
+// Où en est le défi, du point de vue du joueur
 function etat(d: DuelResume): { texte: string; couleur: string } {
   if (d.mon_score === null) {
     return d.expire
@@ -52,7 +54,8 @@ export default function PageDuels() {
       const {
         data: { user },
       } = await supabase.auth.getUser();
-      if (!user) {
+      // Un vrai compte : ceux qui relèvent tes défis deviennent tes amis
+      if (!user || user.is_anonymous) {
         setPhase("connecte-toi");
         return;
       }
@@ -71,12 +74,18 @@ export default function PageDuels() {
     })();
   }, [supabase]);
 
-  async function lancer() {
+  const [noel, setNoel] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setNoel(Date.now() < FIN_NOEL), 0);
+    return () => clearTimeout(t);
+  }, []);
+
+  async function lancer(pNoel = false) {
     setEnCours(true);
     setErreur(null);
-    const { data, error } = await supabase.rpc("create_duel");
+    const { data, error } = await supabase.rpc("create_duel", { p_noel: pNoel });
     if (error || !data) {
-      setErreur(error?.message ?? "Impossible de lancer le duel");
+      setErreur(error?.message ?? "Impossible de lancer le défi");
       setEnCours(false);
       return;
     }
@@ -86,7 +95,7 @@ export default function PageDuels() {
   return (
     <main className="mx-auto max-w-lg px-4 py-8 space-y-6">
       <header className="text-center space-y-3">
-        <Titre>Duel entre amis</Titre>
+        <Titre>Défie tes amis</Titre>
       </header>
 
       <Carte className="flex flex-col sm:flex-row items-center gap-5">
@@ -101,28 +110,24 @@ export default function PageDuels() {
         />
         <p className="text-lg">
           <Lettrine lettre="D" couleur="azur" />
-          éfie tes amis sur 5 questions ! Chacun joue quand il veut, avec le
-          lien que tu lui envoies. Le meilleur score l&apos;emporte.
+          onne 10 défis à tes amis par un simple lien&nbsp;: chacun les joue
+          quand il veut, mais une seule fois. Le meilleur score l&apos;emporte, et
+          ceux qui relèvent ton défi rejoignent tes amis.
         </p>
       </Carte>
 
       {phase === "chargement" && <p className="text-center">Chargement…</p>}
 
-      {/* Un prénom et une ville suffisent : pas besoin de compte */}
-      {phase === "connecte-toi" && (
-        <RejoindreInvite libelle="Je joue !" onRejoint={() => window.location.reload()} />
-      )}
-
       {phase === "connecte-toi" && (
         <Bouton
-          variante="secondaire"
+          variante="primaire"
           pleineLargeur
           onClick={() => {
             memoriserRetour("/duel");
             window.location.href = "/connexion";
           }}
         >
-          J&apos;ai déjà un compte
+          <Epees className="w-6 h-6" /> Je crée mon compte ou je me connecte
         </Bouton>
       )}
 
@@ -142,16 +147,20 @@ export default function PageDuels() {
       {phase === "pret" && (
         <>
           {erreur && <p className="text-gueules font-bold text-center">{erreur}</p>}
-          <Carte className="space-y-3 text-center border-gueules">
-            <Titre niveau={2}>🎄 La Veillée de Noël</Titre>
-            <p className="text-lg">
-              Dix défis sur les traditions de Noël de nos régions, pour toute la
-              famille : chacun joue sur son téléphone et défend sa ville.
-            </p>
-            <Bouton variante="primaire" pleineLargeur className="anim-respire" onClick={() => (window.location.href = "/veillee")}>
-              <Epees className="w-6 h-6" /> Lancer une veillée
+          <section className="space-y-3">
+            <Bouton variante="primaire" pleineLargeur className="anim-respire" onClick={() => lancer()} disabled={enCours}>
+              <Epees className="w-6 h-6" /> {enCours ? "Préparation…" : "Lancer un défi"}
             </Bouton>
-          </Carte>
+            {noel && (
+              <Bouton variante="succes" pleineLargeur onClick={() => lancer(true)} disabled={enCours}>
+                Spécial Noël : traditions de nos régions
+              </Bouton>
+            )}
+            <p className="text-center text-sable/70">
+              Tu joues ta manche, puis tu envoies le lien à qui tu veux, par
+              WhatsApp, SMS ou Messenger.
+            </p>
+          </section>
 
           <Separateur />
 
@@ -163,23 +172,10 @@ export default function PageDuels() {
           <Separateur />
 
           <section className="space-y-3">
-            <Titre niveau={2}>Défier quelqu&apos;un d&apos;autre</Titre>
-            <p className="text-sable/70">
-              Tu joues ta manche, puis tu envoies le duel à qui tu veux, par
-              WhatsApp, SMS ou Messenger.
-            </p>
-            <Bouton variante="secondaire" pleineLargeur onClick={() => lancer()} disabled={enCours}>
-              <Epees className="w-6 h-6" /> {enCours ? "Préparation…" : "Lancer un duel"}
-            </Bouton>
-          </section>
-
-          <Separateur />
-
-          <section className="space-y-3">
-            <Titre niveau={2}>Mes duels</Titre>
+            <Titre niveau={2}>Mes défis</Titre>
             {duels.length === 0 ? (
               <p className="text-sable/70">
-                Aucun duel pour l&apos;instant. Lance le premier et envoie le lien
+                Aucun défi pour l&apos;instant. Lance le premier et envoie le lien
                 à tes amis !
               </p>
             ) : (
@@ -198,7 +194,7 @@ export default function PageDuels() {
                             {d.je_suis_createur
                               ? d.adresse_a?.length
                                 ? `Défi à ${d.adresse_a.join(", ")}`
-                                : "Mon duel"
+                                : "Mon défi"
                               : `Défi de ${d.createur}`}
                           </span>
                           <span className="block text-sm font-normal text-sable/70">

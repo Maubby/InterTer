@@ -27,9 +27,9 @@ export function messageInvitation(
     return `🎄 Veillée de Noël sur Interter ! ${camp}${defi}. 10 questions sur les Noëls de nos régions, chacun sur son téléphone, sans créer de compte : ${lienDuel(code, "veillee")}`;
   }
   const defi = score
-    ? `J'ai fait ${score.score}/${score.total} au duel Interter, fais mieux que moi !`
+    ? `J'ai fait ${score.score}/${score.total} au défi Interter, fais mieux que moi !`
     : "Je te défie sur Interter !";
-  return `${defi} 5 questions sur nos villes de France, à jouer quand tu veux : ${lienDuel(code)}`;
+  return `${defi} 10 défis sur nos villes de France, une seule chance chacun : ${lienDuel(code)}`;
 }
 
 // Le téléphone sait-il partager (feuille WhatsApp, SMS, Messenger…) ?
@@ -48,7 +48,7 @@ export async function partagerDuel(
   if (partageNatifDisponible()) {
     try {
       await navigator.share({
-        title: contexte.genre === "veillee" ? "Veillée de Noël Interter" : "Duel Interter",
+        title: contexte.genre === "veillee" ? "Veillée de Noël Interter" : "Défi Interter",
         text: texte,
       });
       return "partage";

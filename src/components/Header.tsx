@@ -85,10 +85,10 @@ export default function Header() {
           <Link href="/defi-du-jour" className="px-1.5 py-2 hover:text-gueules transition-colors">
             Quête du Jour
           </Link>
-          {/* Connecté : le duel entre amis ; visiteur : l'essai sans compte */}
+          {/* Connecté : les défis entre amis ; visiteur : l'essai sans compte */}
           {pseudo ? (
             <Link href="/duel" className="px-1.5 py-2 hover:text-gueules transition-colors">
-              Duel
+              Défis
             </Link>
           ) : (
             <Link href="/essai" className="px-1.5 py-2 hover:text-gueules transition-colors">

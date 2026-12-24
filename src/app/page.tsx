@@ -5,10 +5,7 @@ import Image from "next/image";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { Bouton } from "@/components/Bouton";
 import { Carte, Lettrine, Titre } from "@/components/Carte";
-import { Epees, Etoile } from "@/components/Icons";
-
-// La Veillée de Noël est mise en avant jusqu'au 4 janvier inclus
-const FIN_VEILLEE = new Date("2027-01-05T00:00:00+01:00").getTime();
+import { Epees } from "@/components/Icons";
 
 // Défi reçu d'un ami, pas encore relevé (list_my_duels)
 type DefiRecu = { code: string; createur: string };
@@ -16,12 +13,6 @@ type DefiRecu = { code: string; createur: string };
 export default function Accueil() {
   const supabase = getSupabaseBrowserClient();
   const [defis, setDefis] = useState<DefiRecu[]>([]);
-  // Affichée par défaut (page pré-rendue) ; masquée après les fêtes
-  const [veillee, setVeillee] = useState(true);
-  useEffect(() => {
-    const t = setTimeout(() => setVeillee(Date.now() < FIN_VEILLEE), 0);
-    return () => clearTimeout(t);
-  }, []);
 
   // Les défis que les amis m'ont lancés et que je n'ai pas encore joués
   useEffect(() => {
@@ -61,25 +52,6 @@ export default function Accueil() {
           Chaque jour, une Quête pour faire briller ta ville face à toute la France.
         </p>
       </header>
-
-      {/* Pendant les fêtes : la Veillée de Noël, à jouer en famille */}
-      {veillee && (
-        <Carte className="space-y-3 text-center border-gueules">
-          <p className="font-cinzel font-bold text-2xl text-gueules">La Veillée de Noël</p>
-          <p className="text-lg">
-            Toute la famille joue sur son téléphone, chacun défend sa ville&nbsp;:
-            spécialités, légendes et traditions de Noël. Sans créer de compte.
-          </p>
-          <Bouton
-            variante="primaire"
-            pleineLargeur
-            className="anim-respire"
-            onClick={() => (window.location.href = "/veillee")}
-          >
-            <Etoile className="w-6 h-6" /> Lancer une veillée
-          </Bouton>
-        </Carte>
-      )}
 
       {/* La Conteuse dans son médaillon : c'est elle qui ouvre le grand livre */}
       <section>
@@ -144,7 +116,7 @@ export default function Accueil() {
           </Bouton>
         </div>
         <Bouton variante="enigme" pleineLargeur onClick={() => (window.location.href = "/duel")}>
-          Défier mes amis
+          Défie tes amis
         </Bouton>
         <Bouton variante="ocre" pleineLargeur onClick={() => (window.location.href = "/classement")}>
           Voir le classement
