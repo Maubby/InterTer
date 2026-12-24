@@ -26,7 +26,7 @@ const texturina = Texturina({
 
 const titre = "Interter : fais gagner ta ville !";
 const description =
-  "5 questions par jour, gratuit. Chaque bonne réponse fait grimper ta ville au classement des villes de France. Tu viens la défendre ?";
+  "5 questions par jour sur la France. Chaque bonne réponse fait grimper ta ville au classement. Tu viens la défendre ?";
 
 export const metadata: Metadata = {
   // shortcut: adresse du site de test, à changer quand InterTer aura son domaine
