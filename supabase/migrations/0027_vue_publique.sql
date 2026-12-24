@@ -7,7 +7,7 @@
 -- devinettes.
 -- On supprime puis on recrée : « create or replace view » refuse de
 -- changer l'ordre des colonnes, qui peut différer en production.
--- À passer APRÈS 0025. Rejouable.
+-- Déjà appliquée sur Supabase le 24 décembre 2026. Rejouable.
 -- ============================================================
 begin;
 
