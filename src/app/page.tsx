@@ -120,6 +120,9 @@ export default function Accueil() {
             La Quête du Jour
           </Bouton>
         </div>
+        <Bouton variante="succes" pleineLargeur onClick={() => (window.location.href = "/epreuves-locales")}>
+          Les épreuves de ta ville
+        </Bouton>
         {/* Un adversaire se cache derrière le bouton du défi */}
         <div className="relative mt-6">
           <Chevalier nom="guette-par-dessus" className="absolute left-5 -top-[2.1rem] w-20 h-auto z-10" />

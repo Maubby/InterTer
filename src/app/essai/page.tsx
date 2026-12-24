@@ -34,6 +34,7 @@ export default function PageEssai() {
             .from("game_items_public")
             .select("id, game_type, payload")
             .eq("game_type", t)
+            .is("department_code", null)
             .limit(1)
         )
       );

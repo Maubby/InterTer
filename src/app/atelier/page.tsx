@@ -34,7 +34,7 @@ export default function Atelier() {
       const { data: profil } = await supabase.from("profiles").select("is_admin").eq("id", user.id).single();
       if (!profil?.is_admin) return setAdmin(false);
       setAdmin(true);
-      const { data } = await supabase.from("game_items").select("id, game_type, theme, payload").eq("is_active", true);
+      const { data } = await supabase.from("game_items").select("id, game_type, theme, payload").eq("is_active", true).is("department_code", null);
       setItems((data as Item[]) ?? []);
     })();
   }, [supabase]);
