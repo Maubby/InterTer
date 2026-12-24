@@ -73,7 +73,7 @@ export default function Header() {
       <div className="mx-auto max-w-5xl px-4 py-2 flex flex-wrap md:flex-nowrap items-center gap-x-4 gap-y-1 font-bold font-cinzel text-base">
         <Link href="/" aria-label="Interter — retour à l'accueil" className="shrink-0">
           <Image
-            src="/logo/logo-officiel.png"
+            src="/logo/logo-officiel.webp"
             alt="Interter — le Tournoi des Villes de France"
             width={1672}
             height={941}
