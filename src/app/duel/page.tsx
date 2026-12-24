@@ -11,9 +11,11 @@ import { Separateur } from "@/components/Fioritures";
 import { Epees } from "@/components/Icons";
 import { MesAmis } from "@/components/MesAmis";
 
-// Un duel dans la liste « Mes duels » (list_my_duels)
+// Une ligne de « Mes défis » (list_my_duels) : un défi national, ou un
+// face-à-face terter contre terter
 type DuelResume = {
   code: string;
+  genre: "terter" | "duel" | "veillee";
   createur: string;
   je_suis_createur: boolean;
   cree_le: string;
@@ -22,6 +24,10 @@ type DuelResume = {
   mon_score: number | null;
   meilleur_adverse: number | null;
   adresse_a: string[] | null;
+  a_toi: boolean;
+  adversaire?: string;
+  ville_adversaire?: string;
+  verdict?: "victoire" | "defaite" | "egalite" | "attente";
 };
 
 // Le contenu de Noël est proposé jusqu'au 4 janvier inclus
@@ -29,17 +35,43 @@ const FIN_NOEL = new Date("2027-01-05T00:00:00+01:00").getTime();
 
 // Où en est le défi, du point de vue du joueur
 function etat(d: DuelResume): { texte: string; couleur: string } {
-  if (d.mon_score === null) {
-    return d.expire
-      ? { texte: "Terminé", couleur: "bg-parchemin-2 text-sable/60" }
-      : { texte: "À toi de jouer", couleur: "bg-or text-sable" };
+  if (d.a_toi) return { texte: "À toi de jouer", couleur: "bg-or text-sable" };
+  const verdict =
+    d.verdict ??
+    (d.mon_score === null || d.meilleur_adverse === null
+      ? "attente"
+      : d.mon_score > d.meilleur_adverse
+        ? "victoire"
+        : d.mon_score < d.meilleur_adverse
+          ? "defaite"
+          : "egalite");
+  if (verdict === "victoire") return { texte: "Victoire", couleur: "bg-sinople text-white" };
+  if (verdict === "defaite") return { texte: "Défaite", couleur: "bg-gueules text-white" };
+  if (verdict === "egalite") return { texte: "Égalité", couleur: "bg-azur text-white" };
+  return { texte: d.expire ? "Terminé" : "En attente", couleur: "bg-parchemin-2 text-sable" };
+}
+
+// Le nom du défi, et la ligne du dessous
+function resume(d: DuelResume): { titre: string; detail: string } {
+  if (d.adversaire) {
+    return {
+      titre: `Contre ${d.adversaire}`,
+      detail:
+        d.meilleur_adverse !== null
+          ? `${d.ville_adversaire} · ${d.mon_score} à ${d.meilleur_adverse}`
+          : (d.ville_adversaire ?? ""),
+    };
   }
-  if (d.meilleur_adverse === null) {
-    return { texte: "En attente d'adversaires", couleur: "bg-parchemin-2 text-sable" };
-  }
-  if (d.mon_score > d.meilleur_adverse) return { texte: "Victoire", couleur: "bg-sinople text-white" };
-  if (d.mon_score < d.meilleur_adverse) return { texte: "Défaite", couleur: "bg-gueules text-white" };
-  return { texte: "Égalité", couleur: "bg-azur text-white" };
+  const titre = !d.je_suis_createur
+    ? `Défi de ${d.createur}`
+    : d.adresse_a?.length
+      ? `Défi à ${d.adresse_a.join(", ")}`
+      : d.genre === "terter"
+        ? "Mon terter attend un rival"
+        : "Mon Défi France";
+  const joueurs = `${d.nb_joueurs} joueur${d.nb_joueurs > 1 ? "s" : ""}`;
+  const score = d.mon_score !== null ? `ton score : ${d.mon_score}` : "";
+  return { titre, detail: (d.genre === "terter" ? [score] : [joueurs, score]).filter(Boolean).join(" · ") };
 }
 
 export default function PageDuels() {
@@ -80,10 +112,13 @@ export default function PageDuels() {
     return () => clearTimeout(t);
   }, []);
 
-  async function lancer(pNoel = false) {
+  async function lancer(sorte: "terter" | "france" | "noel") {
     setEnCours(true);
     setErreur(null);
-    const { data, error } = await supabase.rpc("create_duel", { p_noel: pNoel });
+    const { data, error } =
+      sorte === "terter"
+        ? await supabase.rpc("create_duel_terter")
+        : await supabase.rpc("create_duel", { p_noel: sorte === "noel" });
     if (error || !data) {
       setErreur(error?.message ?? "Impossible de lancer le défi");
       setEnCours(false);
@@ -109,10 +144,10 @@ export default function PageDuels() {
           className="w-32 h-32 shrink-0 rounded-full border-4 border-or outline-2 outline-sable bg-parchemin-2 anim-reverence"
         />
         <p className="text-lg">
-          <Lettrine lettre="D" couleur="azur" />
-          onne 10 défis à tes amis par un simple lien&nbsp;: chacun les joue
-          quand il veut, mais une seule fois. Le meilleur score l&apos;emporte, et
-          ceux qui relèvent ton défi rejoignent tes amis.
+          <Lettrine lettre="T" couleur="azur" />
+          erter contre terter&nbsp;: 5 questions sur ta ville et ses environs, 5 sur
+          ceux de ton ami. Vous répondez aux dix, chacun quand il veut. Le
+          meilleur total l&apos;emporte&nbsp;!
         </p>
       </Carte>
 
@@ -148,17 +183,27 @@ export default function PageDuels() {
         <>
           {erreur && <p className="text-gueules font-bold text-center">{erreur}</p>}
           <section className="space-y-3">
-            <Bouton variante="primaire" pleineLargeur className="anim-respire" onClick={() => lancer()} disabled={enCours}>
+            <Bouton variante="primaire" pleineLargeur className="anim-respire" onClick={() => lancer("terter")} disabled={enCours}>
               <Epees className="w-6 h-6" /> {enCours ? "Préparation…" : "Lancer un défi"}
             </Bouton>
+            <p className="text-center text-sable/70">
+              Tu joues sur ton terter, puis tu envoies le lien à qui tu veux, par
+              WhatsApp, SMS ou Messenger.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <Titre niveau={2}>À plusieurs</Titre>
+            <Bouton variante="secondaire" pleineLargeur onClick={() => lancer("france")} disabled={enCours}>
+              Défi France
+            </Bouton>
             {noel && (
-              <Bouton variante="succes" pleineLargeur onClick={() => lancer(true)} disabled={enCours}>
+              <Bouton variante="succes" pleineLargeur onClick={() => lancer("noel")} disabled={enCours}>
                 Spécial Noël : traditions de nos régions
               </Bouton>
             )}
             <p className="text-center text-sable/70">
-              Tu joues ta manche, puis tu envoies le lien à qui tu veux, par
-              WhatsApp, SMS ou Messenger.
+              Les 10 mêmes épreuves pour tout un groupe, et un seul classement.
             </p>
           </section>
 
@@ -182,25 +227,17 @@ export default function PageDuels() {
               <ul className="space-y-3">
                 {duels.map((d) => {
                   const e = etat(d);
+                  const { titre, detail } = resume(d);
                   return (
-                    <li key={d.code}>
+                    <li key={`${d.code}-${d.adversaire ?? ""}`}>
                       <Link
                         href={`/duel/${d.code}`}
                         className="choix flex items-center justify-between gap-3 no-underline"
                         style={{ animation: "none" }}
                       >
                         <span className="min-w-0">
-                          <span className="block font-cinzel font-bold">
-                            {d.je_suis_createur
-                              ? d.adresse_a?.length
-                                ? `Défi à ${d.adresse_a.join(", ")}`
-                                : "Mon défi"
-                              : `Défi de ${d.createur}`}
-                          </span>
-                          <span className="block text-sm font-normal text-sable/70">
-                            {d.nb_joueurs} joueur{d.nb_joueurs > 1 ? "s" : ""}
-                            {d.mon_score !== null && ` · ton score : ${d.mon_score}`}
-                          </span>
+                          <span className="block font-cinzel font-bold">{titre}</span>
+                          {detail && <span className="block text-sm font-normal text-sable/70">{detail}</span>}
                         </span>
                         <span className={`shrink-0 rounded-md border-2 border-sable px-2 py-1 text-sm font-bold ${e.couleur}`}>
                           {e.texte}

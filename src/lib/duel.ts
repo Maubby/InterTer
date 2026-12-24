@@ -5,9 +5,23 @@
 
 const CLE_RETOUR = "interter_retour";
 
-// Genre de partie : le duel entre amis, ou la Veillée de Noël en famille
-export type Genre = "duel" | "veillee";
+// Genre de partie : terter contre terter, le Défi France (les mêmes épreuves
+// nationales pour tous), ou une ancienne Veillée de Noël en famille
+export type Genre = "terter" | "duel" | "veillee";
 export type Contexte = { genre?: Genre; ville?: string | null };
+
+// « à Versailles », « au Havre », « aux Abymes »
+export function aVille(nom: string): string {
+  if (nom.startsWith("Le ")) return `au ${nom.slice(3)}`;
+  if (nom.startsWith("Les ")) return `aux ${nom.slice(4)}`;
+  return `à ${nom}`;
+}
+
+// Les règles du jeu répondent en français (code P0001) ; tout le reste est une
+// panne, le plus souvent le réseau du téléphone
+export function messageErreur(erreur: { code?: string; message: string }): string {
+  return erreur.code === "P0001" ? erreur.message : "La connexion a coupé. Vérifie ton réseau et réessaie.";
+}
 
 export function lienDuel(code: string, genre: Genre = "duel"): string {
   return `${window.location.origin}/${genre === "veillee" ? "veillee" : "duel"}/${code}`;
@@ -25,6 +39,11 @@ export function messageInvitation(
     const camp = contexte.ville ? `Je défends ${contexte.ville}` : "Je défends ma ville";
     const defi = score ? ` (${score.score}/${score.total}, qui fait mieux ?)` : "";
     return `🎄 Veillée de Noël sur Interter ! ${camp}${defi}. 10 questions sur les Noëls de nos régions, chacun sur son téléphone, sans créer de compte : ${lienDuel(code, "veillee")}`;
+  }
+  if (contexte.genre === "terter") {
+    const chezMoi = contexte.ville ? `, ${contexte.ville}` : "";
+    const fait = score ? ` (j'ai fait ${score.score}/${score.total})` : "";
+    return `Je te défie sur Interter, terter contre terter ! 5 questions sur le mien${chezMoi}${fait}, et 5 sur le tien. Relève le défi : ${lienDuel(code, "terter")}`;
   }
   const defi = score
     ? `J'ai fait ${score.score}/${score.total} au défi Interter, fais mieux que moi !`
@@ -112,12 +131,12 @@ export function telInternational(tel: string): string {
   return chiffres;
 }
 
-export function lienWhatsAppVers(tel: string, code: string, score: ScoreInvitation = null): string {
-  return `https://wa.me/${telInternational(tel)}?text=${encodeURIComponent(messageInvitation(code, score))}`;
+export function lienWhatsAppVers(tel: string, code: string, contexte: Contexte = {}): string {
+  return `https://wa.me/${telInternational(tel)}?text=${encodeURIComponent(messageInvitation(code, null, contexte))}`;
 }
 
-export function lienSmsVers(tel: string, code: string, score: ScoreInvitation = null): string {
-  return `sms:${tel.replace(/[^\d+]/g, "")}?&body=${encodeURIComponent(messageInvitation(code, score))}`;
+export function lienSmsVers(tel: string, code: string, contexte: Contexte = {}): string {
+  return `sms:${tel.replace(/[^\d+]/g, "")}?&body=${encodeURIComponent(messageInvitation(code, null, contexte))}`;
 }
 
 // Page où revenir après la connexion (seulement une adresse interne)

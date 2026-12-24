@@ -1,17 +1,29 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, usePathname } from "next/navigation";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { GUILDE } from "@/lib/guilde";
-import { lienSms, lienWhatsApp, memoriserRetour, partagerDuel, type Contexte, type ScoreInvitation } from "@/lib/duel";
+import {
+  aVille,
+  lienSms,
+  lienWhatsApp,
+  memoriserRetour,
+  messageErreur,
+  partagerDuel,
+  type Contexte,
+  type Genre,
+  type ScoreInvitation,
+} from "@/lib/duel";
 import { Bouton } from "@/components/Bouton";
 import { Carte, Lettrine, Titre } from "@/components/Carte";
-import { Epreuve, HoteEpreuve, useCorrection, type Item, type ReponseEnvoyee } from "@/components/Epreuves";
+import { Epreuve, HoteEpreuve } from "@/components/Epreuves";
 import { Compteur, Eclats, Feuillets, Sceau, chiffreRomain } from "@/components/Fioritures";
 import { Tresor, Verdict } from "@/components/Jeu";
 import { Epees } from "@/components/Icons";
 import { RejoindreInvite } from "@/components/RejoindreInvite";
+import { TableauTerters, type Face } from "./TableauTerters";
+import { useCorrectionDuel, type ItemDuel } from "./useCorrectionDuel";
 
 // Le duel tel que le renvoie get_duel
 type Joueur = {
@@ -24,16 +36,22 @@ type Joueur = {
 };
 type InfosDuel = {
   code: string;
-  genre?: "duel" | "veillee";
+  genre: Genre;
   createur: string;
-  ville_createur?: string | null;
+  ville_createur: string | null;
   je_suis_createur: boolean;
+  participe: boolean; // terters : je suis le créateur, ou j'ai relevé le défi
+  expire_le: string;
   expire: boolean;
   a_joue: boolean;
   mon_score: number | null;
   total: number;
-  items: Item[] | null;
+  joues: number;
+  joker_pris: boolean;
+  items: ItemDuel[] | null; // ce qui me reste à jouer
   joueurs: Joueur[];
+  chez_moi: number | null; // terters : mon score sur mon terter (créateur)
+  faces: Face[] | null; // terters : mes face-à-face
 };
 
 type Phase =
@@ -54,11 +72,10 @@ export default function Duel() {
   const [phase, setPhase] = useState<Phase>("chargement");
   const [duel, setDuel] = useState<InfosDuel | null>(null);
   const [index, setIndex] = useState(0);
-  const [reponses, setReponses] = useState<ReponseEnvoyee[]>([]);
   const [enCours, setEnCours] = useState(false);
   // Les objets confiés par les personnages : le trésor du duel
   const [tresor, setTresor] = useState<string[]>([]);
-  const correction = useCorrection(supabase);
+  const correction = useCorrectionDuel(supabase, code);
   const reponseDonnee = correction.verdict !== null;
   const bonneReponse = correction.verdict;
   const [erreur, setErreur] = useState<string | null>(null);
@@ -66,14 +83,28 @@ export default function Duel() {
   // Joueur connecté sans ville : a-t-il déjà un profil (donc un pseudo) ?
   const [aUnProfil, setAUnProfil] = useState(false);
 
-  const charger = useCallback(async () => {
-    const { data } = await supabase.rpc("get_duel", { p_code: code });
+  // Passe aux questions qui restent, dans l'état où elles ont été laissées
+  function commencer(infos: InfosDuel) {
+    setIndex(0);
+    correction.poser(infos.items?.[0]);
+    correction.setJokerPris(infos.joker_pris);
+    setPhase("question");
+  }
+
+  // jouer : le joueur vient d'appuyer sur « Jouer », on passe aux questions
+  async function charger(jouer = false) {
+    const { data, error } = await supabase.rpc("get_duel", { p_code: code });
+    if (error) {
+      setErreur(messageErreur(error));
+      return;
+    }
     const infos = data as InfosDuel | null;
     if (!infos) {
       setPhase("introuvable");
       return;
     }
     setDuel(infos);
+    setErreur(null);
     const {
       data: { user },
     } = await supabase.auth.getUser();
@@ -93,54 +124,74 @@ export default function Duel() {
       setPhase("sans-ville");
       return;
     }
-    // Duel : le créateur joue tout de suite, il invitera ses amis avec son
-    // score. Veillée : il invite d'abord la tablée, puis joue avec elle.
-    const veillee = infos.genre === "veillee";
-    setPhase(
-      infos.a_joue || infos.expire
-        ? "scores"
-        : infos.je_suis_createur
-          ? veillee
-            ? "lancement"
-            : "question"
-          : "accueil"
-    );
-  }, [supabase, code]);
+
+    const reste = infos.items?.[0];
+    if (infos.expire || !reste) {
+      setPhase(infos.expire || infos.participe ? "scores" : "accueil");
+      return;
+    }
+    // Une partie commencée reprend où elle en était. Sinon, le créateur joue
+    // tout de suite (il invitera ses amis avec son score), sauf à la veillée,
+    // où il invite d'abord la tablée. Avant d'aller sur le terter d'un ami, il
+    // passe par le tableau, qui dit qui a relevé son défi.
+    const chezUnAmi = infos.genre === "terter" && infos.je_suis_createur && !reste.chez_moi;
+    const commencee = chezUnAmi ? reste.rang > 1 : infos.joues > 0;
+    if (jouer || commencee) commencer(infos);
+    else if (!infos.je_suis_createur) setPhase("accueil");
+    else if (chezUnAmi) setPhase("scores");
+    else if (infos.genre === "veillee") setPhase("lancement");
+    else commencer(infos);
+  }
 
   useEffect(() => {
     (async () => {
       await charger();
     })();
-  }, [charger]);
+    // Une seule fois par défi ouvert
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [code]);
 
-  // Correction immédiate (useCorrection) ; le vrai score est calculé
-  // par le serveur à la fin (play_duel)
   async function noterReponse(answer: unknown) {
     if (!duel?.items || reponseDonnee || correction.enCours) return;
     const item = duel.items[index];
-    const corrige = await correction.noter(item, answer);
-    if (!corrige) return; // QCM raté : second essai
-    setReponses((r) => [...r, corrige.envoi]);
+    const juste = await correction.noter(item, answer);
     const hote = GUILDE[item.theme ?? item.game_type];
-    if (corrige.juste && hote) setTresor((t) => (t.includes(hote.objet) ? t : [...t, hote.objet]));
+    if (juste && hote) setTresor((t) => (t.includes(hote.objet) ? t : [...t, hote.objet]));
+  }
+
+  // La question d'après, ou rien si une manche se termine sur un résultat : le
+  // créateur défié par plusieurs amis voit chaque score avant de passer au
+  // terter suivant
+  function questionSuivante(): ItemDuel | undefined {
+    const suivante = duel?.items?.[index + 1];
+    const chezUnAmi = duel?.genre === "terter" && duel.je_suis_createur && !duel.items?.[index].chez_moi;
+    return chezUnAmi && suivante?.rang === 1 ? undefined : suivante;
   }
 
   async function suivant() {
-    if (!duel?.items) return;
-    if (index + 1 < duel.items.length) {
-      setIndex((i) => i + 1);
-      correction.suivante();
+    const suivante = questionSuivante();
+    if (suivante) {
+      setIndex(index + 1);
+      correction.poser(suivante);
       return;
     }
     setEnCours(true);
-    const { error } = await supabase.rpc("play_duel", { p_code: code, p_answers: reponses });
-    if (error) {
-      setErreur(error.message);
-      setEnCours(false);
-      return;
-    }
     setVientDeJouer(true);
     await charger();
+    setEnCours(false);
+  }
+
+  // Relever le défi, ou jouer sa manche. Sur un défi de terters, c'est en le
+  // relevant que l'ami fait tirer les questions sur sa ville.
+  async function jouer() {
+    setEnCours(true);
+    setErreur(null);
+    const { error } =
+      duel?.genre === "terter" && !duel.participe
+        ? await supabase.rpc("relever_duel", { p_code: code })
+        : { error: null };
+    if (error) setErreur(messageErreur(error));
+    else await charger(true);
     setEnCours(false);
   }
 
@@ -149,16 +200,21 @@ export default function Duel() {
     window.location.href = vers;
   }
 
-  // Tableau en direct pendant la veillée : chacun joue à son rythme autour
-  // de la table, les scores arrivent au fil de l'eau
-  const veilleeEnCours = !!duel && !duel.expire && phase === "scores";
+  // Tableau en direct : chacun joue à son rythme, les scores arrivent au fil de
+  // l'eau. Une réponse qui revient après « Jouer » est ignorée (enDirect).
+  const tableauOuvert = !!duel && !duel.expire && phase === "scores" && !enCours;
   useEffect(() => {
-    if (!veilleeEnCours) return;
-    const t = setInterval(() => {
-      void charger();
+    if (!tableauOuvert) return;
+    let enDirect = true;
+    const t = setInterval(async () => {
+      const { data } = await supabase.rpc("get_duel", { p_code: code });
+      if (enDirect && data) setDuel(data as InfosDuel);
     }, 15000);
-    return () => clearInterval(t);
-  }, [veilleeEnCours, charger]);
+    return () => {
+      enDirect = false;
+      clearInterval(t);
+    };
+  }, [tableauOuvert, supabase, code]);
 
   // ---------- Duel inconnu ----------
   if (phase === "introuvable") {
@@ -185,10 +241,15 @@ export default function Duel() {
   }
 
   if (phase === "chargement" || !duel) {
-    return <main className="mx-auto max-w-lg px-4 py-8 text-center">Chargement du défi…</main>;
+    return (
+      <main className="mx-auto max-w-lg px-4 py-8 text-center">
+        {erreur ? <p className="text-gueules font-bold">{erreur}</p> : "Chargement du défi…"}
+      </main>
+    );
   }
 
   const veillee = duel.genre === "veillee";
+  const terter = duel.genre === "terter";
   const titreInvitation = veillee
     ? `${duel.createur} t'invite à la veillée !`
     : `${duel.createur} te défie !`;
@@ -210,8 +271,8 @@ export default function Duel() {
             {phase === "invite" && !veillee ? (
               <>
                 <p className="text-lg">
-                  Crée ton compte en un instant pour relever le défi. Une seule chance&nbsp;!
-                  Une fois ta partie jouée, {duel.createur} rejoint tes amis.
+                  Crée ton compte en un instant pour relever le défi. Une seule chance&nbsp;!{" "}
+                  {duel.createur} rejoindra tes amis.
                 </p>
                 <Bouton variante="primaire" pleineLargeur onClick={() => seConnecter("/connexion")}>
                   <Epees className="w-6 h-6" /> Je crée mon compte et je joue
@@ -256,11 +317,8 @@ export default function Duel() {
         <Bouton
           variante="succes"
           pleineLargeur
-          onClick={() => {
-            setIndex(0);
-            setReponses([]);
-            setPhase("question");
-          }}
+          disabled={enCours}
+          onClick={jouer}
         >
           Je joue moi aussi
         </Bouton>
@@ -278,14 +336,12 @@ export default function Duel() {
           variante="succes"
           pleineLargeur
           className="anim-respire"
-          onClick={() => {
-            setIndex(0);
-            setReponses([]);
-            setPhase("question");
-          }}
+          disabled={enCours}
+          onClick={jouer}
         >
-          <Epees className="w-6 h-6" /> {veillee ? "À moi de jouer !" : "Relever le défi"}
+          <Epees className="w-6 h-6" /> {enCours ? "Un instant…" : veillee ? "À moi de jouer !" : "Relever le défi"}
         </Bouton>
+        {erreur && <p className="text-gueules font-bold">{erreur}</p>}
       </main>
     );
   }
@@ -296,9 +352,11 @@ export default function Duel() {
     const hote = GUILDE[item.theme ?? item.game_type];
     return (
       <main className="mx-auto max-w-lg px-4 py-8 space-y-6">
-        <Feuillets total={duel.items.length} courant={index} />
+        <Feuillets total={item.sur} courant={item.rang - 1} />
         <Titre niveau={2}>
-          {veillee ? "Veillée" : "Défi"} · feuillet {index + 1} sur {duel.items.length}
+          {terter
+            ? `Chez ${item.chez_moi ? "toi" : item.hote}, ${aVille(item.ville ?? "")}`
+            : `${veillee ? "Veillée" : "Défi"} · feuillet ${item.rang} sur ${item.sur}`}
         </Titre>
         <div key={item.id} className="anim-page">
           <Carte
@@ -314,8 +372,16 @@ export default function Duel() {
               verdict={correction.verdict}
               rate={correction.rate}
               eliminees={correction.eliminees}
-              onJoker={correction.jokerDispo ? () => correction.joker(item) : undefined}
+              onJoker={correction.jokerPris ? undefined : () => correction.joker(item)}
             />
+            {correction.echec && (
+              <div className="space-y-2 text-center">
+                <p className="text-gueules font-bold">{correction.echec.message}</p>
+                <Bouton variante="secondaire" pleineLargeur onClick={() => noterReponse(correction.echec?.answer)}>
+                  Renvoyer ma réponse
+                </Bouton>
+              </div>
+            )}
             {reponseDonnee && (
               <>
                 <Verdict
@@ -323,21 +389,21 @@ export default function Duel() {
                   points={correction.points}
                   recompense={hote ? `${hote.nom} te confie ${hote.objet}` : undefined}
                 />
-                {item.payload?.explanation && (
+                {correction.explication && (
                   <div className="chronique glose">
                     <strong className="font-cinzel not-italic">
                       <span className="rubrique" aria-hidden="true">¶ </span>Selon la Chronique…
                     </strong>{" "}
-                    {item.payload.explanation}
+                    {correction.explication}
                   </div>
                 )}
                 {erreur && <p className="text-gueules font-bold text-center">{erreur}</p>}
                 <Bouton variante="primaire" pleineLargeur onClick={suivant} disabled={enCours}>
-                  {index + 1 >= duel.items.length
-                    ? enCours
+                  {questionSuivante()
+                    ? "Tourner la page"
+                    : enCours
                       ? "Le sceau se pose…"
-                      : "Voir qui l'emporte !"
-                    : "Tourner la page"}
+                      : "Voir les scores"}
                 </Bouton>
               </>
             )}
@@ -348,6 +414,30 @@ export default function Duel() {
   }
 
   // ---------- Tableau des scores ----------
+  if (terter) {
+    // Le lien reste ouvert 7 jours : le créateur peut inviter d'autres amis
+    const lienOuvert = duel.je_suis_createur && new Date(duel.expire_le) > new Date();
+    return (
+      <TableauTerters
+        faces={duel.faces ?? []}
+        scoreChezMoi={duel.chez_moi}
+        expire={duel.expire}
+        participe={duel.participe}
+        aJouer={duel.items?.[0]}
+        onJouer={jouer}
+        vientDeJouer={vientDeJouer}
+        partage={
+          lienOuvert && (
+            <Partage
+              code={duel.code}
+              score={{ score: duel.chez_moi ?? 0, total: duel.total }}
+              contexte={{ genre: "terter", ville: duel.ville_createur }}
+            />
+          )
+        }
+      />
+    );
+  }
   return <TableauDuel duel={duel} vientDeJouer={vientDeJouer} tresor={tresor} />;
 }
 
@@ -364,11 +454,17 @@ function Invitation({ duel }: { duel: InfosDuel }) {
           {duel.ville_createur ? ` : ${duel.createur} défend ${duel.ville_createur}` : ""}.
           Quelle ville l&apos;emportera ?
         </p>
-      ) : (
+      ) : duel.genre === "terter" ? (
         <p className="text-lg">
           <Lettrine lettre="C" couleur="azur" />
-          inq questions sur nos villes de France, les mêmes pour tout le monde.
-          Joue quand tu veux : le meilleur score l&apos;emporte !
+          inq questions sur son terter, {duel.ville_createur}, puis cinq sur le
+          tien. {duel.createur} répond aux mêmes&nbsp;: le meilleur total l&apos;emporte&nbsp;!
+        </p>
+      ) : (
+        <p className="text-lg">
+          <Lettrine lettre="D" couleur="azur" />
+          ix épreuves sur la France, les mêmes pour tout le monde. Joue quand tu
+          veux&nbsp;: le meilleur score l&apos;emporte&nbsp;!
         </p>
       )}
       {autres.length > 0 && (
@@ -410,7 +506,9 @@ function Partage({ code, score, contexte = {} }: { code: string; score: ScoreInv
       <p className="text-base text-sable/70">
         {veillee
           ? "Envoie le lien sur le groupe WhatsApp de la famille, ou à chacun par SMS."
-          : "Ils recevront un lien pour jouer les mêmes défis, une seule fois chacun."}
+          : contexte.genre === "terter"
+            ? "Un même lien sert à plusieurs amis : chacun t'affronte sur son terter."
+            : "Ils recevront un lien pour jouer les mêmes défis, une seule fois chacun."}
       </p>
       {message && (
         <p className="font-bold text-sinople" role="status">
@@ -448,7 +546,7 @@ function TableauDuel({ duel, vientDeJouer, tresor }: { duel: InfosDuel; vientDeJ
   const victoire = verdict.classe === "banderole-sinople";
 
   return (
-    <main className="mx-auto max-w-lg px-4 py-8 space-y-6 text-center">
+    <main className="mx-auto max-w-lg overflow-x-clip px-4 py-8 space-y-6 text-center">
       <div className="relative">
         {victoire && vientDeJouer && <Eclats className="left-1/2 top-1/2" nombre={20} portee={150} />}
         <h1 className="font-cinzel font-bold text-3xl md:text-4xl">
@@ -478,7 +576,7 @@ function TableauDuel({ duel, vientDeJouer, tresor }: { duel: InfosDuel; vientDeJ
       )}
 
       <Carte className="space-y-3 text-left">
-        {victoire && <Sceau className="absolute -top-7 -right-5 w-20 h-20 anim-sceau" />}
+        {victoire && <Sceau className="absolute -top-7 -right-3 w-20 h-20 anim-sceau" />}
         <p className="font-cinzel font-bold text-lg">
           <span className="rubrique" aria-hidden="true">¶ </span>
           {veillee

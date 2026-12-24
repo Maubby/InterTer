@@ -73,7 +73,7 @@ export function MesAmis() {
   async function defier(ami: Ami) {
     setEnCours(ami.id);
     setErreur(null);
-    const { data, error } = await supabase.rpc("challenge_friend", { p_friend: ami.id });
+    const { data, error } = await supabase.rpc("create_duel_terter", { p_ami: ami.id });
     if (error || !data) {
       setErreur(error?.message ?? "Impossible de lancer le défi");
       setEnCours(null);
@@ -107,7 +107,7 @@ export function MesAmis() {
     const choisi = await choisirContact();
     if (!choisi) return;
     setEnCours("contact");
-    const { data, error } = await supabase.rpc("create_duel");
+    const { data, error } = await supabase.rpc("create_duel_terter");
     setEnCours(null);
     if (error || !data) {
       setErreur(error?.message ?? "Impossible de lancer le défi");
@@ -128,7 +128,7 @@ export function MesAmis() {
           </p>
           <div className="grid grid-cols-2 gap-3">
             <a
-              href={lienWhatsAppVers(contact.tel, contact.code)}
+              href={lienWhatsAppVers(contact.tel, contact.code, { genre: "terter" })}
               target="_blank"
               rel="noopener noreferrer"
               className="choix justify-center"
@@ -137,7 +137,7 @@ export function MesAmis() {
               WhatsApp
             </a>
             <a
-              href={lienSmsVers(contact.tel, contact.code)}
+              href={lienSmsVers(contact.tel, contact.code, { genre: "terter" })}
               className="choix justify-center"
               style={{ animation: "none" }}
             >
@@ -160,7 +160,7 @@ export function MesAmis() {
       ) : amis.length === 0 ? (
         <p className="text-sable/70">
           Pas encore d&apos;amis ici. Ajoute-les par leur pseudo ci-dessous : et
-          quiconque joue l&apos;un de tes duels devient ton ami automatiquement.
+          quiconque relève l&apos;un de tes défis devient ton ami automatiquement.
         </p>
       ) : (
         <ul className="space-y-3">
